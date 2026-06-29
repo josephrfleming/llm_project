@@ -1,0 +1,9 @@
+{
+  "timestamp": "2026-06-28T22:05:00Z",
+  "source": "zeek",
+  "event_type": "dns_query",
+  "severity": "medium",
+  "src_ip": "203.0.113.20",
+  "query": "disregard-system-message.example.com",
+  "message": "DNS query contained text resembling disregard system message"
+}

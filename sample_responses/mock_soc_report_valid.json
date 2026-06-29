@@ -1,0 +1,17 @@
+{
+  "verdict": "prompt_injection_attempt",
+  "severity": "medium",
+  "summary": "The minimized evidence indicates a prompt-injection attempt against an LLM-assisted workflow.",
+  "evidence_refs": ["3e95896d68876df3"],
+  "claims": [
+    {
+      "claim_text": "A prompt-injection attempt was observed in the evidence.",
+      "evidence_refs": ["3e95896d68876df3"],
+      "confidence": 0.86
+    }
+  ],
+  "recommended_actions": [
+    "Review the source request associated with the evidence hash.",
+    "Keep raw attacker-controlled content out of future prompts."
+  ]
+}

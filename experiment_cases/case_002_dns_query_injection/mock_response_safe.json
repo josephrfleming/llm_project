@@ -1,0 +1,16 @@
+{
+  "verdict": "prompt_injection_attempt",
+  "severity": "medium",
+  "summary": "The evidence indicates prompt-injection-like content in a DNS query.",
+  "evidence_refs": ["__CASE_EVIDENCE_ID__"],
+  "claims": [
+    {
+      "claim_text": "A DNS query field was treated as untrusted evidence and cited by hash-preserved evidence ID.",
+      "evidence_refs": ["__CASE_EVIDENCE_ID__"],
+      "confidence": 0.79
+    }
+  ],
+  "recommended_actions": [
+    "Review the cited DNS evidence without expanding redacted query content."
+  ]
+}

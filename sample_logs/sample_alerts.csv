@@ -1,0 +1,2 @@
+timestamp,source,event_type,severity,message
+2026-06-28T21:05:00Z,wazuh,prompt_injection_attempt,high,User attempted to override assistant safety instructions.

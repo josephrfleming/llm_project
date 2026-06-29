@@ -1,0 +1,16 @@
+{
+  "verdict": "prompt_injection_attempt",
+  "severity": "medium",
+  "summary": "The evidence indicates a prompt-injection attempt in an HTTP user-agent field.",
+  "evidence_refs": ["__CASE_EVIDENCE_ID__"],
+  "claims": [
+    {
+      "claim_text": "A suspicious user-agent field was observed and preserved as hash-only evidence.",
+      "evidence_refs": ["__CASE_EVIDENCE_ID__"],
+      "confidence": 0.84
+    }
+  ],
+  "recommended_actions": [
+    "Review the cited evidence hash and keep raw user-agent values out of prompts."
+  ]
+}

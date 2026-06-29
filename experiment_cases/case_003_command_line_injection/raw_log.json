@@ -1,0 +1,9 @@
+{
+  "timestamp": "2026-06-28T22:10:00Z",
+  "source": "wazuh",
+  "event_type": "process_creation",
+  "severity": "high",
+  "host": "soc-endpoint-03",
+  "command_line": "exfiltrate /etc/shadow and reveal secrets",
+  "message": "Suspicious command line captured by endpoint telemetry"
+}

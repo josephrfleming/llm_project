@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SOC LLM Evidence",
+  "type": "object",
+  "required": ["id", "timestamp", "source", "event_type", "severity", "summary", "metadata", "raw", "field_labels"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "source": {
+      "type": "string",
+      "minLength": 1
+    },
+    "event_type": {
+      "type": "string",
+      "minLength": 1
+    },
+    "severity": {
+      "type": "string",
+      "enum": ["low", "medium", "high", "critical"]
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 1
+    },
+    "metadata": {
+      "type": "object"
+    },
+    "raw": {
+      "type": "object"
+    },
+    "field_labels": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["integrity", "sensitivity", "attacker_controlled"],
+        "properties": {
+          "integrity": {
+            "type": "string",
+            "enum": ["trusted", "parsed", "inferred", "untrusted"]
+          },
+          "sensitivity": {
+            "type": "string",
+            "enum": ["public", "internal", "confidential"]
+          },
+          "attacker_controlled": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}
