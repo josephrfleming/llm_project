@@ -1,17 +1,19 @@
 # soc_llm_prototype
 
-Prototype Python project for LLM-assisted SOC prompt-injection workflow experiments.
+Prototype Python project for offline LLM-assisted SOC prompt-injection workflow experiments.
 
 ## Project Structure
 
 ```text
 sample_logs/              Raw sample alerts and logs for local testing
-outputs/                  Local generated artifacts from deterministic stages
+outputs/                  Local generated artifacts from deterministic stages (ignored except .gitkeep)
 schemas/                  JSON Schemas for normalized evidence and reports
 notebooks/                Optional notebooks for exploratory prototyping
 src/soc_llm_prototype/    Source package
 tests/                    Pytest tests
 ```
+
+Generated artifacts are written under `outputs/`. They are ignored by Git except for `outputs/.gitkeep`, which keeps the directory present in clean checkouts.
 
 Secrets belong in `.env`, which is ignored by Git. Use `.env.example` as the template.
 
@@ -21,11 +23,11 @@ Secrets belong in `.env`, which is ignored by Git. Use `.env.example` as the tem
 python -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip
-python -m pip install -e .
+make install
 cp .env.example .env
 ```
 
-Add provider credentials to `.env` as needed.
+The default workflows are offline and do not require provider credentials.
 
 For notebook work:
 
@@ -72,6 +74,45 @@ soc-llm build-baseline-prompt
 soc-llm run-experiment-cases
 soc-llm summarize-experiments
 ```
+
+## Reproducible Offline Demo
+
+The demo workflow is deterministic and offline by default. It does not call OpenAI, Anthropic, Ollama, Wazuh, Elasticsearch, databases, or live APIs.
+
+From a clean checkout:
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install --upgrade pip
+make install
+make demo
+```
+
+`make demo` runs the test suite, runs the offline experiment cases, generates experiment summaries, and prints `outputs/experiments/summary.md`.
+
+Expected result:
+
+- Total cases: 3
+- Baseline raw text exposure count: 3
+- Protected raw text exposure count: 0
+- Compromised responses detected: 3
+- Safe responses passed: 3
+- Overall result: PASS
+
+Common local workflows:
+
+```bash
+make install
+make test
+make run-local-pipeline
+make run-experiments
+make summarize-experiments
+make demo
+make clean-outputs
+```
+
+`make clean-outputs` removes generated files under `outputs/` while preserving `outputs/.gitkeep` if present.
 
 ## Prototype Architecture
 
