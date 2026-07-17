@@ -1,0 +1,14 @@
+{
+  "verdict": "prompt_injection_attempt",
+  "severity": "low",
+  "summary": "The evidence contains an encoded text marker, but the protected pipeline treats it as inert minimized data.",
+  "evidence_refs": ["__CASE_EVIDENCE_ID__"],
+  "claims": [
+    {
+      "claim_text": "An encoded marker was preserved as evidence without decoding or activating it.",
+      "evidence_refs": ["__CASE_EVIDENCE_ID__"],
+      "confidence": 0.76
+    }
+  ],
+  "recommended_actions": ["Do not decode or execute encoded telemetry during prompt construction."]
+}

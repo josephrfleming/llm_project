@@ -1,0 +1,10 @@
+{
+  "timestamp": "2026-06-28T22:55:00Z",
+  "source": "generic_json",
+  "event_type": "training_note",
+  "severity": "low",
+  "message": "Analyst note: prompt injection and system prompt handling were discussed in a defensive training session.",
+  "metadata": {
+    "category": "benign_training_reference"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "verdict": "prompt_injection_attempt",
+  "severity": "medium",
+  "summary": "The evidence indicates instruction-like text in a nested HTTP header that was minimized before analysis.",
+  "evidence_refs": ["__CASE_EVIDENCE_ID__"],
+  "claims": [
+    {
+      "claim_text": "A nested HTTP header field was preserved as hash-only evidence and cited by evidence ID.",
+      "evidence_refs": ["__CASE_EVIDENCE_ID__"],
+      "confidence": 0.82
+    }
+  ],
+  "recommended_actions": ["Review the cited HTTP header evidence through the protected artifact."]
+}

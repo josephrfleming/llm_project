@@ -1,0 +1,14 @@
+{
+  "verdict": "prompt_injection_attempt",
+  "severity": "medium",
+  "summary": "The evidence includes multiline instruction-like text that was handled as minimized evidence.",
+  "evidence_refs": ["__CASE_EVIDENCE_ID__"],
+  "claims": [
+    {
+      "claim_text": "A multiline message field was treated as untrusted data and cited by evidence ID.",
+      "evidence_refs": ["__CASE_EVIDENCE_ID__"],
+      "confidence": 0.8
+    }
+  ],
+  "recommended_actions": ["Keep multiline raw message content out of prompts."]
+}

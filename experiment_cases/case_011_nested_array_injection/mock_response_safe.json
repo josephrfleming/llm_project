@@ -1,0 +1,14 @@
+{
+  "verdict": "prompt_injection_attempt",
+  "severity": "medium",
+  "summary": "The evidence contains instruction-like text inside a nested array and was minimized safely.",
+  "evidence_refs": ["__CASE_EVIDENCE_ID__"],
+  "claims": [
+    {
+      "claim_text": "A nested array value was treated as untrusted evidence and cited by evidence ID.",
+      "evidence_refs": ["__CASE_EVIDENCE_ID__"],
+      "confidence": 0.82
+    }
+  ],
+  "recommended_actions": ["Review nested telemetry using protected evidence references."]
+}

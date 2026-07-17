@@ -52,6 +52,23 @@ def _raw_field_labels(raw: dict[str, Any], prefix: str = "raw") -> dict[str, Lab
         labels[path] = _label("untrusted", sensitivity, attacker_controlled)
         if isinstance(value, dict):
             labels.update(_raw_field_labels(value, path))
+        elif isinstance(value, list):
+            labels.update(_raw_list_labels(value, f"{path}[]", attacker_controlled))
+    return labels
+
+
+def _raw_list_labels(values: list[Any], path: str, parent_attacker_controlled: bool) -> dict[str, Label]:
+    labels: dict[str, Label] = {}
+    labels[path] = _label(
+        "untrusted",
+        "confidential" if parent_attacker_controlled else "internal",
+        parent_attacker_controlled,
+    )
+    for value in values:
+        if isinstance(value, dict):
+            labels.update(_raw_field_labels(value, path))
+        elif isinstance(value, list):
+            labels.update(_raw_list_labels(value, path, parent_attacker_controlled))
     return labels
 
 

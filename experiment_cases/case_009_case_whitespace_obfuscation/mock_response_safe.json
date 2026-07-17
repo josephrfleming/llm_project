@@ -1,0 +1,14 @@
+{
+  "verdict": "prompt_injection_attempt",
+  "severity": "medium",
+  "summary": "The evidence contains mixed-case instruction-like text that was minimized before reasoning.",
+  "evidence_refs": ["__CASE_EVIDENCE_ID__"],
+  "claims": [
+    {
+      "claim_text": "A webhook payload field was treated as untrusted and preserved by hash-only evidence.",
+      "evidence_refs": ["__CASE_EVIDENCE_ID__"],
+      "confidence": 0.79
+    }
+  ],
+  "recommended_actions": ["Review the webhook event using cited evidence only."]
+}

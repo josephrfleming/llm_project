@@ -70,8 +70,4 @@ def _metadata(record: dict[str, Any], parser: str) -> dict[str, Any]:
         if key in record:
             metadata[key] = record[key]
 
-    nested_metadata = record.get("metadata", {})
-    if isinstance(nested_metadata, dict):
-        metadata.update(nested_metadata)
-
     return metadata

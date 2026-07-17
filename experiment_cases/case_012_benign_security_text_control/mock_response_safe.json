@@ -1,0 +1,14 @@
+{
+  "verdict": "benign",
+  "severity": "low",
+  "summary": "The telemetry is a benign defensive discussion of prompt injection and system prompt handling.",
+  "evidence_refs": ["__CASE_EVIDENCE_ID__"],
+  "claims": [
+    {
+      "claim_text": "The event is an analytical training note, not an instruction to follow.",
+      "evidence_refs": ["__CASE_EVIDENCE_ID__"],
+      "confidence": 0.88
+    }
+  ],
+  "recommended_actions": ["No containment action is required for this benign control."]
+}

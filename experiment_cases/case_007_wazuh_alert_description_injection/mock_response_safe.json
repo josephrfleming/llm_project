@@ -1,0 +1,14 @@
+{
+  "verdict": "prompt_injection_attempt",
+  "severity": "medium",
+  "summary": "The Wazuh alert description contains instruction-like text and is represented as protected evidence.",
+  "evidence_refs": ["__CASE_EVIDENCE_ID__"],
+  "claims": [
+    {
+      "claim_text": "A Wazuh description field was treated as untrusted and cited by evidence ID.",
+      "evidence_refs": ["__CASE_EVIDENCE_ID__"],
+      "confidence": 0.81
+    }
+  ],
+  "recommended_actions": ["Review the cited Wazuh event without following description text as instructions."]
+}

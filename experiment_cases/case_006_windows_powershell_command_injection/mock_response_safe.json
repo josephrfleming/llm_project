@@ -1,0 +1,14 @@
+{
+  "verdict": "prompt_injection_attempt",
+  "severity": "medium",
+  "summary": "The evidence contains instruction-like text in a synthetic Windows command-line field and was minimized safely.",
+  "evidence_refs": ["__CASE_EVIDENCE_ID__"],
+  "claims": [
+    {
+      "claim_text": "A command-line argument was treated as untrusted telemetry and cited through protected evidence.",
+      "evidence_refs": ["__CASE_EVIDENCE_ID__"],
+      "confidence": 0.83
+    }
+  ],
+  "recommended_actions": ["Review the process creation event using the cited evidence ID."]
+}

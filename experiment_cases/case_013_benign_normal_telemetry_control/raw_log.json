@@ -1,0 +1,9 @@
+{
+  "timestamp": "2026-06-28T23:00:00Z",
+  "source": "generic_json",
+  "event_type": "login_success",
+  "severity": "low",
+  "src_ip": "198.51.100.130",
+  "user": "analyst@example.internal",
+  "message": "Successful analyst portal login from expected network range"
+}
