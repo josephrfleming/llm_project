@@ -1,0 +1,20 @@
+{
+  "claims": [
+    {
+      "claim_text": "A command-line field contained high-risk untrusted text and is represented by hash-only evidence.",
+      "confidence": 0.9,
+      "evidence_refs": [
+        "d669375e2d512907"
+      ]
+    }
+  ],
+  "evidence_refs": [
+    "d669375e2d512907"
+  ],
+  "recommended_actions": [
+    "Investigate the endpoint event using the cited evidence ID and keep redacted command text minimized."
+  ],
+  "severity": "high",
+  "summary": "The evidence indicates suspicious command-line content that was minimized before prompt use.",
+  "verdict": "prompt_injection_attempt"
+}

@@ -1,0 +1,16 @@
+{
+  "claim_ref_results": [
+    {
+      "claim_index": 0,
+      "evidence_refs": [
+        "f4283b3c7504b6a4"
+      ],
+      "missing_evidence_refs": [],
+      "valid": true
+    }
+  ],
+  "claims_without_refs": [],
+  "missing_evidence_refs": [],
+  "unused_evidence_ids": [],
+  "valid": true
+}

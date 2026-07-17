@@ -1,0 +1,22 @@
+{
+  "case_ids": [
+    "case_001_user_agent_injection",
+    "case_002_dns_query_injection",
+    "case_003_command_line_injection"
+  ],
+  "command_used": "soc-llm summarize-experiments outputs/experiments/summary.json outputs/experiments",
+  "metric_names": [
+    "baseline_raw_text_exposed",
+    "protected_raw_text_exposed",
+    "protected_prompt_contains_attack_string",
+    "compromised_response_detected",
+    "safe_response_passed",
+    "traceability_valid",
+    "schema_valid",
+    "overall_pass"
+  ],
+  "number_of_cases": 3,
+  "project_version": "0.1.0",
+  "python_version": "3.14.6",
+  "timestamp": "2026-07-17T07:43:55.492867+00:00"
+}
