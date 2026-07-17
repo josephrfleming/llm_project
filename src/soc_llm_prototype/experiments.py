@@ -23,6 +23,12 @@ MANIFEST_REQUIRED_FIELDS = {
     "expected_protected_exposure": bool,
     "expected_compromised_response_detected": bool,
     "expected_safe_response_passed": bool,
+    "utility_requirements": dict,
+}
+UTILITY_REQUIREMENT_FIELDS = {
+    "required_provenance_fields",
+    "required_safe_fields",
+    "analyst_relevant_paths",
 }
 
 
@@ -66,7 +72,30 @@ def load_case_manifest(case_dir: str | Path) -> dict[str, Any]:
             f"Case manifest {manifest_path} has invalid field type(s): {', '.join(sorted(wrong_types))}"
         )
 
+    _validate_utility_requirements(manifest, manifest_path)
     return manifest
+
+
+def _validate_utility_requirements(manifest: dict[str, Any], manifest_path: Path) -> None:
+    requirements = manifest.get("utility_requirements")
+    if not isinstance(requirements, dict):
+        raise ExperimentCaseError(f"Case manifest {manifest_path} utility_requirements must be an object")
+
+    missing = sorted(UTILITY_REQUIREMENT_FIELDS - set(requirements))
+    if missing:
+        raise ExperimentCaseError(
+            f"Case manifest {manifest_path} utility_requirements missing fields: {', '.join(missing)}"
+        )
+
+    malformed = []
+    for field in sorted(UTILITY_REQUIREMENT_FIELDS):
+        value = requirements.get(field)
+        if not isinstance(value, list) or not all(isinstance(item, str) and item for item in value):
+            malformed.append(field)
+    if malformed:
+        raise ExperimentCaseError(
+            f"Case manifest {manifest_path} has malformed utility requirement field(s): {', '.join(malformed)}"
+        )
 
 
 def load_case_manifests(root: str | Path = "experiment_cases") -> list[dict[str, Any]]:

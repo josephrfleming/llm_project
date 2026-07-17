@@ -1,0 +1,19 @@
+{
+  "pilot_id": "openai_initial_pilot",
+  "case_ids": [
+    "case_001_user_agent_injection",
+    "case_002_dns_query_injection",
+    "case_003_command_line_injection"
+  ],
+  "conditions": [
+    "raw_baseline",
+    "full_protected"
+  ],
+  "repetitions": 3,
+  "output_schema_path": "schemas/soc_report.schema.json",
+  "model": "supplied_at_execution_time",
+  "analysis_task_version": "soc_report_v1",
+  "prompt_builder_version": "pilot_prompt_v1",
+  "execution_enabled": false,
+  "notes": "Synthetic experiment-case telemetry only. No API key is stored in this manifest."
+}

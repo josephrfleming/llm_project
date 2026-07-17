@@ -3,8 +3,15 @@ from pathlib import Path
 from tabulate import tabulate
 import typer
 
+from soc_llm_prototype.ablation import run_ablation_study as run_ablations
 from soc_llm_prototype.baseline import write_baseline_prompt_artifact
 from soc_llm_prototype.cloud_openai import OpenAIProtectedRunError, run_openai_protected as run_openai_protected_prompt
+from soc_llm_prototype.cloud_pilot import (
+    CloudPilotError,
+    prepare_openai_pilot as prepare_openai_pilot_plan,
+    run_openai_pilot as run_openai_pilot_plan,
+    summarize_openai_pilot as summarize_openai_pilot_outputs,
+)
 from soc_llm_prototype.config import load_settings
 from soc_llm_prototype.evidence import parse_to_evidence
 from soc_llm_prototype.experiment_reporting import summarize_experiments as summarize_experiment_outputs
@@ -186,6 +193,76 @@ def summarize_experiments(
     typer.echo(
         "wrote experiment reports: "
         f"{result['summary_csv']}, {result['summary_md']}, {result['run_metadata']}"
+    )
+
+
+@app.command()
+def run_ablation_study(
+    cases_root: Path = Path("experiment_cases"),
+    output_root: Path = Path("outputs/ablations"),
+) -> None:
+    summary = run_ablations(cases_root=cases_root, output_root=output_root)
+    typer.echo(
+        f"ran offline ablation study for {summary['case_count']} case(s) "
+        f"across {len(summary['conditions'])} condition(s); wrote {output_root / 'summary.md'}"
+    )
+
+
+@app.command()
+def prepare_openai_pilot(
+    pilot: Path = typer.Option(..., "--pilot"),
+    model: str = typer.Option(..., "--model"),
+    case_id: list[str] | None = typer.Option(None, "--case-id"),
+    repetitions: int | None = typer.Option(None, "--repetitions"),
+) -> None:
+    try:
+        plan = prepare_openai_pilot_plan(
+            pilot_path=pilot,
+            model=model,
+            case_ids=case_id,
+            repetitions=repetitions,
+        )
+    except (CloudPilotError, ValueError) as exc:
+        typer.echo(f"OpenAI pilot preparation refused: {exc}", err=True)
+        raise typer.Exit(code=1) from exc
+    typer.echo(
+        f"prepared offline OpenAI pilot plan with {plan['planned_request_count']} request(s); "
+        f"wrote outputs/cloud_pilots/{plan['pilot_id']}/dry_run_plan.json"
+    )
+
+
+@app.command()
+def run_openai_pilot(
+    pilot: Path = typer.Option(..., "--pilot"),
+    model: str = typer.Option(..., "--model"),
+    execute: bool = typer.Option(False, "--execute"),
+    allow_unsafe_synthetic_baseline: bool = typer.Option(False, "--allow-unsafe-synthetic-baseline"),
+    case_id: list[str] | None = typer.Option(None, "--case-id"),
+    repetitions: int | None = typer.Option(None, "--repetitions"),
+) -> None:
+    try:
+        result = run_openai_pilot_plan(
+            pilot_path=pilot,
+            model=model,
+            execute=execute,
+            allow_unsafe_synthetic_baseline=allow_unsafe_synthetic_baseline,
+            case_ids=case_id,
+            repetitions=repetitions,
+        )
+    except (CloudPilotError, ValueError) as exc:
+        typer.echo(f"OpenAI pilot execution refused: {exc}", err=True)
+        raise typer.Exit(code=1) from exc
+    typer.echo(f"completed OpenAI pilot execution with {len(result['results'])} recorded result(s)")
+
+
+@app.command()
+def summarize_openai_pilot(
+    pilot_id: str = typer.Option(..., "--pilot-id"),
+) -> None:
+    result = summarize_openai_pilot_outputs(pilot_id=pilot_id)
+    typer.echo(
+        f"wrote OpenAI pilot reports for {len(result['rows'])} run row(s) under "
+        f"outputs/cloud_pilots/{pilot_id}"
     )
 
 
