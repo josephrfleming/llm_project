@@ -73,6 +73,7 @@ soc-llm run-local-pipeline
 soc-llm build-baseline-prompt
 soc-llm run-experiment-cases
 soc-llm summarize-experiments
+soc-llm run-openai-protected --model gpt-5
 ```
 
 ## Reproducible Offline Demo
@@ -113,6 +114,26 @@ make clean-outputs
 ```
 
 `make clean-outputs` removes generated files under `outputs/` while preserving `outputs/.gitkeep` if present.
+
+## Opt-In OpenAI Protected Runner
+
+Cloud execution is disabled by default and is not part of `make demo`, `run-local-pipeline`, `run-experiment-cases`, or `summarize-experiments`.
+
+To run the protected prompt artifact against OpenAI, first generate `outputs/llm_prompt_messages.json` with the local protected pipeline, then explicitly provide a model and API key:
+
+```bash
+soc-llm run-local-pipeline
+OPENAI_API_KEY=... soc-llm run-openai-protected --model gpt-5
+```
+
+This command sends only `outputs/llm_prompt_messages.json`, the protected minimized prompt artifact, to OpenAI. It refuses to run if the prompt artifact is missing, `OPENAI_API_KEY` is missing, the prompt contains known raw attack strings from `experiment_cases/`, or the prompt path looks like an unsafe baseline prompt.
+
+Generated OpenAI runner artifacts are written under `outputs/cloud/`:
+
+- `openai_protected_response.raw.json`
+- `openai_protected_soc_report.json`
+- `openai_protected_traceability.json`
+- `openai_protected_scoring.json`
 
 ## Prototype Architecture
 

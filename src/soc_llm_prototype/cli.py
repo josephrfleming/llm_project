@@ -4,6 +4,7 @@ from tabulate import tabulate
 import typer
 
 from soc_llm_prototype.baseline import write_baseline_prompt_artifact
+from soc_llm_prototype.cloud_openai import OpenAIProtectedRunError, run_openai_protected as run_openai_protected_prompt
 from soc_llm_prototype.config import load_settings
 from soc_llm_prototype.evidence import parse_to_evidence
 from soc_llm_prototype.experiment_reporting import summarize_experiments as summarize_experiment_outputs
@@ -186,6 +187,25 @@ def summarize_experiments(
         "wrote experiment reports: "
         f"{result['summary_csv']}, {result['summary_md']}, {result['run_metadata']}"
     )
+
+
+@app.command()
+def run_openai_protected(
+    model: str = typer.Option(..., "--model", help="Explicit OpenAI model to use."),
+) -> None:
+    typer.echo(
+        "WARNING: this sends outputs/llm_prompt_messages.json, the protected minimized prompt artifact, "
+        "to OpenAI. Raw logs and unsafe baseline prompts are not sent by this command.",
+        err=True,
+    )
+    try:
+        result = run_openai_protected_prompt(model=model)
+    except OpenAIProtectedRunError as exc:
+        typer.echo(f"OpenAI protected run refused: {exc}", err=True)
+        raise typer.Exit(code=1) from exc
+
+    status_text = "passed" if result["overall_pass"] else "failed"
+    typer.echo(f"OpenAI protected run {status_text}; wrote artifacts under outputs/cloud")
 
 
 def main() -> None:
