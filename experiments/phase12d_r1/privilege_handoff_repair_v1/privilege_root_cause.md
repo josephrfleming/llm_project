@@ -1,0 +1,9 @@
+# Code-level root cause
+
+Historical experiments/phase12d/source_visibility_smoke_gate_v1/manual_smoke.sh checks terminal stdin/stdout, runs `/usr/bin/sudo -v`, then execs the Python helper. scripts/phase12d/manual_smoke.py additionally runs `sudo -n -v` in its parent context. Thus authentication and a noninteractive validation DID occur before launch; the defect is the subsequent launch boundary, not the absence of all parent authentication.
+
+smoke_gate.protocol.capture_argv derives Phase12C's `timeout --signal=INT --kill-after=30s 600s sudo -- /usr/bin/zeek ...`. The local launch() uses Popen(start_new_session=True), which performs setsid before exec: the child becomes a new session leader without the parent's controlling terminal. stdin is omitted (inherited terminal descriptor, not DEVNULL or PIPE); inheriting that descriptor does not retain the controlling terminal. stdout is an append-mode diagnostic file; stderr is redirected to stdout. Default timeout also manages a process group; no --foreground is present. No additional shell mediates this launch.
+
+The actual capture sudo lacks -n. Its execution context could not use authorization and it attempted authentication with no controlling terminal. Closed diagnostics explicitly report a terminal and password are required. The wrapper exited 1; monitor() raised before the readiness loop admitted any action. Parent `sudo -n -v` did not establish that the capture context could execute an authorized workload.
+
+This is confirmed as a context-dependent privilege handoff failure. The precise sudo timestamp policy (tty versus parent-PID or another configured policy) was not inspected and is not asserted. No sudo authentication or policy changes were performed in this audit. The repair retains terminal/session context and makes child authentication strictly noninteractive; local policy compatibility remains a human-preflight question.

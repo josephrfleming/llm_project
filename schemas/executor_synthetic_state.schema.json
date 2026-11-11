@@ -1,0 +1,154 @@
+{
+  "$defs": {
+    "Scope": {
+      "additionalProperties": false,
+      "properties": {
+        "host": {
+          "minLength": 1,
+          "title": "Host",
+          "type": "string"
+        },
+        "boot": {
+          "minLength": 1,
+          "title": "Boot",
+          "type": "string"
+        },
+        "collector": {
+          "minLength": 1,
+          "title": "Collector",
+          "type": "string"
+        },
+        "sensor": {
+          "minLength": 1,
+          "title": "Sensor",
+          "type": "string"
+        },
+        "capture": {
+          "minLength": 1,
+          "title": "Capture",
+          "type": "string"
+        },
+        "network_namespace": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Network Namespace"
+        },
+        "clock_error_ns": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Clock Error Ns"
+        }
+      },
+      "required": [
+        "host",
+        "boot",
+        "collector",
+        "sensor",
+        "capture"
+      ],
+      "title": "Scope",
+      "type": "object"
+    },
+    "TargetIdentity": {
+      "additionalProperties": false,
+      "properties": {
+        "candidate_id": {
+          "title": "Candidate Id",
+          "type": "string"
+        },
+        "case_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Case Id"
+        },
+        "process_ref": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Process Ref"
+        },
+        "source_scope": {
+          "$ref": "#/$defs/Scope"
+        },
+        "source_profile": {
+          "title": "Source Profile",
+          "type": "string"
+        }
+      },
+      "required": [
+        "candidate_id",
+        "case_id",
+        "process_ref",
+        "source_scope",
+        "source_profile"
+      ],
+      "title": "TargetIdentity",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "synthetic-executor-state/1.0.0",
+      "default": "synthetic-executor-state/1.0.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "synthetic": {
+      "const": true,
+      "title": "Synthetic",
+      "type": "boolean"
+    },
+    "target": {
+      "$ref": "#/$defs/TargetIdentity"
+    },
+    "target_present": {
+      "title": "Target Present",
+      "type": "boolean"
+    },
+    "simulation_enabled": {
+      "title": "Simulation Enabled",
+      "type": "boolean"
+    },
+    "observed_at": {
+      "format": "date-time",
+      "title": "Observed At",
+      "type": "string"
+    }
+  },
+  "required": [
+    "synthetic",
+    "target",
+    "target_present",
+    "simulation_enabled",
+    "observed_at"
+  ],
+  "title": "SyntheticState",
+  "type": "object"
+}

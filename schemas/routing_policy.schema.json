@@ -1,0 +1,80 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "version": {
+      "default": "fixture-policy/2.0.0",
+      "title": "Version",
+      "type": "string"
+    },
+    "window_seconds": {
+      "default": 60,
+      "maximum": 86400,
+      "minimum": 0,
+      "title": "Window Seconds",
+      "type": "integer"
+    },
+    "minimum_history": {
+      "default": 20,
+      "minimum": 2,
+      "title": "Minimum History",
+      "type": "integer"
+    },
+    "rare_max_count": {
+      "default": 1,
+      "minimum": 0,
+      "title": "Rare Max Count",
+      "type": "integer"
+    },
+    "repeated_count": {
+      "default": 3,
+      "minimum": 2,
+      "title": "Repeated Count",
+      "type": "integer"
+    },
+    "investigate_threshold": {
+      "default": 5,
+      "minimum": 1,
+      "title": "Investigate Threshold",
+      "type": "integer"
+    },
+    "rule_weight": {
+      "default": 5,
+      "minimum": 0,
+      "title": "Rule Weight",
+      "type": "integer"
+    },
+    "relation_weight": {
+      "default": 2,
+      "minimum": 0,
+      "title": "Relation Weight",
+      "type": "integer"
+    },
+    "rarity_weight": {
+      "default": 1,
+      "minimum": 0,
+      "title": "Rarity Weight",
+      "type": "integer"
+    },
+    "severity_weight": {
+      "default": 5,
+      "minimum": 0,
+      "title": "Severity Weight",
+      "type": "integer"
+    },
+    "disagreement_weight": {
+      "default": 3,
+      "minimum": 0,
+      "title": "Disagreement Weight",
+      "type": "integer"
+    },
+    "max_events": {
+      "default": 1000,
+      "maximum": 10000,
+      "minimum": 1,
+      "title": "Max Events",
+      "type": "integer"
+    }
+  },
+  "title": "RoutingPolicy",
+  "type": "object"
+}

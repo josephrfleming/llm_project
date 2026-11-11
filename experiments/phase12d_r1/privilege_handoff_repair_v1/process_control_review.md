@@ -1,0 +1,11 @@
+# Process ownership and shutdown
+
+owned_pids.json records 215324 (nginx), 215325/215326 (TCP services), 215327 (DNS service), 215330 (timeout control process), as inferred from launch order. A read-only ps query and /proc audit found all five absent. No signal was sent. The historical file records only integer PIDs, not process start times: it cannot prove absence of unrecorded descendants or identify a reused PID. No claim is made about unrelated processes. No cleanup is currently indicated.
+
+If a later audit finds a recorded PID present, inspect `/proc/PID/stat`, cmdline, executable, parent and start time against this session before any human cleanup. A PID match alone is insufficient authorization to kill; do not use process-name killing.
+
+The successor retains the timeout Popen object as the exact capture control process. --foreground avoids timeout's separate foreground process-group behavior, and start_new_session=False retains the human terminal/session. stdin=DEVNULL and sudo -n prohibit child password input. Combined stdout/stderr remains in capture_diagnostics.txt. The argv suffix starting at /usr/bin/zeek is byte-for-byte unchanged.
+
+The supervisor polls that control process and sends SIGINT to it, which timeout forwards to its direct sudo child; sudo forwards to Zeek. The 600-second deadline and --kill-after=30s stay in argv. Normal exit status propagates Zeek -> sudo -> timeout; timeout expiry or wrapper errors are not Zeek success. Readiness still requires `listening on lo`; any premature child exit aborts. Services retain their individual Popen references and unchanged terminate/wait/kill cleanup.
+
+--foreground means timeout does not directly time out grandchildren (local timeout --help). Delivery to privileged Zeek depends on sudo forwarding; it has not been live-validated here. The supervisor waits 35 seconds after SIGINT; nonzero or unconfirmed closure fails closed and requires human exact-process inspection. It never treats control-process disappearance alone as clean Zeek completion. The minimal human preflight must demonstrate clean SIGINT/exit-zero behavior in the real terminal. No authentication policy, persistent capability or root process-name cleanup is introduced.

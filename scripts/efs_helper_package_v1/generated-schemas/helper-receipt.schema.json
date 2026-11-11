@@ -1,0 +1,246 @@
+{
+  "$defs": {
+    "Verification": {
+      "additionalProperties": false,
+      "properties": {
+        "evaluated_at": {
+          "format": "date-time",
+          "title": "Evaluated At",
+          "type": "string"
+        },
+        "mode": {
+          "default": "CURRENT",
+          "enum": [
+            "CURRENT",
+            "HISTORICAL"
+          ],
+          "title": "Mode",
+          "type": "string"
+        },
+        "reason": {
+          "title": "Reason",
+          "type": "string"
+        },
+        "state": {
+          "enum": [
+            "AUTHORIZED",
+            "DENIED",
+            "EXPIRED",
+            "INVALID",
+            "SCOPE_INSUFFICIENT",
+            "FEATURE_UNAVAILABLE"
+          ],
+          "title": "State",
+          "type": "string"
+        }
+      },
+      "required": [
+        "state",
+        "reason",
+        "evaluated_at"
+      ],
+      "title": "Verification",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "actual_kernel_application": {
+      "enum": [
+        "UNVERIFIED",
+        "NOT_ATTEMPTED",
+        "ACKNOWLEDGED_AND_READ_BACK",
+        "UNCERTAIN",
+        "OWNED_OBSERVED"
+      ],
+      "title": "Actual Kernel Application",
+      "type": "string"
+    },
+    "authorization_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Authorization Id"
+    },
+    "backend": {
+      "enum": [
+        "TEST_DOUBLE",
+        "LIBNFTABLES_1_1_3"
+      ],
+      "title": "Backend",
+      "type": "string"
+    },
+    "connection_restoration": {
+      "const": "NOT_TESTED",
+      "default": "NOT_TESTED",
+      "title": "Connection Restoration",
+      "type": "string"
+    },
+    "details": {
+      "additionalProperties": true,
+      "title": "Details",
+      "type": "object"
+    },
+    "enforcement_state": {
+      "enum": [
+        "NOT_EXECUTED",
+        "ACKNOWLEDGED",
+        "UNCERTAIN"
+      ],
+      "title": "Enforcement State",
+      "type": "string"
+    },
+    "independent_connection_effect": {
+      "const": "NOT_TESTED",
+      "default": "NOT_TESTED",
+      "title": "Independent Connection Effect",
+      "type": "string"
+    },
+    "input_sha256": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Input Sha256"
+    },
+    "intended_denial_observed": {
+      "const": "NOT_TESTED",
+      "default": "NOT_TESTED",
+      "title": "Intended Denial Observed",
+      "type": "string"
+    },
+    "observed_at": {
+      "format": "date-time",
+      "title": "Observed At",
+      "type": "string"
+    },
+    "previous_receipt_sha256": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Previous Receipt Sha256"
+    },
+    "proposal_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Proposal Id"
+    },
+    "reason": {
+      "title": "Reason",
+      "type": "string"
+    },
+    "receipt_id": {
+      "title": "Receipt Id",
+      "type": "string"
+    },
+    "removal_state": {
+      "default": "NOT_REQUESTED",
+      "enum": [
+        "NOT_REQUESTED",
+        "SIMULATED",
+        "OWNED_ELEMENT_ABSENT",
+        "UNCONFIRMED"
+      ],
+      "title": "Removal State",
+      "type": "string"
+    },
+    "schema_version": {
+      "const": "lab-tcp-helper-receipt/1",
+      "default": "lab-tcp-helper-receipt/1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "sequence": {
+      "default": 0,
+      "title": "Sequence",
+      "type": "integer"
+    },
+    "state": {
+      "enum": [
+        "REFUSED",
+        "RESERVED",
+        "APPLIED",
+        "UNKNOWN",
+        "UNKNOWN_CONFLICT",
+        "RECOVERED_ACTIVE",
+        "NO_ACTIVE_BLOCK",
+        "RESTORED",
+        "RESTORATION_UNCONFIRMED",
+        "BOOT_CHANGED"
+      ],
+      "title": "State",
+      "type": "string"
+    },
+    "system_change": {
+      "anyOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "System Change"
+    },
+    "use_key": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Use Key"
+    },
+    "verification": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Verification"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    }
+  },
+  "required": [
+    "receipt_id",
+    "use_key",
+    "authorization_id",
+    "proposal_id",
+    "state",
+    "reason",
+    "backend",
+    "actual_kernel_application",
+    "enforcement_state",
+    "system_change",
+    "observed_at",
+    "input_sha256",
+    "details"
+  ],
+  "title": "HelperReceipt",
+  "type": "object"
+}

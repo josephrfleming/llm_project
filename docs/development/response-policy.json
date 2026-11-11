@@ -1,0 +1,11 @@
+{
+  "schema_version": "development-response-policy/1.0.0",
+  "response_policy_id": "development.fresh-openat.require-review",
+  "version": "1.0.0",
+  "development": true,
+  "source_profile": "tracee-v0.24.1-openat-numeric",
+  "operation": "openat",
+  "routing_rule_id": "development.fresh-openat-dev-001.exact-path",
+  "routing_rule_version": "1.0.0",
+  "match_action": "REQUIRE_REVIEW"
+}

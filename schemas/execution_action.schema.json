@@ -1,0 +1,33 @@
+{
+  "$defs": {
+    "SimulationParameters": {
+      "additionalProperties": false,
+      "properties": {
+        "marker": {
+          "const": "CONTAINMENT_SIMULATION_ONLY",
+          "default": "CONTAINMENT_SIMULATION_ONLY",
+          "title": "Marker",
+          "type": "string"
+        }
+      },
+      "title": "SimulationParameters",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "action_type": {
+      "const": "SIMULATE_CONTAINMENT",
+      "title": "Action Type",
+      "type": "string"
+    },
+    "parameters": {
+      "$ref": "#/$defs/SimulationParameters"
+    }
+  },
+  "required": [
+    "action_type"
+  ],
+  "title": "Action",
+  "type": "object"
+}

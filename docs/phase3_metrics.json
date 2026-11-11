@@ -1,0 +1,70 @@
+{
+  "all_sizes_graph_and_case_replay": true,
+  "all_sizes_raw_bytes_unchanged": true,
+  "implementation_sha256": "51308be1f089e3abc1ccaaff673a96f99fe1364224647f179f5dcb392ae2d13a",
+  "integrity": {
+    "case_provenance_complete": true,
+    "graph_replay": true,
+    "hypothesis_observation_separation": true,
+    "journal_replay": true,
+    "raw_evidence_verified": 30
+  },
+  "measurements": [
+    {
+      "candidate_to_case_grouping_seconds": 0.00153,
+      "candidates": 30,
+      "cases": 10,
+      "edges": 320,
+      "events": 30,
+      "graph_construction_seconds": 0.015184,
+      "index_hit_count": 100,
+      "index_hits_auth_session": 20,
+      "index_hits_destination_ip": 10,
+      "index_hits_host": 30,
+      "index_hits_process": 20,
+      "index_hits_user": 20,
+      "maximum_degree": 30,
+      "nodes": 141,
+      "phase2_routing_seconds": 0.026298,
+      "relationship_lookups": 20
+    },
+    {
+      "candidate_to_case_grouping_seconds": 0.011657,
+      "candidates": 300,
+      "cases": 100,
+      "edges": 3200,
+      "events": 300,
+      "graph_construction_seconds": 0.149982,
+      "index_hit_count": 1000,
+      "index_hits_auth_session": 200,
+      "index_hits_destination_ip": 100,
+      "index_hits_host": 300,
+      "index_hits_process": 200,
+      "index_hits_user": 200,
+      "maximum_degree": 300,
+      "nodes": 1401,
+      "phase2_routing_seconds": 0.817302,
+      "relationship_lookups": 200
+    },
+    {
+      "candidate_to_case_grouping_seconds": 0.043231,
+      "candidates": 900,
+      "cases": 300,
+      "edges": 9600,
+      "events": 900,
+      "graph_construction_seconds": 0.466094,
+      "index_hit_count": 3000,
+      "index_hits_auth_session": 600,
+      "index_hits_destination_ip": 300,
+      "index_hits_host": 900,
+      "index_hits_process": 600,
+      "index_hits_user": 600,
+      "maximum_degree": 900,
+      "nodes": 4201,
+      "phase2_routing_seconds": 7.660846,
+      "relationship_lookups": 600
+    }
+  ],
+  "python": "3.14.7",
+  "scope": "single local fixture run; engineering validation, not scalability proof"
+}

@@ -1,0 +1,210 @@
+{
+  "$defs": {
+    "Verification": {
+      "additionalProperties": false,
+      "properties": {
+        "state": {
+          "enum": [
+            "AUTHORIZED",
+            "DENIED",
+            "EXPIRED",
+            "INVALID",
+            "SCOPE_INSUFFICIENT",
+            "FEATURE_UNAVAILABLE"
+          ],
+          "title": "State",
+          "type": "string"
+        },
+        "reason": {
+          "title": "Reason",
+          "type": "string"
+        },
+        "evaluated_at": {
+          "format": "date-time",
+          "title": "Evaluated At",
+          "type": "string"
+        },
+        "mode": {
+          "default": "CURRENT",
+          "enum": [
+            "CURRENT",
+            "HISTORICAL"
+          ],
+          "title": "Mode",
+          "type": "string"
+        }
+      },
+      "required": [
+        "state",
+        "reason",
+        "evaluated_at"
+      ],
+      "title": "Verification",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "lab-tcp-receipt/1",
+      "default": "lab-tcp-receipt/1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "receipt_id": {
+      "title": "Receipt Id",
+      "type": "string"
+    },
+    "use_key": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Use Key"
+    },
+    "authorization_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Authorization Id"
+    },
+    "proposal_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Proposal Id"
+    },
+    "state": {
+      "enum": [
+        "REFUSED",
+        "RESERVED",
+        "APPLIED",
+        "UNKNOWN",
+        "UNKNOWN_CONFLICT",
+        "RECOVERED_ACTIVE",
+        "NO_ACTIVE_BLOCK",
+        "RESTORED",
+        "RESTORATION_UNCONFIRMED",
+        "BOOT_CHANGED"
+      ],
+      "title": "State",
+      "type": "string"
+    },
+    "reason": {
+      "title": "Reason",
+      "type": "string"
+    },
+    "backend": {
+      "const": "TEST_DOUBLE",
+      "default": "TEST_DOUBLE",
+      "title": "Backend",
+      "type": "string"
+    },
+    "actual_kernel_application": {
+      "const": "UNVERIFIED",
+      "default": "UNVERIFIED",
+      "title": "Actual Kernel Application",
+      "type": "string"
+    },
+    "intended_denial_observed": {
+      "const": "NOT_TESTED",
+      "default": "NOT_TESTED",
+      "title": "Intended Denial Observed",
+      "type": "string"
+    },
+    "connection_restoration": {
+      "const": "NOT_TESTED",
+      "default": "NOT_TESTED",
+      "title": "Connection Restoration",
+      "type": "string"
+    },
+    "enforcement_state": {
+      "const": "NOT_EXECUTED",
+      "default": "NOT_EXECUTED",
+      "title": "Enforcement State",
+      "type": "string"
+    },
+    "system_change": {
+      "const": false,
+      "default": false,
+      "title": "System Change",
+      "type": "boolean"
+    },
+    "verification": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Verification"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "observed_at": {
+      "format": "date-time",
+      "title": "Observed At",
+      "type": "string"
+    },
+    "input_sha256": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Input Sha256"
+    },
+    "sequence": {
+      "default": 0,
+      "title": "Sequence",
+      "type": "integer"
+    },
+    "previous_receipt_sha256": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Previous Receipt Sha256"
+    },
+    "details": {
+      "additionalProperties": true,
+      "title": "Details",
+      "type": "object"
+    }
+  },
+  "required": [
+    "receipt_id",
+    "use_key",
+    "authorization_id",
+    "proposal_id",
+    "state",
+    "reason",
+    "observed_at",
+    "input_sha256",
+    "details"
+  ],
+  "title": "Receipt",
+  "type": "object"
+}

@@ -1,0 +1,13 @@
+title: Fixture Shell Connection to Test Port
+id: 5b41b770-e7d6-4e86-ae28-c261dba0f303
+status: experimental
+date: 2026-09-07
+description: Project-owned synthetic test rule; not a production detection.
+logsource:
+  category: network_connection
+detection:
+  selection:
+    Image|endswith: '\powershell.exe'
+    DestinationPort: 4444
+  condition: selection
+level: medium

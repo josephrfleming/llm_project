@@ -1,0 +1,32 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "proposal_id": {
+      "title": "Proposal Id",
+      "type": "string"
+    },
+    "action": {
+      "title": "Action",
+      "type": "string"
+    },
+    "target": {
+      "title": "Target",
+      "type": "string"
+    },
+    "claim_ids": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Claim Ids",
+      "type": "array"
+    }
+  },
+  "required": [
+    "proposal_id",
+    "action",
+    "target",
+    "claim_ids"
+  ],
+  "title": "ResponseProposal",
+  "type": "object"
+}

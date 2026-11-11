@@ -1,0 +1,151 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "API_endpoint_class": {
+      "title": "Api Endpoint Class",
+      "type": "string"
+    },
+    "context_window": {
+      "exclusiveMinimum": 0,
+      "title": "Context Window",
+      "type": "integer"
+    },
+    "deployment_class": {
+      "enum": [
+        "LOCAL_CLASS",
+        "FRONTIER",
+        "UNKNOWN"
+      ],
+      "title": "Deployment Class",
+      "type": "string"
+    },
+    "max_output_tokens": {
+      "exclusiveMinimum": 0,
+      "title": "Max Output Tokens",
+      "type": "integer"
+    },
+    "model_family": {
+      "title": "Model Family",
+      "type": "string"
+    },
+    "model_version_or_snapshot_if_available": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Model Version Or Snapshot If Available"
+    },
+    "open_weight_status_if_known": {
+      "anyOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Open Weight Status If Known"
+    },
+    "parameter_count_if_public": {
+      "anyOf": [
+        {
+          "exclusiveMinimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Parameter Count If Public"
+    },
+    "profile_id": {
+      "title": "Profile Id",
+      "type": "string"
+    },
+    "provider": {
+      "title": "Provider",
+      "type": "string"
+    },
+    "provider_model_name": {
+      "title": "Provider Model Name",
+      "type": "string"
+    },
+    "reasoning_setting": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Reasoning Setting"
+    },
+    "request_timestamp": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Request Timestamp"
+    },
+    "response_timestamp": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Response Timestamp"
+    },
+    "schema_version": {
+      "const": "phase4/1.0",
+      "default": "phase4/1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "serving_metadata": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "title": "Serving Metadata",
+      "type": "object"
+    },
+    "temperature": {
+      "maximum": 2,
+      "minimum": 0,
+      "title": "Temperature",
+      "type": "number"
+    }
+  },
+  "required": [
+    "profile_id",
+    "provider",
+    "provider_model_name",
+    "model_family",
+    "deployment_class",
+    "context_window",
+    "temperature",
+    "max_output_tokens",
+    "API_endpoint_class"
+  ],
+  "title": "ModelProfile",
+  "type": "object"
+}

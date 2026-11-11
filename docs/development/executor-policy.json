@@ -1,0 +1,15 @@
+{
+  "schema_version": "development-executor-policy/1.0.0",
+  "policy_id": "development.simulation-only.executor",
+  "version": "1.0.0",
+  "development_only": true,
+  "backend": "SIMULATED",
+  "allowed_action_classes": ["SIMULATE_CONTAINMENT"],
+  "required_authorization_scope": "AUTHORIZE_SIMULATED_ACTION_ONLY",
+  "allowed_response_policy_ids": ["development.fresh-openat.require-review"],
+  "allowed_authorization_policy_ids": ["development.TEST-ONLY.simulation"],
+  "required_source_profiles": ["tracee-v0.24.1-openat-numeric"],
+  "maximum_authorization_age_seconds": 300,
+  "maximum_authorization_lifetime_seconds": 300,
+  "maximum_state_age_seconds": 30
+}

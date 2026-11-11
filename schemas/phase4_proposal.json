@@ -1,0 +1,291 @@
+{
+  "$defs": {
+    "EvidenceQuery": {
+      "additionalProperties": false,
+      "properties": {
+        "case_id": {
+          "title": "Case Id",
+          "type": "string"
+        },
+        "evidence_query_id": {
+          "title": "Evidence Query Id",
+          "type": "string"
+        },
+        "expected_hypothesis_effect": {
+          "minLength": 1,
+          "title": "Expected Hypothesis Effect",
+          "type": "string"
+        },
+        "reason": {
+          "minLength": 1,
+          "title": "Reason",
+          "type": "string"
+        },
+        "requested_entity_ids": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Requested Entity Ids",
+          "type": "array"
+        },
+        "requested_event_ids": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Requested Event Ids",
+          "type": "array"
+        },
+        "requested_raw_fields": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Requested Raw Fields",
+          "type": "array"
+        },
+        "requested_relation_types": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Requested Relation Types",
+          "type": "array"
+        },
+        "snapshot_id": {
+          "title": "Snapshot Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "evidence_query_id",
+        "case_id",
+        "snapshot_id",
+        "reason",
+        "expected_hypothesis_effect"
+      ],
+      "title": "EvidenceQuery",
+      "type": "object"
+    },
+    "ProposedClaim": {
+      "additionalProperties": false,
+      "properties": {
+        "assumptions": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Assumptions",
+          "type": "array"
+        },
+        "claim_text": {
+          "minLength": 1,
+          "title": "Claim Text",
+          "type": "string"
+        },
+        "claim_type": {
+          "enum": [
+            "PROCESS_OBSERVED",
+            "NETWORK_CONNECTION_OBSERVED",
+            "FILE_CREATION_OBSERVED",
+            "RETRIEVAL_REQUESTED",
+            "RETRIEVAL_COMPLETED",
+            "AUTHENTICATION_OBSERVED",
+            "AUTHENTICATION_SUCCEEDED",
+            "POSSIBLE_LATERAL_MOVEMENT"
+          ],
+          "title": "Claim Type",
+          "type": "string"
+        },
+        "confidence_category": {
+          "default": "UNASSESSED",
+          "enum": [
+            "LOW",
+            "MODERATE",
+            "HIGH",
+            "UNASSESSED"
+          ],
+          "title": "Confidence Category",
+          "type": "string"
+        },
+        "contradicted_by": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Contradicted By",
+          "type": "array"
+        },
+        "epistemic_status": {
+          "const": "MODEL_INFERENCE",
+          "default": "MODEL_INFERENCE",
+          "title": "Epistemic Status",
+          "type": "string"
+        },
+        "subject_event_id": {
+          "title": "Subject Event Id",
+          "type": "string"
+        },
+        "supported_by": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Supported By",
+          "type": "array"
+        }
+      },
+      "required": [
+        "claim_text",
+        "claim_type",
+        "subject_event_id",
+        "supported_by"
+      ],
+      "title": "ProposedClaim",
+      "type": "object"
+    },
+    "ProposedHypothesis": {
+      "additionalProperties": false,
+      "properties": {
+        "confidence_category": {
+          "default": "UNASSESSED",
+          "enum": [
+            "LOW",
+            "MODERATE",
+            "HIGH",
+            "UNASSESSED"
+          ],
+          "title": "Confidence Category",
+          "type": "string"
+        },
+        "contradicted_by": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Contradicted By",
+          "type": "array"
+        },
+        "epistemic_status": {
+          "const": "MODEL_INFERENCE",
+          "default": "MODEL_INFERENCE",
+          "title": "Epistemic Status",
+          "type": "string"
+        },
+        "hypothesis_type": {
+          "title": "Hypothesis Type",
+          "type": "string"
+        },
+        "missing_evidence": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Missing Evidence",
+          "type": "array"
+        },
+        "statement": {
+          "title": "Statement",
+          "type": "string"
+        },
+        "supported_by": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Supported By",
+          "type": "array"
+        }
+      },
+      "required": [
+        "hypothesis_type",
+        "statement",
+        "supported_by",
+        "missing_evidence"
+      ],
+      "title": "ProposedHypothesis",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "abstain": {
+      "title": "Abstain",
+      "type": "boolean"
+    },
+    "abstain_reason": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Abstain Reason"
+    },
+    "analysis_id": {
+      "title": "Analysis Id",
+      "type": "string"
+    },
+    "case_id": {
+      "title": "Case Id",
+      "type": "string"
+    },
+    "packet_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Packet Sha256",
+      "type": "string"
+    },
+    "proposed_claims": {
+      "items": {
+        "$ref": "#/$defs/ProposedClaim"
+      },
+      "title": "Proposed Claims",
+      "type": "array"
+    },
+    "proposed_evidence_queries": {
+      "items": {
+        "$ref": "#/$defs/EvidenceQuery"
+      },
+      "title": "Proposed Evidence Queries",
+      "type": "array"
+    },
+    "proposed_hypotheses": {
+      "items": {
+        "$ref": "#/$defs/ProposedHypothesis"
+      },
+      "title": "Proposed Hypotheses",
+      "type": "array"
+    },
+    "schema_version": {
+      "const": "phase4/1.0",
+      "default": "phase4/1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "snapshot_id": {
+      "title": "Snapshot Id",
+      "type": "string"
+    },
+    "uncertainty_statements": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Uncertainty Statements",
+      "type": "array"
+    }
+  },
+  "required": [
+    "analysis_id",
+    "case_id",
+    "snapshot_id",
+    "packet_sha256",
+    "proposed_claims",
+    "proposed_hypotheses",
+    "proposed_evidence_queries",
+    "uncertainty_statements",
+    "abstain"
+  ],
+  "title": "Proposal",
+  "type": "object"
+}

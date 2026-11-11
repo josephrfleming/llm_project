@@ -1,0 +1,14 @@
+{
+  "schema_version": "endpoint-inbox-config/1.0.0",
+  "sources": [
+    {
+      "source_id": "synthetic-source",
+      "source": "tracee",
+      "source_profile": "tracee-v0.24.1-openat-numeric",
+      "host": "synthetic-guest",
+      "boot": "synthetic-boot",
+      "collector_session": "synthetic-session",
+      "sensor": "synthetic-sensor"
+    }
+  ]
+}

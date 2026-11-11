@@ -1,0 +1,12 @@
+{
+  "schema_version": "endpoint-path-policy/1.0.0",
+  "rule_id": "development.tracee.openat.watchlisted-path",
+  "version": "1.0.0",
+  "title": "Investigate an openat attempt whose observed absolute pathname exactly matches a configured watchlisted pathname.",
+  "development": true,
+  "source_profile": "tracee-v0.24.1-openat-numeric",
+  "operation": "openat",
+  "match": "observed-absolute-pathname-exact",
+  "watchlisted_pathnames": ["/lab/efs-demo/protected.txt"],
+  "decision": "INVESTIGATE"
+}

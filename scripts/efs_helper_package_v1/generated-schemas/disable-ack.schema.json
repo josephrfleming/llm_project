@@ -1,0 +1,40 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "acknowledgement_id": {
+      "title": "Acknowledgement Id",
+      "type": "string"
+    },
+    "disabled": {
+      "const": true,
+      "default": true,
+      "title": "Disabled",
+      "type": "boolean"
+    },
+    "journal_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Journal Sha256",
+      "type": "string"
+    },
+    "receipt_ids": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Receipt Ids",
+      "type": "array"
+    },
+    "schema_version": {
+      "const": "lab-tcp-helper-disable-ack/1",
+      "default": "lab-tcp-helper-disable-ack/1",
+      "title": "Schema Version",
+      "type": "string"
+    }
+  },
+  "required": [
+    "acknowledgement_id",
+    "journal_sha256",
+    "receipt_ids"
+  ],
+  "title": "DisableAcknowledgement",
+  "type": "object"
+}

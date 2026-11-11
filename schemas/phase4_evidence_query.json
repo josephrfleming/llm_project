@@ -1,0 +1,68 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "case_id": {
+      "title": "Case Id",
+      "type": "string"
+    },
+    "evidence_query_id": {
+      "title": "Evidence Query Id",
+      "type": "string"
+    },
+    "expected_hypothesis_effect": {
+      "minLength": 1,
+      "title": "Expected Hypothesis Effect",
+      "type": "string"
+    },
+    "reason": {
+      "minLength": 1,
+      "title": "Reason",
+      "type": "string"
+    },
+    "requested_entity_ids": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Requested Entity Ids",
+      "type": "array"
+    },
+    "requested_event_ids": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Requested Event Ids",
+      "type": "array"
+    },
+    "requested_raw_fields": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Requested Raw Fields",
+      "type": "array"
+    },
+    "requested_relation_types": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Requested Relation Types",
+      "type": "array"
+    },
+    "snapshot_id": {
+      "title": "Snapshot Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "evidence_query_id",
+    "case_id",
+    "snapshot_id",
+    "reason",
+    "expected_hypothesis_effect"
+  ],
+  "title": "EvidenceQuery",
+  "type": "object"
+}

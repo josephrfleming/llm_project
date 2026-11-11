@@ -1,0 +1,258 @@
+{
+  "$defs": {
+    "ApprovedSource": {
+      "additionalProperties": false,
+      "properties": {
+        "source_id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,79}$",
+          "title": "Source Id",
+          "type": "string"
+        },
+        "source": {
+          "const": "tracee",
+          "title": "Source",
+          "type": "string"
+        },
+        "source_profile": {
+          "const": "tracee-v0.24.1-openat-numeric",
+          "title": "Source Profile",
+          "type": "string"
+        },
+        "host": {
+          "maxLength": 256,
+          "minLength": 1,
+          "title": "Host",
+          "type": "string"
+        },
+        "boot": {
+          "maxLength": 256,
+          "minLength": 1,
+          "title": "Boot",
+          "type": "string"
+        },
+        "collector_session": {
+          "maxLength": 256,
+          "minLength": 1,
+          "title": "Collector Session",
+          "type": "string"
+        },
+        "sensor": {
+          "maxLength": 256,
+          "minLength": 1,
+          "title": "Sensor",
+          "type": "string"
+        },
+        "network_namespace": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Network Namespace"
+        },
+        "clock_error_ns": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Clock Error Ns"
+        }
+      },
+      "required": [
+        "source_id",
+        "source",
+        "source_profile",
+        "host",
+        "boot",
+        "collector_session",
+        "sensor"
+      ],
+      "title": "ApprovedSource",
+      "type": "object"
+    },
+    "Segment": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "endpoint-segment/1.0.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "publication": {
+          "const": "COMPLETE",
+          "title": "Publication",
+          "type": "string"
+        },
+        "source_id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,79}$",
+          "title": "Source Id",
+          "type": "string"
+        },
+        "source": {
+          "title": "Source",
+          "type": "string"
+        },
+        "source_profile": {
+          "title": "Source Profile",
+          "type": "string"
+        },
+        "boot": {
+          "maxLength": 256,
+          "minLength": 1,
+          "title": "Boot",
+          "type": "string"
+        },
+        "collector_session": {
+          "maxLength": 256,
+          "minLength": 1,
+          "title": "Collector Session",
+          "type": "string"
+        },
+        "segment_id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,79}$",
+          "title": "Segment Id",
+          "type": "string"
+        },
+        "file": {
+          "const": "tracee.jsonl",
+          "title": "File",
+          "type": "string"
+        },
+        "byte_length": {
+          "minimum": 1,
+          "title": "Byte Length",
+          "type": "integer"
+        },
+        "sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Sha256",
+          "type": "string"
+        },
+        "record_count": {
+          "minimum": 1,
+          "title": "Record Count",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "schema_version",
+        "publication",
+        "source_id",
+        "source",
+        "source_profile",
+        "boot",
+        "collector_session",
+        "segment_id",
+        "file",
+        "byte_length",
+        "sha256",
+        "record_count"
+      ],
+      "title": "Segment",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "kind": {
+      "const": "ENDPOINT_SEGMENT_ACCEPTANCE",
+      "title": "Kind",
+      "type": "string"
+    },
+    "version": {
+      "const": "endpoint-handoff/1.0.0",
+      "title": "Version",
+      "type": "string"
+    },
+    "segment": {
+      "$ref": "#/$defs/Segment"
+    },
+    "approved_source": {
+      "$ref": "#/$defs/ApprovedSource"
+    },
+    "segment_key": {
+      "pattern": "^endpoint_segment_[0-9a-f]{64}$",
+      "title": "Segment Key",
+      "type": "string"
+    },
+    "config_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Config Sha256",
+      "type": "string"
+    },
+    "manifest_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Manifest Sha256",
+      "type": "string"
+    },
+    "rule_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Rule Sha256",
+      "type": "string"
+    },
+    "source_key": {
+      "pattern": "^endpoint_source_[0-9a-f]{64}$",
+      "title": "Source Key",
+      "type": "string"
+    },
+    "routing_id": {
+      "pattern": "^endpoint_route_[0-9a-f]{64}$",
+      "title": "Routing Id",
+      "type": "string"
+    },
+    "candidate_ids": {
+      "items": {
+        "pattern": "^candidate_[0-9a-f]{64}$",
+        "type": "string"
+      },
+      "title": "Candidate Ids",
+      "type": "array"
+    },
+    "case_ids": {
+      "items": {
+        "pattern": "^endpoint_case_[0-9a-f]{64}$",
+        "type": "string"
+      },
+      "title": "Case Ids",
+      "type": "array"
+    },
+    "implementation_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Implementation Sha256",
+      "type": "string"
+    },
+    "acceptance_id": {
+      "pattern": "^endpoint_acceptance_[0-9a-f]{64}$",
+      "title": "Acceptance Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "kind",
+    "version",
+    "segment",
+    "approved_source",
+    "segment_key",
+    "config_sha256",
+    "manifest_sha256",
+    "rule_sha256",
+    "source_key",
+    "routing_id",
+    "candidate_ids",
+    "case_ids",
+    "implementation_sha256",
+    "acceptance_id"
+  ],
+  "title": "Acceptance",
+  "type": "object"
+}

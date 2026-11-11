@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "evidence-first-soc"
+version = "0.3.0"
+description = "Local provenance-aware telemetry and deterministic routing and temporal evidence graphs"
+requires-python = ">=3.11"
+dependencies = ["pydantic>=2.7,<3", "duckdb>=1.1,<2", "networkx>=3.2,<4", "pysigma==0.11.23", "pyyaml==6.0.3"]
+
+[project.optional-dependencies]
+authorization = ["cryptography>=44,<51"]
+test = ["pytest>=8,<10", "jsonschema>=4.22,<5"]
+
+[project.scripts]
+soc = "evidence_first_soc.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.setuptools.package-data]
+evidence_first_soc = ["routing/rules/*.yml"]

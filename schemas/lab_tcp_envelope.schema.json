@@ -1,0 +1,360 @@
+{
+  "$defs": {
+    "Parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "action_type": {
+          "const": "LAB_DENY_NEW_TCP_ENDPOINT_V1",
+          "default": "LAB_DENY_NEW_TCP_ENDPOINT_V1",
+          "title": "Action Type",
+          "type": "string"
+        },
+        "target_id": {
+          "const": "lab-tcp-loopback-001",
+          "default": "lab-tcp-loopback-001",
+          "title": "Target Id",
+          "type": "string"
+        },
+        "protocol": {
+          "const": "TCP",
+          "default": "TCP",
+          "title": "Protocol",
+          "type": "string"
+        },
+        "address_family": {
+          "const": "IPv4",
+          "default": "IPv4",
+          "title": "Address Family",
+          "type": "string"
+        },
+        "destination_address": {
+          "const": "127.0.0.1",
+          "default": "127.0.0.1",
+          "title": "Destination Address",
+          "type": "string"
+        },
+        "destination_port": {
+          "default": 18080,
+          "maximum": 18080,
+          "minimum": 18080,
+          "title": "Destination Port",
+          "type": "integer"
+        },
+        "duration_seconds": {
+          "default": 10,
+          "maximum": 10,
+          "minimum": 10,
+          "title": "Duration Seconds",
+          "type": "integer"
+        },
+        "namespace_instance": {
+          "format": "uuid",
+          "title": "Namespace Instance",
+          "type": "string"
+        },
+        "enrollment_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Enrollment Sha256",
+          "type": "string"
+        },
+        "guest_boot_id": {
+          "format": "uuid",
+          "title": "Guest Boot Id",
+          "type": "string"
+        },
+        "firewall_template_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Firewall Template Sha256",
+          "type": "string"
+        }
+      },
+      "required": [
+        "namespace_instance",
+        "enrollment_sha256",
+        "guest_boot_id",
+        "firewall_template_sha256"
+      ],
+      "title": "Parameters",
+      "type": "object"
+    },
+    "Proposal": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "lab-tcp-action-proposal/1",
+          "default": "lab-tcp-action-proposal/1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "proposal_id": {
+          "title": "Proposal Id",
+          "type": "string"
+        },
+        "decision": {
+          "const": "PROPOSE_ACTION",
+          "default": "PROPOSE_ACTION",
+          "title": "Decision",
+          "type": "string"
+        },
+        "parameters": {
+          "$ref": "#/$defs/Parameters"
+        },
+        "response_decision_id": {
+          "title": "Response Decision Id",
+          "type": "string"
+        },
+        "response_decision_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Response Decision Sha256",
+          "type": "string"
+        },
+        "candidate_id": {
+          "title": "Candidate Id",
+          "type": "string"
+        },
+        "case_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Case Id"
+        },
+        "evidence_references": {
+          "additionalProperties": true,
+          "title": "Evidence References",
+          "type": "object"
+        },
+        "scenario_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Scenario Sha256",
+          "type": "string"
+        },
+        "executor_policy_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Executor Policy Sha256",
+          "type": "string"
+        },
+        "design_sha256": {
+          "const": "7d5b548b4891fceaba6717ea550242058cff94d759a04c3151bcd9ccb84a5b71",
+          "default": "7d5b548b4891fceaba6717ea550242058cff94d759a04c3151bcd9ccb84a5b71",
+          "title": "Design Sha256",
+          "type": "string"
+        },
+        "authorization_state": {
+          "const": "NOT_AUTHORIZED",
+          "default": "NOT_AUTHORIZED",
+          "title": "Authorization State",
+          "type": "string"
+        },
+        "enforcement_state": {
+          "const": "NOT_EXECUTED",
+          "default": "NOT_EXECUTED",
+          "title": "Enforcement State",
+          "type": "string"
+        },
+        "rationale": {
+          "const": "Explicit operator development test; no network threat inferred.",
+          "default": "Explicit operator development test; no network threat inferred.",
+          "title": "Rationale",
+          "type": "string"
+        }
+      },
+      "required": [
+        "proposal_id",
+        "parameters",
+        "response_decision_id",
+        "response_decision_sha256",
+        "candidate_id",
+        "case_id",
+        "evidence_references",
+        "scenario_sha256",
+        "executor_policy_sha256"
+      ],
+      "title": "Proposal",
+      "type": "object"
+    },
+    "Request": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "lab-tcp-enforcement-request/1",
+          "default": "lab-tcp-enforcement-request/1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "request_id": {
+          "title": "Request Id",
+          "type": "string"
+        },
+        "proposal": {
+          "$ref": "#/$defs/Proposal"
+        },
+        "trust_policy_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Trust Policy Sha256",
+          "type": "string"
+        },
+        "nonce": {
+          "pattern": "^[0-9a-f]{32}$",
+          "title": "Nonce",
+          "type": "string"
+        },
+        "created_at": {
+          "format": "date-time",
+          "title": "Created At",
+          "type": "string"
+        },
+        "expires_at_ceiling": {
+          "format": "date-time",
+          "title": "Expires At Ceiling",
+          "type": "string"
+        },
+        "latest_start_at": {
+          "format": "date-time",
+          "title": "Latest Start At",
+          "type": "string"
+        },
+        "cleanup_deadline_ceiling": {
+          "format": "date-time",
+          "title": "Cleanup Deadline Ceiling",
+          "type": "string"
+        }
+      },
+      "required": [
+        "request_id",
+        "proposal",
+        "trust_policy_sha256",
+        "nonce",
+        "created_at",
+        "expires_at_ceiling",
+        "latest_start_at",
+        "cleanup_deadline_ceiling"
+      ],
+      "title": "Request",
+      "type": "object"
+    },
+    "Signed": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "lab-tcp-enforcement-signed/1",
+          "default": "lab-tcp-enforcement-signed/1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "request_id": {
+          "title": "Request Id",
+          "type": "string"
+        },
+        "request_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Request Sha256",
+          "type": "string"
+        },
+        "proposal_id": {
+          "title": "Proposal Id",
+          "type": "string"
+        },
+        "proposal_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Proposal Sha256",
+          "type": "string"
+        },
+        "approver_id": {
+          "title": "Approver Id",
+          "type": "string"
+        },
+        "public_key_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Public Key Sha256",
+          "type": "string"
+        },
+        "authentication_method": {
+          "const": "ED25519",
+          "default": "ED25519",
+          "title": "Authentication Method",
+          "type": "string"
+        },
+        "decision": {
+          "enum": [
+            "APPROVE",
+            "DENY"
+          ],
+          "title": "Decision",
+          "type": "string"
+        },
+        "scope": {
+          "const": "AUTHORIZE_ONE_LAB_TCP_DENIAL_V1",
+          "default": "AUTHORIZE_ONE_LAB_TCP_DENIAL_V1",
+          "title": "Scope",
+          "type": "string"
+        },
+        "action": {
+          "const": "LAB_DENY_NEW_TCP_ENDPOINT_V1",
+          "default": "LAB_DENY_NEW_TCP_ENDPOINT_V1",
+          "title": "Action",
+          "type": "string"
+        },
+        "issued_at": {
+          "format": "date-time",
+          "title": "Issued At",
+          "type": "string"
+        },
+        "expires_at": {
+          "format": "date-time",
+          "title": "Expires At",
+          "type": "string"
+        }
+      },
+      "required": [
+        "request_id",
+        "request_sha256",
+        "proposal_id",
+        "proposal_sha256",
+        "approver_id",
+        "public_key_sha256",
+        "decision",
+        "issued_at",
+        "expires_at"
+      ],
+      "title": "Signed",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "lab-tcp-enforcement-envelope/1",
+      "default": "lab-tcp-enforcement-envelope/1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "authorization_id": {
+      "title": "Authorization Id",
+      "type": "string"
+    },
+    "request": {
+      "$ref": "#/$defs/Request"
+    },
+    "signed": {
+      "$ref": "#/$defs/Signed"
+    },
+    "signature_hex": {
+      "pattern": "^[0-9a-f]{128}$",
+      "title": "Signature Hex",
+      "type": "string"
+    }
+  },
+  "required": [
+    "authorization_id",
+    "request",
+    "signed",
+    "signature_hex"
+  ],
+  "title": "Envelope",
+  "type": "object"
+}

@@ -1,0 +1,13 @@
+title: Controlled SNI with reported TLS establishment
+id: a841b770-e7d6-4e86-ae28-c261dba0f604
+status: experimental
+description: 'RESEARCH_TEST_RULE: controlled source predicate; not a production detection.'
+author: Evidence-first SOC research fixtures
+logsource:
+  category: tls_handshake_observation
+detection:
+  selection:
+    server_name|endswith: .phase11f-rule-test.invalid
+    established: true
+  condition: selection
+level: informational

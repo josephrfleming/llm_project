@@ -1,0 +1,81 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "endpoint-segment/1.0.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "publication": {
+      "const": "COMPLETE",
+      "title": "Publication",
+      "type": "string"
+    },
+    "source_id": {
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,79}$",
+      "title": "Source Id",
+      "type": "string"
+    },
+    "source": {
+      "title": "Source",
+      "type": "string"
+    },
+    "source_profile": {
+      "title": "Source Profile",
+      "type": "string"
+    },
+    "boot": {
+      "maxLength": 256,
+      "minLength": 1,
+      "title": "Boot",
+      "type": "string"
+    },
+    "collector_session": {
+      "maxLength": 256,
+      "minLength": 1,
+      "title": "Collector Session",
+      "type": "string"
+    },
+    "segment_id": {
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,79}$",
+      "title": "Segment Id",
+      "type": "string"
+    },
+    "file": {
+      "const": "tracee.jsonl",
+      "title": "File",
+      "type": "string"
+    },
+    "byte_length": {
+      "minimum": 1,
+      "title": "Byte Length",
+      "type": "integer"
+    },
+    "sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Sha256",
+      "type": "string"
+    },
+    "record_count": {
+      "minimum": 1,
+      "title": "Record Count",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "schema_version",
+    "publication",
+    "source_id",
+    "source",
+    "source_profile",
+    "boot",
+    "collector_session",
+    "segment_id",
+    "file",
+    "byte_length",
+    "sha256",
+    "record_count"
+  ],
+  "title": "Segment",
+  "type": "object"
+}

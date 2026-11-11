@@ -1,0 +1,13 @@
+# Threat model
+
+Telemetry may contain attacker-influenced strings, false sensor assertions, malformed JSON, ambiguous timestamps, reused process IDs, and unknown fields. The core treats input as data: there is no eval, subprocess dispatch, template execution, model client, or response integration. Synthetic fixture command lines are never executed.
+
+Preservation happens before parse rejection. Duplicate JSON keys, nonfinite JSON constants, invalid UTF-8, non-object records, and malformed records are rejected explicitly. Invalid or timezone-ambiguous timestamps fail normalization; missing time is explicit unknown. Sysmon UtcTime has UTC semantics. Unknown event types remain available without invented semantics. Input field shapes outside the supported adapter contract fail normalization rather than silently coercing malformed nested containers.
+
+Exact bytes, digests, source offsets, and deterministic replay support investigation of accidental changes. Read-only file permissions and exclusive writes guard routine mistakes; they do not defend against the owning user, root, or an attacker able to rewrite the store and metadata. Sensor identity and telemetry correctness are not authenticated. The raw store can hold sensitive usernames, paths, command lines, and messages: use local filesystem access controls and do not commit runtime data.
+
+Taint labels are evidence properties. Unmapped fields are also untrusted. There is no claim that taint prevents prompt injection, no future model context sanitizer in this phase, and no LLM as final authority. Queries are bounded and parameterized; no arbitrary SQL CLI is exposed. Case correlations require evidence IDs but may still be misleading due to forged telemetry or clock skew. Same-user reflects an asserted local name, not verified identity. Temporal-nearby means time proximity only.
+
+Resource exhaustion remains a limitation: files are streamed by line but single line size, parsed object depth, total stored bytes, and case size are not production bounded. Use small trusted-size research exports. Multiwriter safety, crash recovery, signed provenance, clock uncertainty models, cross-sensor identity reconciliation, schema-version migration, and production hardening remain future work.
+
+Response interfaces contain no action implementations. Model reasoning and execution stubs always raise. OPA, human authorization enforcement, and simulated response arrive in future phases. Phase 1 performs no provider calls, attack execution, firewall changes, host isolation, account disabling, process termination, or production-network modifications.

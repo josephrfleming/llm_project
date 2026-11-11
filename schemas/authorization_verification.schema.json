@@ -1,0 +1,66 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "authorization_state": {
+      "enum": [
+        "AUTHORIZED",
+        "DENIED",
+        "EXPIRED",
+        "INVALID",
+        "NOT_APPLICABLE"
+      ],
+      "title": "Authorization State",
+      "type": "string"
+    },
+    "enforcement_state": {
+      "const": "NOT_EXECUTED",
+      "default": "NOT_EXECUTED",
+      "title": "Enforcement State",
+      "type": "string"
+    },
+    "authorization_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Authorization Id"
+    },
+    "evaluated_at": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Evaluated At"
+    },
+    "mode": {
+      "enum": [
+        "CURRENT",
+        "HISTORICAL"
+      ],
+      "title": "Mode",
+      "type": "string"
+    },
+    "reason": {
+      "title": "Reason",
+      "type": "string"
+    }
+  },
+  "required": [
+    "authorization_state",
+    "evaluated_at",
+    "mode",
+    "reason"
+  ],
+  "title": "VerificationResult",
+  "type": "object"
+}

@@ -1,0 +1,23 @@
+{
+  "candidate_cases": 5,
+  "candidate_count": 8,
+  "candidates_per_source_event": 1.0,
+  "deterministic_replay_agreement": 1.0,
+  "history_events": 0,
+  "indeterminate_evaluations": 0,
+  "malformed_evaluations": 0,
+  "missing_field_frequency": {},
+  "provenance_completeness": 1.0,
+  "raw_bytes_unchanged": true,
+  "raw_records_verified": 8,
+  "routing_state_counts": {
+    "IGNORE": 3,
+    "INSUFFICIENT_EVIDENCE": 0,
+    "INVESTIGATE": 5,
+    "RETAIN": 0
+  },
+  "rule_matches": 6,
+  "rules_loaded": 4,
+  "source_events": 8,
+  "unsupported_evaluations": 0
+}

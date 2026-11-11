@@ -1,0 +1,13 @@
+title: Controlled TCP destination port
+id: a841b770-e7d6-4e86-ae28-c261dba0f601
+status: experimental
+description: 'RESEARCH_TEST_RULE: controlled source predicate; not a production detection.'
+author: Evidence-first SOC research fixtures
+logsource:
+  category: connection_summary
+detection:
+  selection:
+    proto: tcp
+    id.resp_p: 65001
+  condition: selection
+level: informational

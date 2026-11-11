@@ -1,0 +1,976 @@
+{
+  "$defs": {
+    "Candidate": {
+      "additionalProperties": false,
+      "properties": {
+        "candidate_id": {
+          "title": "Candidate Id",
+          "type": "string"
+        },
+        "source_event_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Source Event Ids",
+          "type": "array"
+        },
+        "related_entity_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Related Entity Ids",
+          "type": "array"
+        },
+        "signal_components": {
+          "items": {
+            "$ref": "#/$defs/Component"
+          },
+          "title": "Signal Components",
+          "type": "array"
+        },
+        "signals": {
+          "items": {
+            "$ref": "#/$defs/Signal"
+          },
+          "title": "Signals",
+          "type": "array"
+        },
+        "deterministic_rule_matches": {
+          "items": {
+            "$ref": "#/$defs/Signal"
+          },
+          "title": "Deterministic Rule Matches",
+          "type": "array"
+        },
+        "sigma_matches": {
+          "items": {
+            "$ref": "#/$defs/Evaluation"
+          },
+          "title": "Sigma Matches",
+          "type": "array"
+        },
+        "rule_evaluations": {
+          "items": {
+            "$ref": "#/$defs/Evaluation"
+          },
+          "title": "Rule Evaluations",
+          "type": "array"
+        },
+        "temporal_relationships": {
+          "items": {
+            "$ref": "#/$defs/Signal"
+          },
+          "title": "Temporal Relationships",
+          "type": "array"
+        },
+        "rarity_signals": {
+          "items": {
+            "$ref": "#/$defs/Signal"
+          },
+          "title": "Rarity Signals",
+          "type": "array"
+        },
+        "routing_decision": {
+          "$ref": "#/$defs/RoutingState"
+        },
+        "routing_reasons": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Routing Reasons",
+          "type": "array"
+        },
+        "priority": {
+          "title": "Priority",
+          "type": "integer"
+        },
+        "evidence_quality": {
+          "enum": [
+            "COMPLETE",
+            "PARTIAL"
+          ],
+          "title": "Evidence Quality",
+          "type": "string"
+        },
+        "uncertainty": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Uncertainty",
+          "type": "array"
+        },
+        "provenance": {
+          "items": {
+            "$ref": "#/$defs/RawReference"
+          },
+          "title": "Provenance",
+          "type": "array"
+        },
+        "derivation": {
+          "$ref": "#/$defs/Derivation"
+        },
+        "policy_version": {
+          "title": "Policy Version",
+          "type": "string"
+        },
+        "policy_sha256": {
+          "title": "Policy Sha256",
+          "type": "string"
+        },
+        "ruleset_snapshot": {
+          "title": "Ruleset Snapshot",
+          "type": "string"
+        },
+        "binding_version": {
+          "title": "Binding Version",
+          "type": "string"
+        },
+        "input_snapshot": {
+          "title": "Input Snapshot",
+          "type": "string"
+        },
+        "created_at": {
+          "format": "date-time",
+          "title": "Created At",
+          "type": "string"
+        }
+      },
+      "required": [
+        "candidate_id",
+        "source_event_ids",
+        "related_entity_ids",
+        "signal_components",
+        "signals",
+        "deterministic_rule_matches",
+        "sigma_matches",
+        "rule_evaluations",
+        "temporal_relationships",
+        "rarity_signals",
+        "routing_decision",
+        "routing_reasons",
+        "priority",
+        "evidence_quality",
+        "uncertainty",
+        "provenance",
+        "derivation",
+        "policy_version",
+        "policy_sha256",
+        "ruleset_snapshot",
+        "binding_version",
+        "input_snapshot",
+        "created_at"
+      ],
+      "title": "Candidate",
+      "type": "object"
+    },
+    "Component": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "score": {
+          "title": "Score",
+          "type": "integer"
+        },
+        "signal_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Signal Ids",
+          "type": "array"
+        }
+      },
+      "required": [
+        "name",
+        "score",
+        "signal_ids"
+      ],
+      "title": "Component",
+      "type": "object"
+    },
+    "Derivation": {
+      "additionalProperties": false,
+      "properties": {
+        "source_event_ids": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Source Event Ids",
+          "type": "array"
+        },
+        "transformation": {
+          "title": "Transformation",
+          "type": "string"
+        },
+        "version": {
+          "default": "0.1.0",
+          "title": "Version",
+          "type": "string"
+        },
+        "output_id": {
+          "title": "Output Id",
+          "type": "string"
+        },
+        "timestamp": {
+          "format": "date-time",
+          "title": "Timestamp",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source_event_ids",
+        "transformation",
+        "output_id",
+        "timestamp"
+      ],
+      "title": "Derivation",
+      "type": "object"
+    },
+    "Diagnostic": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "enum": [
+            "UNSUPPORTED_RULE",
+            "MALFORMED_RULE"
+          ],
+          "title": "Code",
+          "type": "string"
+        },
+        "message": {
+          "title": "Message",
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "message"
+      ],
+      "title": "Diagnostic",
+      "type": "object"
+    },
+    "Entity": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "enum": [
+            "host",
+            "process",
+            "user",
+            "ip",
+            "domain",
+            "file"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "key": {
+          "title": "Key",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "key"
+      ],
+      "title": "Entity",
+      "type": "object"
+    },
+    "Evaluation": {
+      "additionalProperties": false,
+      "properties": {
+        "rule": {
+          "$ref": "#/$defs/RuleReference"
+        },
+        "state": {
+          "$ref": "#/$defs/EvaluationState"
+        },
+        "source_event_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Source Event Ids",
+          "type": "array"
+        },
+        "required_fields": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Required Fields",
+          "type": "array"
+        },
+        "unavailable_fields": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Unavailable Fields",
+          "type": "array"
+        },
+        "malformed_fields": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Malformed Fields",
+          "type": "array"
+        },
+        "reason": {
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "rule",
+        "state",
+        "source_event_ids",
+        "reason"
+      ],
+      "title": "Evaluation",
+      "type": "object"
+    },
+    "EvaluationState": {
+      "enum": [
+        "MATCH",
+        "NO_MATCH",
+        "INDETERMINATE_MISSING_FIELD",
+        "UNSUPPORTED_RULE",
+        "MALFORMED_INPUT"
+      ],
+      "title": "EvaluationState",
+      "type": "string"
+    },
+    "Event": {
+      "additionalProperties": false,
+      "properties": {
+        "event_id": {
+          "title": "Event Id",
+          "type": "string"
+        },
+        "timestamp": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Timestamp"
+        },
+        "source": {
+          "title": "Source",
+          "type": "string"
+        },
+        "sensor": {
+          "title": "Sensor",
+          "type": "string"
+        },
+        "event_type": {
+          "enum": [
+            "process_creation",
+            "network_connection",
+            "dns",
+            "authentication",
+            "alert",
+            "file",
+            "unknown"
+          ],
+          "title": "Event Type",
+          "type": "string"
+        },
+        "entities": {
+          "items": {
+            "$ref": "#/$defs/Entity"
+          },
+          "title": "Entities",
+          "type": "array"
+        },
+        "relations": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Relations",
+          "type": "array"
+        },
+        "observation_status": {
+          "$ref": "#/$defs/ObservationStatus",
+          "default": "OBSERVED"
+        },
+        "provenance": {
+          "$ref": "#/$defs/Derivation"
+        },
+        "attacker_influenceability": {
+          "additionalProperties": {
+            "$ref": "#/$defs/Influence"
+          },
+          "title": "Attacker Influenceability",
+          "type": "object"
+        },
+        "parser_confidence": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Parser Confidence",
+          "type": "number"
+        },
+        "derivation": {
+          "items": {
+            "$ref": "#/$defs/Derivation"
+          },
+          "title": "Derivation",
+          "type": "array"
+        },
+        "raw_reference": {
+          "$ref": "#/$defs/RawReference"
+        },
+        "facts": {
+          "additionalProperties": {
+            "$ref": "#/$defs/Fact"
+          },
+          "title": "Facts",
+          "type": "object"
+        },
+        "uncertainty": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Uncertainty",
+          "type": "array"
+        },
+        "original_fields": {
+          "additionalProperties": true,
+          "title": "Original Fields",
+          "type": "object"
+        }
+      },
+      "required": [
+        "event_id",
+        "timestamp",
+        "source",
+        "sensor",
+        "event_type",
+        "provenance",
+        "parser_confidence",
+        "raw_reference",
+        "facts",
+        "original_fields"
+      ],
+      "title": "Event",
+      "type": "object"
+    },
+    "Fact": {
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "default": null,
+          "title": "Value"
+        },
+        "status": {
+          "$ref": "#/$defs/ObservationStatus",
+          "default": "OBSERVED"
+        },
+        "influenceability": {
+          "$ref": "#/$defs/Influence",
+          "default": "UNKNOWN"
+        },
+        "source_path": {
+          "title": "Source Path",
+          "type": "string"
+        },
+        "unknown_reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Unknown Reason"
+        }
+      },
+      "required": [
+        "source_path"
+      ],
+      "title": "Fact",
+      "type": "object"
+    },
+    "Influence": {
+      "enum": [
+        "ATTACKER_INFLUENCEABLE",
+        "UNKNOWN"
+      ],
+      "title": "Influence",
+      "type": "string"
+    },
+    "ObservationStatus": {
+      "enum": [
+        "OBSERVED",
+        "DERIVED_DETERMINISTIC",
+        "MODEL_INFERENCE",
+        "EXTERNAL_KNOWLEDGE",
+        "ANALYST_ASSERTION"
+      ],
+      "title": "ObservationStatus",
+      "type": "string"
+    },
+    "RawReference": {
+      "additionalProperties": false,
+      "properties": {
+        "raw_record_id": {
+          "title": "Raw Record Id",
+          "type": "string"
+        },
+        "sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Sha256",
+          "type": "string"
+        },
+        "source": {
+          "enum": [
+            "suricata",
+            "zeek",
+            "sysmon",
+            "wazuh",
+            "snort"
+          ],
+          "title": "Source",
+          "type": "string"
+        },
+        "sensor": {
+          "title": "Sensor",
+          "type": "string"
+        },
+        "source_file": {
+          "title": "Source File",
+          "type": "string"
+        },
+        "source_event_identity": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source Event Identity"
+        },
+        "ingest_timestamp": {
+          "format": "date-time",
+          "title": "Ingest Timestamp",
+          "type": "string"
+        },
+        "parser_version": {
+          "default": "0.1.0",
+          "title": "Parser Version",
+          "type": "string"
+        },
+        "normalizer_version": {
+          "default": "0.1.0",
+          "title": "Normalizer Version",
+          "type": "string"
+        },
+        "byte_offset": {
+          "minimum": 0,
+          "title": "Byte Offset",
+          "type": "integer"
+        },
+        "byte_length": {
+          "exclusiveMinimum": 0,
+          "title": "Byte Length",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "raw_record_id",
+        "sha256",
+        "source",
+        "sensor",
+        "source_file",
+        "ingest_timestamp",
+        "byte_offset",
+        "byte_length"
+      ],
+      "title": "RawReference",
+      "type": "object"
+    },
+    "RoutingPolicy": {
+      "additionalProperties": false,
+      "properties": {
+        "version": {
+          "default": "fixture-policy/2.0.0",
+          "title": "Version",
+          "type": "string"
+        },
+        "window_seconds": {
+          "default": 60,
+          "maximum": 86400,
+          "minimum": 0,
+          "title": "Window Seconds",
+          "type": "integer"
+        },
+        "minimum_history": {
+          "default": 20,
+          "minimum": 2,
+          "title": "Minimum History",
+          "type": "integer"
+        },
+        "rare_max_count": {
+          "default": 1,
+          "minimum": 0,
+          "title": "Rare Max Count",
+          "type": "integer"
+        },
+        "repeated_count": {
+          "default": 3,
+          "minimum": 2,
+          "title": "Repeated Count",
+          "type": "integer"
+        },
+        "investigate_threshold": {
+          "default": 5,
+          "minimum": 1,
+          "title": "Investigate Threshold",
+          "type": "integer"
+        },
+        "rule_weight": {
+          "default": 5,
+          "minimum": 0,
+          "title": "Rule Weight",
+          "type": "integer"
+        },
+        "relation_weight": {
+          "default": 2,
+          "minimum": 0,
+          "title": "Relation Weight",
+          "type": "integer"
+        },
+        "rarity_weight": {
+          "default": 1,
+          "minimum": 0,
+          "title": "Rarity Weight",
+          "type": "integer"
+        },
+        "severity_weight": {
+          "default": 5,
+          "minimum": 0,
+          "title": "Severity Weight",
+          "type": "integer"
+        },
+        "disagreement_weight": {
+          "default": 3,
+          "minimum": 0,
+          "title": "Disagreement Weight",
+          "type": "integer"
+        },
+        "max_events": {
+          "default": 1000,
+          "maximum": 10000,
+          "minimum": 1,
+          "title": "Max Events",
+          "type": "integer"
+        }
+      },
+      "title": "RoutingPolicy",
+      "type": "object"
+    },
+    "RoutingState": {
+      "enum": [
+        "IGNORE",
+        "RETAIN",
+        "INVESTIGATE",
+        "INSUFFICIENT_EVIDENCE"
+      ],
+      "title": "RoutingState",
+      "type": "string"
+    },
+    "RuleReference": {
+      "additionalProperties": false,
+      "properties": {
+        "rule_id": {
+          "title": "Rule Id",
+          "type": "string"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "source_path": {
+          "title": "Source Path",
+          "type": "string"
+        },
+        "sha256": {
+          "title": "Sha256",
+          "type": "string"
+        },
+        "rule_version": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Rule Version"
+        },
+        "parser_version": {
+          "title": "Parser Version",
+          "type": "string"
+        },
+        "implementation_version": {
+          "title": "Implementation Version",
+          "type": "string"
+        },
+        "implementation_sha256": {
+          "title": "Implementation Sha256",
+          "type": "string"
+        },
+        "binding_sha256": {
+          "title": "Binding Sha256",
+          "type": "string"
+        },
+        "binding_version": {
+          "title": "Binding Version",
+          "type": "string"
+        },
+        "ruleset_snapshot": {
+          "default": "",
+          "title": "Ruleset Snapshot",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "SUPPORTED",
+            "UNSUPPORTED",
+            "MALFORMED"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "diagnostic": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Diagnostic"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "rule_id",
+        "title",
+        "source_path",
+        "sha256",
+        "parser_version",
+        "implementation_version",
+        "implementation_sha256",
+        "binding_sha256",
+        "binding_version",
+        "status"
+      ],
+      "title": "RuleReference",
+      "type": "object"
+    },
+    "Signal": {
+      "additionalProperties": false,
+      "properties": {
+        "signal_id": {
+          "title": "Signal Id",
+          "type": "string"
+        },
+        "kind": {
+          "title": "Kind",
+          "type": "string"
+        },
+        "value": {
+          "title": "Value",
+          "type": "string"
+        },
+        "weight": {
+          "title": "Weight",
+          "type": "integer"
+        },
+        "source_event_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Source Event Ids",
+          "type": "array"
+        },
+        "derivation_rule": {
+          "title": "Derivation Rule",
+          "type": "string"
+        },
+        "derivation_version": {
+          "title": "Derivation Version",
+          "type": "string"
+        },
+        "derivation_sha256": {
+          "title": "Derivation Sha256",
+          "type": "string"
+        },
+        "time_start": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Time Start"
+        },
+        "time_end": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Time End"
+        },
+        "count": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Count"
+        },
+        "population": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Population"
+        }
+      },
+      "required": [
+        "signal_id",
+        "kind",
+        "value",
+        "weight",
+        "source_event_ids",
+        "derivation_rule",
+        "derivation_version",
+        "derivation_sha256"
+      ],
+      "title": "Signal",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "run_id": {
+      "title": "Run Id",
+      "type": "string"
+    },
+    "implementation_version": {
+      "title": "Implementation Version",
+      "type": "string"
+    },
+    "policy": {
+      "$ref": "#/$defs/RoutingPolicy"
+    },
+    "policy_sha256": {
+      "title": "Policy Sha256",
+      "type": "string"
+    },
+    "binding_version": {
+      "title": "Binding Version",
+      "type": "string"
+    },
+    "rules": {
+      "items": {
+        "$ref": "#/$defs/RuleReference"
+      },
+      "title": "Rules",
+      "type": "array"
+    },
+    "input_snapshot": {
+      "title": "Input Snapshot",
+      "type": "string"
+    },
+    "events": {
+      "items": {
+        "$ref": "#/$defs/Event"
+      },
+      "title": "Events",
+      "type": "array"
+    },
+    "history": {
+      "items": {
+        "$ref": "#/$defs/Event"
+      },
+      "title": "History",
+      "type": "array"
+    },
+    "candidates": {
+      "items": {
+        "$ref": "#/$defs/Candidate"
+      },
+      "title": "Candidates",
+      "type": "array"
+    },
+    "metrics": {
+      "additionalProperties": {
+        "anyOf": [
+          {
+            "type": "integer"
+          },
+          {
+            "type": "number"
+          },
+          {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "type": "object"
+          }
+        ]
+      },
+      "title": "Metrics",
+      "type": "object"
+    }
+  },
+  "required": [
+    "run_id",
+    "implementation_version",
+    "policy",
+    "policy_sha256",
+    "binding_version",
+    "rules",
+    "input_snapshot",
+    "events",
+    "history",
+    "candidates",
+    "metrics"
+  ],
+  "title": "RoutingRun",
+  "type": "object"
+}

@@ -1,0 +1,65 @@
+{
+  "$defs": {
+    "Proposal": {
+      "additionalProperties": false,
+      "properties": {
+        "proposal_type": {
+          "enum": [
+            "PROPOSED_SEMANTIC_CLAIM",
+            "PROPOSED_HYPOTHESIS",
+            "PROPOSED_EVIDENCE_QUERY"
+          ],
+          "title": "Proposal Type",
+          "type": "string"
+        },
+        "statement": {
+          "title": "Statement",
+          "type": "string"
+        },
+        "evidence_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence Ids",
+          "type": "array"
+        },
+        "assumptions": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Assumptions",
+          "type": "array"
+        },
+        "epistemic_status": {
+          "const": "PROPOSAL",
+          "default": "PROPOSAL",
+          "title": "Epistemic Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "proposal_type",
+        "statement",
+        "evidence_ids",
+        "assumptions"
+      ],
+      "title": "Proposal",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "proposals": {
+      "items": {
+        "$ref": "#/$defs/Proposal"
+      },
+      "title": "Proposals",
+      "type": "array"
+    }
+  },
+  "required": [
+    "proposals"
+  ],
+  "title": "ProposalBatch",
+  "type": "object"
+}

@@ -1,0 +1,15 @@
+title: Fixture PowerShell Encoded Argument
+id: 5b41b770-e7d6-4e86-ae28-c261dba0f301
+status: experimental
+date: 2026-09-07
+description: Project-owned synthetic test rule; not a production detection.
+logsource:
+  category: process_creation
+detection:
+  selection:
+    Image|endswith: '\powershell.exe'
+    CommandLine|contains:
+      - '-EncodedCommand'
+      - '-enc '
+  condition: selection
+level: medium

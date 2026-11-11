@@ -1,0 +1,308 @@
+{
+  "$defs": {
+    "ClaimEdge": {
+      "additionalProperties": false,
+      "properties": {
+        "edge_id": {
+          "title": "Edge Id",
+          "type": "string"
+        },
+        "provenance": {
+          "items": {
+            "$ref": "#/$defs/RawReference"
+          },
+          "minItems": 1,
+          "title": "Provenance",
+          "type": "array"
+        },
+        "relation": {
+          "enum": [
+            "SUPPORTED_BY",
+            "PARTIALLY_SUPPORTED_BY",
+            "WEAKENED_BY",
+            "CONTRADICTED_BY",
+            "REQUIRES",
+            "MISSING",
+            "DERIVED_FROM",
+            "ASSUMES"
+          ],
+          "title": "Relation",
+          "type": "string"
+        },
+        "source": {
+          "title": "Source",
+          "type": "string"
+        },
+        "target": {
+          "title": "Target",
+          "type": "string"
+        }
+      },
+      "required": [
+        "edge_id",
+        "source",
+        "target",
+        "relation",
+        "provenance"
+      ],
+      "title": "ClaimEdge",
+      "type": "object"
+    },
+    "ClaimNode": {
+      "additionalProperties": false,
+      "properties": {
+        "evidence_ids": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence Ids",
+          "type": "array"
+        },
+        "node_id": {
+          "title": "Node Id",
+          "type": "string"
+        },
+        "node_type": {
+          "enum": [
+            "CLAIM",
+            "HYPOTHESIS",
+            "OBSERVATION",
+            "EVIDENCE_REQUIREMENT",
+            "ASSUMPTION",
+            "UNKNOWN"
+          ],
+          "title": "Node Type",
+          "type": "string"
+        },
+        "origin": {
+          "default": "DETERMINISTIC",
+          "enum": [
+            "DETERMINISTIC",
+            "ANALYST",
+            "MODEL"
+          ],
+          "title": "Origin",
+          "type": "string"
+        },
+        "predicate": {
+          "title": "Predicate",
+          "type": "string"
+        },
+        "provenance": {
+          "items": {
+            "$ref": "#/$defs/RawReference"
+          },
+          "minItems": 1,
+          "title": "Provenance",
+          "type": "array"
+        }
+      },
+      "required": [
+        "node_id",
+        "node_type",
+        "predicate",
+        "provenance"
+      ],
+      "title": "ClaimNode",
+      "type": "object"
+    },
+    "RawReference": {
+      "additionalProperties": false,
+      "properties": {
+        "byte_length": {
+          "exclusiveMinimum": 0,
+          "title": "Byte Length",
+          "type": "integer"
+        },
+        "byte_offset": {
+          "minimum": 0,
+          "title": "Byte Offset",
+          "type": "integer"
+        },
+        "ingest_timestamp": {
+          "format": "date-time",
+          "title": "Ingest Timestamp",
+          "type": "string"
+        },
+        "normalizer_version": {
+          "default": "0.1.0",
+          "title": "Normalizer Version",
+          "type": "string"
+        },
+        "parser_version": {
+          "default": "0.1.0",
+          "title": "Parser Version",
+          "type": "string"
+        },
+        "raw_record_id": {
+          "title": "Raw Record Id",
+          "type": "string"
+        },
+        "sensor": {
+          "title": "Sensor",
+          "type": "string"
+        },
+        "sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Sha256",
+          "type": "string"
+        },
+        "source": {
+          "enum": [
+            "suricata",
+            "zeek",
+            "sysmon",
+            "wazuh"
+          ],
+          "title": "Source",
+          "type": "string"
+        },
+        "source_event_identity": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source Event Identity"
+        },
+        "source_file": {
+          "title": "Source File",
+          "type": "string"
+        }
+      },
+      "required": [
+        "raw_record_id",
+        "sha256",
+        "source",
+        "sensor",
+        "source_file",
+        "ingest_timestamp",
+        "byte_offset",
+        "byte_length"
+      ],
+      "title": "RawReference",
+      "type": "object"
+    },
+    "Snapshot": {
+      "additionalProperties": false,
+      "properties": {
+        "graph_builder_version": {
+          "title": "Graph Builder Version",
+          "type": "string"
+        },
+        "grouping_policy_version": {
+          "title": "Grouping Policy Version",
+          "type": "string"
+        },
+        "identity_policy_version": {
+          "title": "Identity Policy Version",
+          "type": "string"
+        },
+        "implementation_sha256": {
+          "title": "Implementation Sha256",
+          "type": "string"
+        },
+        "normalized_event_snapshot": {
+          "title": "Normalized Event Snapshot",
+          "type": "string"
+        },
+        "raw_evidence_snapshot": {
+          "title": "Raw Evidence Snapshot",
+          "type": "string"
+        },
+        "routing_policy_hashes": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Routing Policy Hashes",
+          "type": "array"
+        },
+        "routing_policy_version": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Routing Policy Version",
+          "type": "array"
+        },
+        "rule_snapshot": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Rule Snapshot",
+          "type": "array"
+        },
+        "snapshot_id": {
+          "title": "Snapshot Id",
+          "type": "string"
+        },
+        "temporal_evidence_snapshot": {
+          "title": "Temporal Evidence Snapshot",
+          "type": "string"
+        },
+        "temporal_policy_version": {
+          "title": "Temporal Policy Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "snapshot_id",
+        "raw_evidence_snapshot",
+        "normalized_event_snapshot",
+        "rule_snapshot",
+        "routing_policy_version",
+        "routing_policy_hashes",
+        "graph_builder_version",
+        "identity_policy_version",
+        "temporal_policy_version",
+        "grouping_policy_version",
+        "implementation_sha256",
+        "temporal_evidence_snapshot"
+      ],
+      "title": "Snapshot",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "case_id": {
+      "title": "Case Id",
+      "type": "string"
+    },
+    "derivation": {
+      "const": "investigation/5.1.0",
+      "default": "investigation/5.1.0",
+      "title": "Derivation",
+      "type": "string"
+    },
+    "edges": {
+      "items": {
+        "$ref": "#/$defs/ClaimEdge"
+      },
+      "title": "Edges",
+      "type": "array"
+    },
+    "nodes": {
+      "items": {
+        "$ref": "#/$defs/ClaimNode"
+      },
+      "title": "Nodes",
+      "type": "array"
+    },
+    "snapshot_binding": {
+      "$ref": "#/$defs/Snapshot"
+    }
+  },
+  "required": [
+    "case_id",
+    "snapshot_binding",
+    "nodes",
+    "edges"
+  ],
+  "title": "ClaimGraph",
+  "type": "object"
+}

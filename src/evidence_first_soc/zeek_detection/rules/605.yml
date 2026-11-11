@@ -1,0 +1,13 @@
+title: Controlled HTTP file MIME classification
+id: a841b770-e7d6-4e86-ae28-c261dba0f605
+status: experimental
+description: 'RESEARCH_TEST_RULE: controlled source predicate; not a production detection.'
+author: Evidence-first SOC research fixtures
+logsource:
+  category: file_analysis_observation
+detection:
+  selection:
+    source: HTTP
+    mime_type: application/x-phase11f-rule-test
+  condition: selection
+level: informational

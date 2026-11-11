@@ -1,0 +1,129 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "authorization-request/1.0.0",
+      "default": "authorization-request/1.0.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "request_id": {
+      "title": "Request Id",
+      "type": "string"
+    },
+    "response_decision_id": {
+      "title": "Response Decision Id",
+      "type": "string"
+    },
+    "response_decision_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Response Decision Sha256",
+      "type": "string"
+    },
+    "response_canonical_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Response Canonical Sha256",
+      "type": "string"
+    },
+    "candidate_id": {
+      "title": "Candidate Id",
+      "type": "string"
+    },
+    "case_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Case Id"
+    },
+    "proposed_action_class": {
+      "enum": [
+        "REQUIRE_REVIEW",
+        "SIMULATE_CONTAINMENT"
+      ],
+      "title": "Proposed Action Class",
+      "type": "string"
+    },
+    "response_policy_id": {
+      "title": "Response Policy Id",
+      "type": "string"
+    },
+    "response_policy_version": {
+      "title": "Response Policy Version",
+      "type": "string"
+    },
+    "response_policy_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Response Policy Sha256",
+      "type": "string"
+    },
+    "binding": {
+      "additionalProperties": true,
+      "title": "Binding",
+      "type": "object"
+    },
+    "authorization_policy_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Authorization Policy Sha256",
+      "type": "string"
+    },
+    "authorization_policy_snapshot_id": {
+      "title": "Authorization Policy Snapshot Id",
+      "type": "string"
+    },
+    "requested_scope": {
+      "enum": [
+        "APPROVE_REVIEW_DECISION_ONLY",
+        "AUTHORIZE_SIMULATED_ACTION_ONLY"
+      ],
+      "title": "Requested Scope",
+      "type": "string"
+    },
+    "created_at": {
+      "format": "date-time",
+      "title": "Created At",
+      "type": "string"
+    },
+    "expires_at_ceiling": {
+      "format": "date-time",
+      "title": "Expires At Ceiling",
+      "type": "string"
+    },
+    "nonce": {
+      "pattern": "^[0-9a-f]{32}$",
+      "title": "Nonce",
+      "type": "string"
+    },
+    "implementation_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Implementation Sha256",
+      "type": "string"
+    }
+  },
+  "required": [
+    "request_id",
+    "response_decision_id",
+    "response_decision_sha256",
+    "response_canonical_sha256",
+    "candidate_id",
+    "case_id",
+    "proposed_action_class",
+    "response_policy_id",
+    "response_policy_version",
+    "response_policy_sha256",
+    "binding",
+    "authorization_policy_sha256",
+    "authorization_policy_snapshot_id",
+    "requested_scope",
+    "created_at",
+    "expires_at_ceiling",
+    "nonce",
+    "implementation_sha256"
+  ],
+  "title": "AuthorizationRequest",
+  "type": "object"
+}

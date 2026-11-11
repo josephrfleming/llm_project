@@ -1,0 +1,235 @@
+{
+  "$defs": {
+    "ResponseProposal": {
+      "additionalProperties": false,
+      "properties": {
+        "proposal_id": {
+          "title": "Proposal Id",
+          "type": "string"
+        },
+        "action": {
+          "title": "Action",
+          "type": "string"
+        },
+        "target": {
+          "title": "Target",
+          "type": "string"
+        },
+        "claim_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Claim Ids",
+          "type": "array"
+        }
+      },
+      "required": [
+        "proposal_id",
+        "action",
+        "target",
+        "claim_ids"
+      ],
+      "title": "ResponseProposal",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "response-decision/1.0.0",
+      "default": "response-decision/1.0.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "response_decision_id": {
+      "title": "Response Decision Id",
+      "type": "string"
+    },
+    "candidate_id": {
+      "title": "Candidate Id",
+      "type": "string"
+    },
+    "case_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Case Id"
+    },
+    "response_policy_id": {
+      "title": "Response Policy Id",
+      "type": "string"
+    },
+    "response_policy_version": {
+      "title": "Response Policy Version",
+      "type": "string"
+    },
+    "response_policy_sha256": {
+      "title": "Response Policy Sha256",
+      "type": "string"
+    },
+    "response_policy_snapshot_id": {
+      "title": "Response Policy Snapshot Id",
+      "type": "string"
+    },
+    "applicability": {
+      "enum": [
+        "MATCH",
+        "NO_MATCH",
+        "NOT_APPLICABLE",
+        "INSUFFICIENT_INPUT"
+      ],
+      "title": "Applicability",
+      "type": "string"
+    },
+    "decision": {
+      "anyOf": [
+        {
+          "enum": [
+            "REQUIRE_REVIEW",
+            "NO_ACTION"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Decision"
+    },
+    "proposed_action_type": {
+      "anyOf": [
+        {
+          "const": "REQUIRE_REVIEW",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Proposed Action Type"
+    },
+    "proposal": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ResponseProposal"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "authorization_state": {
+      "const": "NOT_AUTHORIZED",
+      "default": "NOT_AUTHORIZED",
+      "title": "Authorization State",
+      "type": "string"
+    },
+    "enforcement_state": {
+      "const": "NOT_EXECUTED",
+      "default": "NOT_EXECUTED",
+      "title": "Enforcement State",
+      "type": "string"
+    },
+    "human_review_state": {
+      "enum": [
+        "PENDING_REVIEW",
+        "NO_PROPOSAL"
+      ],
+      "title": "Human Review State",
+      "type": "string"
+    },
+    "rationale": {
+      "title": "Rationale",
+      "type": "string"
+    },
+    "candidate_sha256": {
+      "title": "Candidate Sha256",
+      "type": "string"
+    },
+    "routing_decision": {
+      "title": "Routing Decision",
+      "type": "string"
+    },
+    "routing_snapshot": {
+      "additionalProperties": true,
+      "title": "Routing Snapshot",
+      "type": "object"
+    },
+    "claim_references": {
+      "items": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "title": "Claim References",
+      "type": "array"
+    },
+    "provenance": {
+      "items": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "title": "Provenance",
+      "type": "array"
+    },
+    "case_references": {
+      "items": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "title": "Case References",
+      "type": "array"
+    },
+    "implementation_sha256": {
+      "title": "Implementation Sha256",
+      "type": "string"
+    },
+    "limitations": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Limitations",
+      "type": "array"
+    },
+    "created_at": {
+      "format": "date-time",
+      "title": "Created At",
+      "type": "string"
+    },
+    "timestamp_meaning": {
+      "title": "Timestamp Meaning",
+      "type": "string"
+    }
+  },
+  "required": [
+    "response_decision_id",
+    "candidate_id",
+    "case_id",
+    "response_policy_id",
+    "response_policy_version",
+    "response_policy_sha256",
+    "response_policy_snapshot_id",
+    "applicability",
+    "decision",
+    "proposed_action_type",
+    "proposal",
+    "human_review_state",
+    "rationale",
+    "candidate_sha256",
+    "routing_decision",
+    "routing_snapshot",
+    "claim_references",
+    "provenance",
+    "case_references",
+    "implementation_sha256",
+    "limitations",
+    "created_at",
+    "timestamp_meaning"
+  ],
+  "title": "ResponseDecision",
+  "type": "object"
+}

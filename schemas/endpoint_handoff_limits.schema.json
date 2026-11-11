@@ -1,0 +1,49 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "max_inbox_entries": {
+      "default": 1000,
+      "maximum": 10000,
+      "minimum": 1,
+      "title": "Max Inbox Entries",
+      "type": "integer"
+    },
+    "max_segments": {
+      "default": 10,
+      "maximum": 100,
+      "minimum": 1,
+      "title": "Max Segments",
+      "type": "integer"
+    },
+    "max_segment_bytes": {
+      "default": 8388608,
+      "maximum": 16777216,
+      "minimum": 1,
+      "title": "Max Segment Bytes",
+      "type": "integer"
+    },
+    "max_segment_records": {
+      "default": 1000,
+      "maximum": 5000,
+      "minimum": 1,
+      "title": "Max Segment Records",
+      "type": "integer"
+    },
+    "max_batch_bytes": {
+      "default": 33554432,
+      "maximum": 67108864,
+      "minimum": 1,
+      "title": "Max Batch Bytes",
+      "type": "integer"
+    },
+    "max_batch_records": {
+      "default": 5000,
+      "maximum": 10000,
+      "minimum": 1,
+      "title": "Max Batch Records",
+      "type": "integer"
+    }
+  },
+  "title": "Limits",
+  "type": "object"
+}

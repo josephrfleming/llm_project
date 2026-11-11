@@ -1,0 +1,337 @@
+{
+  "$defs": {
+    "PreconditionResult": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "satisfied": {
+          "title": "Satisfied",
+          "type": "boolean"
+        },
+        "reason": {
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "satisfied",
+        "reason"
+      ],
+      "title": "PreconditionResult",
+      "type": "object"
+    },
+    "Scope": {
+      "additionalProperties": false,
+      "properties": {
+        "host": {
+          "minLength": 1,
+          "title": "Host",
+          "type": "string"
+        },
+        "boot": {
+          "minLength": 1,
+          "title": "Boot",
+          "type": "string"
+        },
+        "collector": {
+          "minLength": 1,
+          "title": "Collector",
+          "type": "string"
+        },
+        "sensor": {
+          "minLength": 1,
+          "title": "Sensor",
+          "type": "string"
+        },
+        "capture": {
+          "minLength": 1,
+          "title": "Capture",
+          "type": "string"
+        },
+        "network_namespace": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Network Namespace"
+        },
+        "clock_error_ns": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Clock Error Ns"
+        }
+      },
+      "required": [
+        "host",
+        "boot",
+        "collector",
+        "sensor",
+        "capture"
+      ],
+      "title": "Scope",
+      "type": "object"
+    },
+    "SyntheticState": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "synthetic-executor-state/1.0.0",
+          "default": "synthetic-executor-state/1.0.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "synthetic": {
+          "const": true,
+          "title": "Synthetic",
+          "type": "boolean"
+        },
+        "target": {
+          "$ref": "#/$defs/TargetIdentity"
+        },
+        "target_present": {
+          "title": "Target Present",
+          "type": "boolean"
+        },
+        "simulation_enabled": {
+          "title": "Simulation Enabled",
+          "type": "boolean"
+        },
+        "observed_at": {
+          "format": "date-time",
+          "title": "Observed At",
+          "type": "string"
+        }
+      },
+      "required": [
+        "synthetic",
+        "target",
+        "target_present",
+        "simulation_enabled",
+        "observed_at"
+      ],
+      "title": "SyntheticState",
+      "type": "object"
+    },
+    "TargetIdentity": {
+      "additionalProperties": false,
+      "properties": {
+        "candidate_id": {
+          "title": "Candidate Id",
+          "type": "string"
+        },
+        "case_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Case Id"
+        },
+        "process_ref": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Process Ref"
+        },
+        "source_scope": {
+          "$ref": "#/$defs/Scope"
+        },
+        "source_profile": {
+          "title": "Source Profile",
+          "type": "string"
+        }
+      },
+      "required": [
+        "candidate_id",
+        "case_id",
+        "process_ref",
+        "source_scope",
+        "source_profile"
+      ],
+      "title": "TargetIdentity",
+      "type": "object"
+    },
+    "VerificationResult": {
+      "additionalProperties": false,
+      "properties": {
+        "authorization_state": {
+          "enum": [
+            "AUTHORIZED",
+            "DENIED",
+            "EXPIRED",
+            "INVALID",
+            "NOT_APPLICABLE"
+          ],
+          "title": "Authorization State",
+          "type": "string"
+        },
+        "enforcement_state": {
+          "const": "NOT_EXECUTED",
+          "default": "NOT_EXECUTED",
+          "title": "Enforcement State",
+          "type": "string"
+        },
+        "authorization_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Authorization Id"
+        },
+        "evaluated_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Evaluated At"
+        },
+        "mode": {
+          "enum": [
+            "CURRENT",
+            "HISTORICAL"
+          ],
+          "title": "Mode",
+          "type": "string"
+        },
+        "reason": {
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "authorization_state",
+        "evaluated_at",
+        "mode",
+        "reason"
+      ],
+      "title": "VerificationResult",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "state": {
+      "enum": [
+        "READY",
+        "AUTHORIZATION_SCOPE_INSUFFICIENT",
+        "EXPIRED",
+        "DENIED",
+        "INVALID",
+        "NOT_APPLICABLE",
+        "PRECONDITION_FAILED",
+        "FEATURE_UNAVAILABLE"
+      ],
+      "title": "State",
+      "type": "string"
+    },
+    "reason": {
+      "title": "Reason",
+      "type": "string"
+    },
+    "evaluated_at": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Evaluated At"
+    },
+    "authorization_verification": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/VerificationResult"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "preconditions": {
+      "items": {
+        "$ref": "#/$defs/PreconditionResult"
+      },
+      "title": "Preconditions",
+      "type": "array"
+    },
+    "state_snapshot": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/SyntheticState"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "bindings": {
+      "additionalProperties": true,
+      "title": "Bindings",
+      "type": "object"
+    },
+    "target": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/TargetIdentity"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "enforcement_allowed": {
+      "const": false,
+      "default": false,
+      "title": "Enforcement Allowed",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "state",
+    "reason",
+    "evaluated_at"
+  ],
+  "title": "PreflightResult",
+  "type": "object"
+}

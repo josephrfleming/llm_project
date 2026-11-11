@@ -1,0 +1,48 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "material": {
+      "default": [],
+      "items": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "title": "Material",
+      "type": "array"
+    },
+    "reason": {
+      "default": "",
+      "title": "Reason",
+      "type": "string"
+    },
+    "reference": {
+      "title": "Reference",
+      "type": "string"
+    },
+    "snapshot_id": {
+      "title": "Snapshot Id",
+      "type": "string"
+    },
+    "state": {
+      "enum": [
+        "AVAILABLE",
+        "AVAILABLE_CONTEXT_ONLY",
+        "AVAILABLE_RAW_ONLY",
+        "NOT_FOUND",
+        "NOT_IN_SNAPSHOT",
+        "NOT_PERMITTED",
+        "IDENTITY_AMBIGUOUS",
+        "SOURCE_UNAVAILABLE"
+      ],
+      "title": "State",
+      "type": "string"
+    }
+  },
+  "required": [
+    "state",
+    "reference",
+    "snapshot_id"
+  ],
+  "title": "BrokerResponse",
+  "type": "object"
+}

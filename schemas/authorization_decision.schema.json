@@ -1,0 +1,219 @@
+{
+  "$defs": {
+    "SignedAuthorization": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "signed-review-authorization/1.0.0",
+          "default": "signed-review-authorization/1.0.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "request_id": {
+          "title": "Request Id",
+          "type": "string"
+        },
+        "request_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Request Sha256",
+          "type": "string"
+        },
+        "response_decision_id": {
+          "title": "Response Decision Id",
+          "type": "string"
+        },
+        "response_decision_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Response Decision Sha256",
+          "type": "string"
+        },
+        "authorization_policy_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Authorization Policy Sha256",
+          "type": "string"
+        },
+        "approver_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "title": "Approver Id",
+          "type": "string"
+        },
+        "public_key_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Public Key Sha256",
+          "type": "string"
+        },
+        "authentication_method": {
+          "const": "ED25519",
+          "default": "ED25519",
+          "title": "Authentication Method",
+          "type": "string"
+        },
+        "decision": {
+          "enum": [
+            "APPROVE",
+            "DENY"
+          ],
+          "title": "Decision",
+          "type": "string"
+        },
+        "approval_scope": {
+          "enum": [
+            "APPROVE_REVIEW_DECISION_ONLY",
+            "AUTHORIZE_SIMULATED_ACTION_ONLY"
+          ],
+          "title": "Approval Scope",
+          "type": "string"
+        },
+        "proposed_action_class": {
+          "enum": [
+            "REQUIRE_REVIEW",
+            "SIMULATE_CONTAINMENT"
+          ],
+          "title": "Proposed Action Class",
+          "type": "string"
+        },
+        "issued_at": {
+          "format": "date-time",
+          "title": "Issued At",
+          "type": "string"
+        },
+        "expires_at": {
+          "format": "date-time",
+          "title": "Expires At",
+          "type": "string"
+        }
+      },
+      "required": [
+        "request_id",
+        "request_sha256",
+        "response_decision_id",
+        "response_decision_sha256",
+        "authorization_policy_sha256",
+        "approver_id",
+        "public_key_sha256",
+        "decision",
+        "approval_scope",
+        "proposed_action_class",
+        "issued_at",
+        "expires_at"
+      ],
+      "title": "SignedAuthorization",
+      "type": "object"
+    },
+    "TrustedApprover": {
+      "additionalProperties": false,
+      "properties": {
+        "approver_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "title": "Approver Id",
+          "type": "string"
+        },
+        "public_key_hex": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Public Key Hex",
+          "type": "string"
+        }
+      },
+      "required": [
+        "approver_id",
+        "public_key_hex"
+      ],
+      "title": "TrustedApprover",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "authorization-decision/1.0.0",
+      "default": "authorization-decision/1.0.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "authorization_id": {
+      "title": "Authorization Id",
+      "type": "string"
+    },
+    "request_id": {
+      "title": "Request Id",
+      "type": "string"
+    },
+    "request_sha256": {
+      "title": "Request Sha256",
+      "type": "string"
+    },
+    "response_decision_id": {
+      "title": "Response Decision Id",
+      "type": "string"
+    },
+    "response_decision_sha256": {
+      "title": "Response Decision Sha256",
+      "type": "string"
+    },
+    "authorization_policy_sha256": {
+      "title": "Authorization Policy Sha256",
+      "type": "string"
+    },
+    "signed": {
+      "$ref": "#/$defs/SignedAuthorization"
+    },
+    "signature_hex": {
+      "pattern": "^[0-9a-f]{128}$",
+      "title": "Signature Hex",
+      "type": "string"
+    },
+    "approver": {
+      "$ref": "#/$defs/TrustedApprover"
+    },
+    "authorization_state": {
+      "enum": [
+        "AUTHORIZED",
+        "DENIED"
+      ],
+      "title": "Authorization State",
+      "type": "string"
+    },
+    "enforcement_state": {
+      "const": "NOT_EXECUTED",
+      "default": "NOT_EXECUTED",
+      "title": "Enforcement State",
+      "type": "string"
+    },
+    "verified_at": {
+      "format": "date-time",
+      "title": "Verified At",
+      "type": "string"
+    },
+    "verification_metadata": {
+      "additionalProperties": true,
+      "title": "Verification Metadata",
+      "type": "object"
+    },
+    "limitations": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Limitations",
+      "type": "array"
+    }
+  },
+  "required": [
+    "authorization_id",
+    "request_id",
+    "request_sha256",
+    "response_decision_id",
+    "response_decision_sha256",
+    "authorization_policy_sha256",
+    "signed",
+    "signature_hex",
+    "approver",
+    "authorization_state",
+    "verified_at",
+    "verification_metadata",
+    "limitations"
+  ],
+  "title": "AuthorizationDecision",
+  "type": "object"
+}

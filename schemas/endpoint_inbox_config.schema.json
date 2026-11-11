@@ -1,0 +1,107 @@
+{
+  "$defs": {
+    "ApprovedSource": {
+      "additionalProperties": false,
+      "properties": {
+        "source_id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,79}$",
+          "title": "Source Id",
+          "type": "string"
+        },
+        "source": {
+          "const": "tracee",
+          "title": "Source",
+          "type": "string"
+        },
+        "source_profile": {
+          "const": "tracee-v0.24.1-openat-numeric",
+          "title": "Source Profile",
+          "type": "string"
+        },
+        "host": {
+          "maxLength": 256,
+          "minLength": 1,
+          "title": "Host",
+          "type": "string"
+        },
+        "boot": {
+          "maxLength": 256,
+          "minLength": 1,
+          "title": "Boot",
+          "type": "string"
+        },
+        "collector_session": {
+          "maxLength": 256,
+          "minLength": 1,
+          "title": "Collector Session",
+          "type": "string"
+        },
+        "sensor": {
+          "maxLength": 256,
+          "minLength": 1,
+          "title": "Sensor",
+          "type": "string"
+        },
+        "network_namespace": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Network Namespace"
+        },
+        "clock_error_ns": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Clock Error Ns"
+        }
+      },
+      "required": [
+        "source_id",
+        "source",
+        "source_profile",
+        "host",
+        "boot",
+        "collector_session",
+        "sensor"
+      ],
+      "title": "ApprovedSource",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "endpoint-inbox-config/1.0.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "sources": {
+      "items": {
+        "$ref": "#/$defs/ApprovedSource"
+      },
+      "maxItems": 100,
+      "minItems": 1,
+      "title": "Sources",
+      "type": "array"
+    }
+  },
+  "required": [
+    "schema_version",
+    "sources"
+  ],
+  "title": "Configuration",
+  "type": "object"
+}

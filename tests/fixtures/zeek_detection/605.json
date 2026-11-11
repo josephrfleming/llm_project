@@ -1,0 +1,194 @@
+[
+  {
+    "fixture_id": "605-TRUE_POSITIVE_FIXTURE",
+    "rule_id": "a841b770-e7d6-4e86-ae28-c261dba0f605",
+    "category": "TRUE_POSITIVE_FIXTURE",
+    "source_family": "files",
+    "record": {
+      "ts": 1.25,
+      "uid": "C-synthetic-test",
+      "id.orig_h": "192.0.2.1",
+      "id.orig_p": 12345,
+      "id.resp_h": "192.0.2.2",
+      "id.resp_p": 443,
+      "fuid": "F-synthetic-test",
+      "source": "HTTP",
+      "mime_type": "application/x-phase11f-rule-test"
+    },
+    "expected_applicability": "APPLICABLE",
+    "expected_predicate": "MATCH"
+  },
+  {
+    "fixture_id": "605-NEAR_NEGATIVE_FIXTURE",
+    "rule_id": "a841b770-e7d6-4e86-ae28-c261dba0f605",
+    "category": "NEAR_NEGATIVE_FIXTURE",
+    "source_family": "files",
+    "record": {
+      "ts": 1.25,
+      "uid": "C-synthetic-test",
+      "id.orig_h": "192.0.2.1",
+      "id.orig_p": 12345,
+      "id.resp_h": "192.0.2.2",
+      "id.resp_p": 443,
+      "fuid": "F-synthetic-test",
+      "source": "SMTP",
+      "mime_type": "application/x-phase11f-rule-test"
+    },
+    "expected_applicability": "APPLICABLE",
+    "expected_predicate": "NO_MATCH"
+  },
+  {
+    "fixture_id": "605-IRRELEVANT_EVENT_TYPE_FIXTURE",
+    "rule_id": "a841b770-e7d6-4e86-ae28-c261dba0f605",
+    "category": "IRRELEVANT_EVENT_TYPE_FIXTURE",
+    "source_family": "dns",
+    "record": {
+      "ts": 1.25,
+      "uid": "C-synthetic-test",
+      "id.orig_h": "192.0.2.1",
+      "id.orig_p": 12345,
+      "id.resp_h": "192.0.2.2",
+      "id.resp_p": 443,
+      "fuid": "F-synthetic-test",
+      "source": "HTTP",
+      "mime_type": "application/x-phase11f-rule-test"
+    },
+    "expected_applicability": "NOT_APPLICABLE_EVENT_TYPE",
+    "expected_predicate": null
+  },
+  {
+    "fixture_id": "605-MISSING_REQUIRED_FIELD_FIXTURE",
+    "rule_id": "a841b770-e7d6-4e86-ae28-c261dba0f605",
+    "category": "MISSING_REQUIRED_FIELD_FIXTURE",
+    "source_family": "files",
+    "record": {
+      "ts": 1.25,
+      "uid": "C-synthetic-test",
+      "id.orig_h": "192.0.2.1",
+      "id.orig_p": 12345,
+      "id.resp_h": "192.0.2.2",
+      "id.resp_p": 443,
+      "fuid": "F-synthetic-test",
+      "mime_type": "application/x-phase11f-rule-test"
+    },
+    "expected_applicability": "APPLICABLE_BUT_MISSING_REQUIRED_FIELD",
+    "expected_predicate": null
+  },
+  {
+    "fixture_id": "605-MUTATE_PREDICATE_source",
+    "rule_id": "a841b770-e7d6-4e86-ae28-c261dba0f605",
+    "category": "MUTATE_PREDICATE_source",
+    "source_family": "files",
+    "record": {
+      "ts": 1.25,
+      "uid": "C-synthetic-test",
+      "id.orig_h": "192.0.2.1",
+      "id.orig_p": 12345,
+      "id.resp_h": "192.0.2.2",
+      "id.resp_p": 443,
+      "fuid": "F-synthetic-test",
+      "source": "SMTP",
+      "mime_type": "application/x-phase11f-rule-test"
+    },
+    "expected_applicability": "APPLICABLE",
+    "expected_predicate": "NO_MATCH"
+  },
+  {
+    "fixture_id": "605-MUTATE_PREDICATE_mime_type",
+    "rule_id": "a841b770-e7d6-4e86-ae28-c261dba0f605",
+    "category": "MUTATE_PREDICATE_mime_type",
+    "source_family": "files",
+    "record": {
+      "ts": 1.25,
+      "uid": "C-synthetic-test",
+      "id.orig_h": "192.0.2.1",
+      "id.orig_p": 12345,
+      "id.resp_h": "192.0.2.2",
+      "id.resp_p": 443,
+      "fuid": "F-synthetic-test",
+      "source": "HTTP",
+      "mime_type": "application/octet-stream"
+    },
+    "expected_applicability": "APPLICABLE",
+    "expected_predicate": "NO_MATCH"
+  },
+  {
+    "fixture_id": "605-MUTATE_NON_PREDICATE",
+    "rule_id": "a841b770-e7d6-4e86-ae28-c261dba0f605",
+    "category": "MUTATE_NON_PREDICATE",
+    "source_family": "files",
+    "record": {
+      "ts": 1.25,
+      "uid": "C-other-synthetic",
+      "id.orig_h": "192.0.2.1",
+      "id.orig_p": 12345,
+      "id.resp_h": "192.0.2.2",
+      "id.resp_p": 443,
+      "fuid": "F-synthetic-test",
+      "source": "HTTP",
+      "mime_type": "application/x-phase11f-rule-test"
+    },
+    "expected_applicability": "APPLICABLE",
+    "expected_predicate": "MATCH"
+  },
+  {
+    "fixture_id": "605-IPV6_VARIANT",
+    "rule_id": "a841b770-e7d6-4e86-ae28-c261dba0f605",
+    "category": "IPV6_VARIANT",
+    "source_family": "files",
+    "record": {
+      "ts": 1.25,
+      "uid": "C-synthetic-test",
+      "id.orig_h": "192.0.2.1",
+      "id.orig_p": 12345,
+      "id.resp_h": "2001:0db8::2",
+      "id.resp_p": 443,
+      "fuid": "F-synthetic-test",
+      "source": "HTTP",
+      "mime_type": "application/x-phase11f-rule-test"
+    },
+    "expected_applicability": "APPLICABLE",
+    "expected_predicate": "MATCH"
+  },
+  {
+    "fixture_id": "605-UNKNOWN_FIELD_PARTIAL",
+    "rule_id": "a841b770-e7d6-4e86-ae28-c261dba0f605",
+    "category": "UNKNOWN_FIELD_PARTIAL",
+    "source_family": "files",
+    "record": {
+      "ts": 1.25,
+      "uid": "C-synthetic-test",
+      "id.orig_h": "192.0.2.1",
+      "id.orig_p": 12345,
+      "id.resp_h": "192.0.2.2",
+      "id.resp_p": 443,
+      "fuid": "F-synthetic-test",
+      "source": "HTTP",
+      "mime_type": "application/x-phase11f-rule-test",
+      "opaque_test_text": "not used by predicates"
+    },
+    "expected_applicability": "APPLICABLE",
+    "expected_predicate": "MATCH"
+  },
+  {
+    "fixture_id": "605-MALFORMED_FIELD",
+    "rule_id": "a841b770-e7d6-4e86-ae28-c261dba0f605",
+    "category": "MALFORMED_FIELD",
+    "source_family": "files",
+    "record": {
+      "ts": 1.25,
+      "uid": "C-synthetic-test",
+      "id.orig_h": "192.0.2.1",
+      "id.orig_p": 12345,
+      "id.resp_h": "192.0.2.2",
+      "id.resp_p": 443,
+      "fuid": "F-synthetic-test",
+      "source": [
+        "HTTP"
+      ],
+      "mime_type": "application/x-phase11f-rule-test"
+    },
+    "expected_applicability": "APPLICABLE",
+    "expected_predicate": "MALFORMED_INPUT"
+  }
+]

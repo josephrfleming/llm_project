@@ -1,0 +1,13 @@
+title: Controlled TXT question name
+id: a841b770-e7d6-4e86-ae28-c261dba0f602
+status: experimental
+description: 'RESEARCH_TEST_RULE: controlled source predicate; not a production detection.'
+author: Evidence-first SOC research fixtures
+logsource:
+  category: dns_transaction
+detection:
+  selection:
+    query: phase11f-rule-test.example.invalid
+    qtype_name: TXT
+  condition: selection
+level: informational

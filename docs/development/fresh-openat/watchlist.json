@@ -1,0 +1,14 @@
+{
+  "schema_version": "endpoint-path-policy/1.0.0",
+  "rule_id": "development.fresh-openat-dev-001.exact-path",
+  "version": "1.0.0",
+  "title": "Development only: investigate the exact harmless fresh demonstration pathname.",
+  "development": true,
+  "source_profile": "tracee-v0.24.1-openat-numeric",
+  "operation": "openat",
+  "match": "observed-absolute-pathname-exact",
+  "watchlisted_pathnames": [
+    "/home/whitehat/efs-fresh-openat-dev-001/private/harmless.txt"
+  ],
+  "decision": "INVESTIGATE"
+}

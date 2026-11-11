@@ -1,0 +1,82 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "raw_record_id": {
+      "title": "Raw Record Id",
+      "type": "string"
+    },
+    "sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Sha256",
+      "type": "string"
+    },
+    "source": {
+      "enum": [
+        "suricata",
+        "zeek",
+        "sysmon",
+        "wazuh",
+        "snort"
+      ],
+      "title": "Source",
+      "type": "string"
+    },
+    "sensor": {
+      "title": "Sensor",
+      "type": "string"
+    },
+    "source_file": {
+      "title": "Source File",
+      "type": "string"
+    },
+    "source_event_identity": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Source Event Identity"
+    },
+    "ingest_timestamp": {
+      "format": "date-time",
+      "title": "Ingest Timestamp",
+      "type": "string"
+    },
+    "parser_version": {
+      "default": "0.1.0",
+      "title": "Parser Version",
+      "type": "string"
+    },
+    "normalizer_version": {
+      "default": "0.1.0",
+      "title": "Normalizer Version",
+      "type": "string"
+    },
+    "byte_offset": {
+      "minimum": 0,
+      "title": "Byte Offset",
+      "type": "integer"
+    },
+    "byte_length": {
+      "exclusiveMinimum": 0,
+      "title": "Byte Length",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "raw_record_id",
+    "sha256",
+    "source",
+    "sensor",
+    "source_file",
+    "ingest_timestamp",
+    "byte_offset",
+    "byte_length"
+  ],
+  "title": "RawReference",
+  "type": "object"
+}

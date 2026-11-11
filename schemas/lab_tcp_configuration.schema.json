@@ -1,0 +1,292 @@
+{
+  "$defs": {
+    "Enrollment": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "lab-tcp-enrollment/1",
+          "default": "lab-tcp-enrollment/1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "target_id": {
+          "const": "lab-tcp-loopback-001",
+          "default": "lab-tcp-loopback-001",
+          "title": "Target Id",
+          "type": "string"
+        },
+        "namespace": {
+          "$ref": "#/$defs/NamespaceIdentity"
+        },
+        "management_namespace_device": {
+          "minimum": 0,
+          "title": "Management Namespace Device",
+          "type": "integer"
+        },
+        "management_namespace_inode": {
+          "exclusiveMinimum": 0,
+          "title": "Management Namespace Inode",
+          "type": "integer"
+        },
+        "template_sha256": {
+          "default": "c2afaf0042eb6047d6a8a28c3742d2d1bbd7b3b54dae18a27d01325618785619",
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Template Sha256",
+          "type": "string"
+        },
+        "control_port": {
+          "default": 18081,
+          "maximum": 18081,
+          "minimum": 18081,
+          "title": "Control Port",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "namespace",
+        "management_namespace_device",
+        "management_namespace_inode"
+      ],
+      "title": "Enrollment",
+      "type": "object"
+    },
+    "ExecutorPolicy": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "lab-tcp-executor-policy/1",
+          "default": "lab-tcp-executor-policy/1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "policy_id": {
+          "minLength": 1,
+          "title": "Policy Id",
+          "type": "string"
+        },
+        "version": {
+          "minLength": 1,
+          "title": "Version",
+          "type": "string"
+        },
+        "action": {
+          "const": "LAB_DENY_NEW_TCP_ENDPOINT_V1",
+          "default": "LAB_DENY_NEW_TCP_ENDPOINT_V1",
+          "title": "Action",
+          "type": "string"
+        },
+        "scope": {
+          "const": "AUTHORIZE_ONE_LAB_TCP_DENIAL_V1",
+          "default": "AUTHORIZE_ONE_LAB_TCP_DENIAL_V1",
+          "title": "Scope",
+          "type": "string"
+        },
+        "development_only": {
+          "const": true,
+          "default": true,
+          "title": "Development Only",
+          "type": "boolean"
+        },
+        "template_sha256": {
+          "default": "c2afaf0042eb6047d6a8a28c3742d2d1bbd7b3b54dae18a27d01325618785619",
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Template Sha256",
+          "type": "string"
+        },
+        "duration_seconds": {
+          "default": 10,
+          "maximum": 10,
+          "minimum": 10,
+          "title": "Duration Seconds",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "policy_id",
+        "version"
+      ],
+      "title": "ExecutorPolicy",
+      "type": "object"
+    },
+    "NamespaceIdentity": {
+      "additionalProperties": false,
+      "properties": {
+        "device": {
+          "minimum": 0,
+          "title": "Device",
+          "type": "integer"
+        },
+        "inode": {
+          "exclusiveMinimum": 0,
+          "title": "Inode",
+          "type": "integer"
+        },
+        "instance": {
+          "format": "uuid",
+          "title": "Instance",
+          "type": "string"
+        },
+        "boot": {
+          "format": "uuid",
+          "title": "Boot",
+          "type": "string"
+        }
+      },
+      "required": [
+        "device",
+        "inode",
+        "instance",
+        "boot"
+      ],
+      "title": "NamespaceIdentity",
+      "type": "object"
+    },
+    "Scenario": {
+      "additionalProperties": false,
+      "properties": {
+        "scenario_id": {
+          "const": "development.namespace-tcp-denial.v1",
+          "default": "development.namespace-tcp-denial.v1",
+          "title": "Scenario Id",
+          "type": "string"
+        },
+        "development": {
+          "const": true,
+          "default": true,
+          "title": "Development",
+          "type": "boolean"
+        },
+        "target_id": {
+          "const": "lab-tcp-loopback-001",
+          "default": "lab-tcp-loopback-001",
+          "title": "Target Id",
+          "type": "string"
+        },
+        "response_policy_id": {
+          "minLength": 1,
+          "title": "Response Policy Id",
+          "type": "string"
+        },
+        "intent": {
+          "const": "OPERATOR_CONFIGURED_TEST_NOT_NETWORK_THREAT",
+          "default": "OPERATOR_CONFIGURED_TEST_NOT_NETWORK_THREAT",
+          "title": "Intent",
+          "type": "string"
+        }
+      },
+      "required": [
+        "response_policy_id"
+      ],
+      "title": "Scenario",
+      "type": "object"
+    },
+    "TrustPolicy": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "lab-tcp-trust-policy/1",
+          "default": "lab-tcp-trust-policy/1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "policy_id": {
+          "minLength": 1,
+          "title": "Policy Id",
+          "type": "string"
+        },
+        "version": {
+          "minLength": 1,
+          "title": "Version",
+          "type": "string"
+        },
+        "development_only": {
+          "const": true,
+          "default": true,
+          "title": "Development Only",
+          "type": "boolean"
+        },
+        "trusted_approvers": {
+          "items": {
+            "$ref": "#/$defs/TrustedApprover"
+          },
+          "maxItems": 8,
+          "minItems": 1,
+          "title": "Trusted Approvers",
+          "type": "array"
+        },
+        "action": {
+          "const": "LAB_DENY_NEW_TCP_ENDPOINT_V1",
+          "default": "LAB_DENY_NEW_TCP_ENDPOINT_V1",
+          "title": "Action",
+          "type": "string"
+        },
+        "scope": {
+          "const": "AUTHORIZE_ONE_LAB_TCP_DENIAL_V1",
+          "default": "AUTHORIZE_ONE_LAB_TCP_DENIAL_V1",
+          "title": "Scope",
+          "type": "string"
+        },
+        "maximum_lifetime_seconds": {
+          "default": 120,
+          "maximum": 120,
+          "minimum": 1,
+          "title": "Maximum Lifetime Seconds",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "policy_id",
+        "version",
+        "trusted_approvers"
+      ],
+      "title": "TrustPolicy",
+      "type": "object"
+    },
+    "TrustedApprover": {
+      "additionalProperties": false,
+      "properties": {
+        "approver_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "title": "Approver Id",
+          "type": "string"
+        },
+        "public_key_hex": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Public Key Hex",
+          "type": "string"
+        }
+      },
+      "required": [
+        "approver_id",
+        "public_key_hex"
+      ],
+      "title": "TrustedApprover",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Injected service configuration, NEVER parsed from request-controlled paths.",
+  "properties": {
+    "trust": {
+      "$ref": "#/$defs/TrustPolicy"
+    },
+    "executor": {
+      "$ref": "#/$defs/ExecutorPolicy"
+    },
+    "enrollment": {
+      "$ref": "#/$defs/Enrollment"
+    },
+    "scenario": {
+      "$ref": "#/$defs/Scenario"
+    }
+  },
+  "required": [
+    "trust",
+    "executor",
+    "enrollment",
+    "scenario"
+  ],
+  "title": "Configuration",
+  "type": "object"
+}

@@ -1,0 +1,109 @@
+{
+  "$defs": {
+    "TrustedApprover": {
+      "additionalProperties": false,
+      "properties": {
+        "approver_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "title": "Approver Id",
+          "type": "string"
+        },
+        "public_key_hex": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Public Key Hex",
+          "type": "string"
+        }
+      },
+      "required": [
+        "approver_id",
+        "public_key_hex"
+      ],
+      "title": "TrustedApprover",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "development-authorization-policy/1.0.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "policy_id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "title": "Policy Id",
+      "type": "string"
+    },
+    "version": {
+      "maxLength": 128,
+      "minLength": 1,
+      "title": "Version",
+      "type": "string"
+    },
+    "development": {
+      "const": true,
+      "title": "Development",
+      "type": "boolean"
+    },
+    "trusted_approvers": {
+      "items": {
+        "$ref": "#/$defs/TrustedApprover"
+      },
+      "maxItems": 16,
+      "minItems": 1,
+      "title": "Trusted Approvers",
+      "type": "array"
+    },
+    "permitted_response_policy_ids": {
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 16,
+      "minItems": 1,
+      "title": "Permitted Response Policy Ids",
+      "type": "array"
+    },
+    "permitted_action_classes": {
+      "items": {
+        "enum": [
+          "REQUIRE_REVIEW",
+          "SIMULATE_CONTAINMENT"
+        ],
+        "type": "string"
+      },
+      "maxItems": 1,
+      "minItems": 1,
+      "title": "Permitted Action Classes",
+      "type": "array"
+    },
+    "allowed_scope": {
+      "enum": [
+        "APPROVE_REVIEW_DECISION_ONLY",
+        "AUTHORIZE_SIMULATED_ACTION_ONLY"
+      ],
+      "title": "Allowed Scope",
+      "type": "string"
+    },
+    "maximum_lifetime_seconds": {
+      "maximum": 3600,
+      "minimum": 1,
+      "title": "Maximum Lifetime Seconds",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "schema_version",
+    "policy_id",
+    "version",
+    "development",
+    "trusted_approvers",
+    "permitted_response_policy_ids",
+    "permitted_action_classes",
+    "allowed_scope",
+    "maximum_lifetime_seconds"
+  ],
+  "title": "AuthorizationPolicy",
+  "type": "object"
+}

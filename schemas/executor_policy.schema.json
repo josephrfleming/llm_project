@@ -1,0 +1,108 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "development-executor-policy/1.0.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "policy_id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "title": "Policy Id",
+      "type": "string"
+    },
+    "version": {
+      "maxLength": 128,
+      "minLength": 1,
+      "title": "Version",
+      "type": "string"
+    },
+    "development_only": {
+      "const": true,
+      "title": "Development Only",
+      "type": "boolean"
+    },
+    "backend": {
+      "const": "SIMULATED",
+      "title": "Backend",
+      "type": "string"
+    },
+    "allowed_action_classes": {
+      "items": {
+        "const": "SIMULATE_CONTAINMENT",
+        "type": "string"
+      },
+      "maxItems": 1,
+      "title": "Allowed Action Classes",
+      "type": "array"
+    },
+    "required_authorization_scope": {
+      "const": "AUTHORIZE_SIMULATED_ACTION_ONLY",
+      "title": "Required Authorization Scope",
+      "type": "string"
+    },
+    "allowed_response_policy_ids": {
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 16,
+      "minItems": 1,
+      "title": "Allowed Response Policy Ids",
+      "type": "array"
+    },
+    "allowed_authorization_policy_ids": {
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 16,
+      "minItems": 1,
+      "title": "Allowed Authorization Policy Ids",
+      "type": "array"
+    },
+    "required_source_profiles": {
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 16,
+      "minItems": 1,
+      "title": "Required Source Profiles",
+      "type": "array"
+    },
+    "maximum_authorization_age_seconds": {
+      "maximum": 3600,
+      "minimum": 1,
+      "title": "Maximum Authorization Age Seconds",
+      "type": "integer"
+    },
+    "maximum_authorization_lifetime_seconds": {
+      "maximum": 3600,
+      "minimum": 1,
+      "title": "Maximum Authorization Lifetime Seconds",
+      "type": "integer"
+    },
+    "maximum_state_age_seconds": {
+      "maximum": 60,
+      "minimum": 1,
+      "title": "Maximum State Age Seconds",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "schema_version",
+    "policy_id",
+    "version",
+    "development_only",
+    "backend",
+    "allowed_action_classes",
+    "required_authorization_scope",
+    "allowed_response_policy_ids",
+    "allowed_authorization_policy_ids",
+    "required_source_profiles",
+    "maximum_authorization_age_seconds",
+    "maximum_authorization_lifetime_seconds",
+    "maximum_state_age_seconds"
+  ],
+  "title": "ExecutorPolicy",
+  "type": "object"
+}

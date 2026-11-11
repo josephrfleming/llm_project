@@ -1,0 +1,4 @@
+# Invalid trial policy
+An invalid trial is not automatically repeated. At most one replacement, only for CLIENT_ACTION_FAILED, SERVER_UNAVAILABLE, or JOURNAL_FAILURE established independently of detector outputs. Keep the original; use its reserved -R1 ID and 420xx source port. If allowed, place the replacement after the original quiet period, then resume the frozen primary order. No second replacement. Report original and replacement denominators separately and combined; never erase failures.
+
+No replacement for unfavorable rule output, absent source, missing required evidence or ambiguous attribution. Capture interruption or custody failure stops the session. A source-visibility failure remains an observed pipeline limitation. Changing scope or repeating a session requires a successor protocol, not an opportunistic repair.

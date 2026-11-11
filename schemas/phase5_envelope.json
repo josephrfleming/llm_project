@@ -1,0 +1,735 @@
+{
+  "$defs": {
+    "Budget": {
+      "additionalProperties": false,
+      "properties": {
+        "maximum_events": {
+          "default": 20,
+          "maximum": 1000,
+          "minimum": 0,
+          "title": "Maximum Events",
+          "type": "integer"
+        },
+        "maximum_per_category": {
+          "default": 10,
+          "maximum": 1000,
+          "minimum": 0,
+          "title": "Maximum Per Category",
+          "type": "integer"
+        },
+        "neighborhood_seconds": {
+          "default": 120,
+          "maximum": 86400,
+          "minimum": 0,
+          "title": "Neighborhood Seconds",
+          "type": "integer"
+        }
+      },
+      "title": "Budget",
+      "type": "object"
+    },
+    "ContextEntry": {
+      "additionalProperties": false,
+      "properties": {
+        "clock_scope": {
+          "$ref": "#/$defs/TimeEvidence"
+        },
+        "edge_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Edge Ids",
+          "type": "array"
+        },
+        "event_id": {
+          "title": "Event Id",
+          "type": "string"
+        },
+        "identity_basis": {
+          "items": {
+            "$ref": "#/$defs/Node"
+          },
+          "title": "Identity Basis",
+          "type": "array"
+        },
+        "identity_uncertainty": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Identity Uncertainty",
+          "type": "array"
+        },
+        "nonmembership_reasons": {
+          "items": {
+            "enum": [
+              "BELOW_GROUPING_THRESHOLD",
+              "IDENTITY_NOT_ESTABLISHED",
+              "CLOCK_ORDER_UNRESOLVED",
+              "SOFT_EDGES_ONLY",
+              "ROUTING_STATE_NOT_INVESTIGATE",
+              "CASE_BOUNDARY_POLICY",
+              "SOURCE_SCOPE_UNCERTAIN"
+            ],
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Nonmembership Reasons",
+          "type": "array"
+        },
+        "pair_scores": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "title": "Pair Scores",
+          "type": "object"
+        },
+        "provenance": {
+          "items": {
+            "$ref": "#/$defs/RawReference"
+          },
+          "minItems": 1,
+          "title": "Provenance",
+          "type": "array"
+        },
+        "ranking_components": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "title": "Ranking Components",
+          "type": "object"
+        },
+        "relevance_basis": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Relevance Basis",
+          "type": "array"
+        },
+        "retrieval_reasons": {
+          "items": {
+            "enum": [
+              "NEAR_GROUPING_THRESHOLD",
+              "SHARED_ENTITY_WEAK",
+              "SHARED_DESTINATION",
+              "SHARED_USER_UNRESOLVED_IDENTITY",
+              "TEMPORALLY_RELEVANT_UNRESOLVED_CLOCK",
+              "EXTERNAL_EDGE_TO_CASE",
+              "EXPECTED_EVIDENCE_FOR_HYPOTHESIS",
+              "CONTRADICTORY_OR_WEAKENING_EVIDENCE",
+              "ROUTED_CONTEXT_ONLY",
+              "ANALYST_REQUESTED_CONTEXT"
+            ],
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Retrieval Reasons",
+          "type": "array"
+        },
+        "strengthening_requirements": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Strengthening Requirements",
+          "type": "array"
+        },
+        "temporal_uncertainty": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Temporal Uncertainty",
+          "type": "array"
+        }
+      },
+      "required": [
+        "event_id",
+        "retrieval_reasons",
+        "relevance_basis",
+        "nonmembership_reasons",
+        "edge_ids",
+        "pair_scores",
+        "ranking_components",
+        "identity_uncertainty",
+        "temporal_uncertainty",
+        "clock_scope",
+        "identity_basis",
+        "provenance",
+        "strengthening_requirements"
+      ],
+      "title": "ContextEntry",
+      "type": "object"
+    },
+    "Edge": {
+      "additionalProperties": false,
+      "properties": {
+        "assumptions": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Assumptions",
+          "type": "array"
+        },
+        "derivation": {
+          "title": "Derivation",
+          "type": "string"
+        },
+        "derivation_version": {
+          "title": "Derivation Version",
+          "type": "string"
+        },
+        "edge_id": {
+          "title": "Edge Id",
+          "type": "string"
+        },
+        "epistemic_status": {
+          "enum": [
+            "OBSERVED",
+            "DERIVED_DETERMINISTIC",
+            "HEURISTIC",
+            "HYPOTHESIS"
+          ],
+          "title": "Epistemic Status",
+          "type": "string"
+        },
+        "hardness": {
+          "enum": [
+            "HARD_OBSERVED_OR_DETERMINISTIC",
+            "SOFT_HEURISTIC_RELATION"
+          ],
+          "title": "Hardness",
+          "type": "string"
+        },
+        "provenance": {
+          "items": {
+            "$ref": "#/$defs/RawReference"
+          },
+          "minItems": 1,
+          "title": "Provenance",
+          "type": "array"
+        },
+        "relation_type": {
+          "enum": [
+            "OBSERVED_ON",
+            "PROCESS_PARENT_OF",
+            "PROCESS_OPENED_CONNECTION",
+            "PROCESS_CREATED_FILE",
+            "USER_AUTHENTICATED_TO_HOST",
+            "EVENT_FROM_SENSOR",
+            "DERIVED_FROM",
+            "CANDIDATE_SUPPORTED_BY",
+            "TEMPORALLY_NEAR",
+            "POSSIBLY_SAME_SESSION",
+            "SHARED_DESTINATION",
+            "SHARED_USER",
+            "SHARED_PROCESS_LINEAGE",
+            "POSSIBLY_RELATED",
+            "SAME_PROCESS",
+            "SAME_HOST",
+            "CASE_CONTAINS",
+            "HYPOTHESIS_SUPPORTED_BY",
+            "HYPOTHESIS_CONTRADICTED_BY"
+          ],
+          "title": "Relation Type",
+          "type": "string"
+        },
+        "source_node": {
+          "title": "Source Node",
+          "type": "string"
+        },
+        "strength": {
+          "enum": [
+            "EXACT",
+            "STRONG",
+            "WEAK",
+            "UNRESOLVED"
+          ],
+          "title": "Strength",
+          "type": "string"
+        },
+        "supporting_event_ids": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Supporting Event Ids",
+          "type": "array"
+        },
+        "target_node": {
+          "title": "Target Node",
+          "type": "string"
+        },
+        "temporal_scope": {
+          "items": {
+            "$ref": "#/$defs/TimeEvidence"
+          },
+          "minItems": 1,
+          "title": "Temporal Scope",
+          "type": "array"
+        },
+        "weight": {
+          "minimum": 0,
+          "title": "Weight",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "edge_id",
+        "relation_type",
+        "source_node",
+        "target_node",
+        "supporting_event_ids",
+        "derivation",
+        "derivation_version",
+        "epistemic_status",
+        "hardness",
+        "strength",
+        "temporal_scope",
+        "provenance",
+        "weight"
+      ],
+      "title": "Edge",
+      "type": "object"
+    },
+    "Node": {
+      "additionalProperties": false,
+      "properties": {
+        "assumptions": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Assumptions",
+          "type": "array"
+        },
+        "derivation": {
+          "title": "Derivation",
+          "type": "string"
+        },
+        "epistemic_status": {
+          "enum": [
+            "OBSERVATION",
+            "DERIVED_DETERMINISTIC",
+            "HYPOTHESIS"
+          ],
+          "title": "Epistemic Status",
+          "type": "string"
+        },
+        "evidence": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Evidence",
+          "type": "array"
+        },
+        "identity_basis": {
+          "title": "Identity Basis",
+          "type": "string"
+        },
+        "label": {
+          "title": "Label",
+          "type": "string"
+        },
+        "node_id": {
+          "title": "Node Id",
+          "type": "string"
+        },
+        "node_type": {
+          "$ref": "#/$defs/NodeType"
+        },
+        "provenance": {
+          "items": {
+            "$ref": "#/$defs/RawReference"
+          },
+          "minItems": 1,
+          "title": "Provenance",
+          "type": "array"
+        },
+        "strength": {
+          "enum": [
+            "EXACT",
+            "STRONG",
+            "WEAK",
+            "UNRESOLVED"
+          ],
+          "title": "Strength",
+          "type": "string"
+        }
+      },
+      "required": [
+        "node_id",
+        "node_type",
+        "label",
+        "identity_basis",
+        "strength",
+        "evidence",
+        "derivation",
+        "provenance",
+        "epistemic_status"
+      ],
+      "title": "Node",
+      "type": "object"
+    },
+    "NodeType": {
+      "enum": [
+        "EVENT",
+        "HOST",
+        "PROCESS",
+        "USER",
+        "IP_ADDRESS",
+        "DOMAIN",
+        "FILE",
+        "AUTH_SESSION",
+        "CANDIDATE",
+        "CASE",
+        "HYPOTHESIS",
+        "SENSOR",
+        "RAW_RECORD"
+      ],
+      "title": "NodeType",
+      "type": "string"
+    },
+    "RawReference": {
+      "additionalProperties": false,
+      "properties": {
+        "byte_length": {
+          "exclusiveMinimum": 0,
+          "title": "Byte Length",
+          "type": "integer"
+        },
+        "byte_offset": {
+          "minimum": 0,
+          "title": "Byte Offset",
+          "type": "integer"
+        },
+        "ingest_timestamp": {
+          "format": "date-time",
+          "title": "Ingest Timestamp",
+          "type": "string"
+        },
+        "normalizer_version": {
+          "default": "0.1.0",
+          "title": "Normalizer Version",
+          "type": "string"
+        },
+        "parser_version": {
+          "default": "0.1.0",
+          "title": "Parser Version",
+          "type": "string"
+        },
+        "raw_record_id": {
+          "title": "Raw Record Id",
+          "type": "string"
+        },
+        "sensor": {
+          "title": "Sensor",
+          "type": "string"
+        },
+        "sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Sha256",
+          "type": "string"
+        },
+        "source": {
+          "enum": [
+            "suricata",
+            "zeek",
+            "sysmon",
+            "wazuh"
+          ],
+          "title": "Source",
+          "type": "string"
+        },
+        "source_event_identity": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source Event Identity"
+        },
+        "source_file": {
+          "title": "Source File",
+          "type": "string"
+        }
+      },
+      "required": [
+        "raw_record_id",
+        "sha256",
+        "source",
+        "sensor",
+        "source_file",
+        "ingest_timestamp",
+        "byte_offset",
+        "byte_length"
+      ],
+      "title": "RawReference",
+      "type": "object"
+    },
+    "Snapshot": {
+      "additionalProperties": false,
+      "properties": {
+        "graph_builder_version": {
+          "title": "Graph Builder Version",
+          "type": "string"
+        },
+        "grouping_policy_version": {
+          "title": "Grouping Policy Version",
+          "type": "string"
+        },
+        "identity_policy_version": {
+          "title": "Identity Policy Version",
+          "type": "string"
+        },
+        "implementation_sha256": {
+          "title": "Implementation Sha256",
+          "type": "string"
+        },
+        "normalized_event_snapshot": {
+          "title": "Normalized Event Snapshot",
+          "type": "string"
+        },
+        "raw_evidence_snapshot": {
+          "title": "Raw Evidence Snapshot",
+          "type": "string"
+        },
+        "routing_policy_hashes": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Routing Policy Hashes",
+          "type": "array"
+        },
+        "routing_policy_version": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Routing Policy Version",
+          "type": "array"
+        },
+        "rule_snapshot": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Rule Snapshot",
+          "type": "array"
+        },
+        "snapshot_id": {
+          "title": "Snapshot Id",
+          "type": "string"
+        },
+        "temporal_evidence_snapshot": {
+          "title": "Temporal Evidence Snapshot",
+          "type": "string"
+        },
+        "temporal_policy_version": {
+          "title": "Temporal Policy Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "snapshot_id",
+        "raw_evidence_snapshot",
+        "normalized_event_snapshot",
+        "rule_snapshot",
+        "routing_policy_version",
+        "routing_policy_hashes",
+        "graph_builder_version",
+        "identity_policy_version",
+        "temporal_policy_version",
+        "grouping_policy_version",
+        "implementation_sha256",
+        "temporal_evidence_snapshot"
+      ],
+      "title": "Snapshot",
+      "type": "object"
+    },
+    "TimeEvidence": {
+      "additionalProperties": false,
+      "properties": {
+        "assumptions": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Assumptions",
+          "type": "array"
+        },
+        "ingest_timestamp": {
+          "format": "date-time",
+          "title": "Ingest Timestamp",
+          "type": "string"
+        },
+        "known_clock_offset": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Known Clock Offset"
+        },
+        "observed_timestamp": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Observed Timestamp"
+        },
+        "offset_uncertainty": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Offset Uncertainty",
+          "type": "number"
+        },
+        "ordering_confidence": {
+          "default": "UNRESOLVED",
+          "enum": [
+            "EXACT",
+            "STRONG",
+            "WEAK",
+            "UNRESOLVED"
+          ],
+          "title": "Ordering Confidence",
+          "type": "string"
+        },
+        "provenance": {
+          "items": {
+            "$ref": "#/$defs/RawReference"
+          },
+          "minItems": 1,
+          "title": "Provenance",
+          "type": "array"
+        },
+        "source_clock": {
+          "title": "Source Clock",
+          "type": "string"
+        },
+        "timestamp_precision": {
+          "default": 1,
+          "exclusiveMinimum": 0,
+          "title": "Timestamp Precision",
+          "type": "number"
+        }
+      },
+      "required": [
+        "observed_timestamp",
+        "source_clock",
+        "ingest_timestamp",
+        "provenance"
+      ],
+      "title": "TimeEvidence",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "budget": {
+      "$ref": "#/$defs/Budget"
+    },
+    "case_id": {
+      "title": "Case Id",
+      "type": "string"
+    },
+    "case_revision": {
+      "title": "Case Revision",
+      "type": "integer"
+    },
+    "context_envelope_id": {
+      "title": "Context Envelope Id",
+      "type": "string"
+    },
+    "contextual_edges": {
+      "items": {
+        "$ref": "#/$defs/Edge"
+      },
+      "title": "Contextual Edges",
+      "type": "array"
+    },
+    "contextual_entities": {
+      "items": {
+        "$ref": "#/$defs/Node"
+      },
+      "title": "Contextual Entities",
+      "type": "array"
+    },
+    "contextual_event_ids": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Contextual Event Ids",
+      "type": "array"
+    },
+    "core_event_ids": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Core Event Ids",
+      "type": "array"
+    },
+    "deferred_event_ids": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Deferred Event Ids",
+      "type": "array"
+    },
+    "entries": {
+      "items": {
+        "$ref": "#/$defs/ContextEntry"
+      },
+      "title": "Entries",
+      "type": "array"
+    },
+    "implementation_sha256": {
+      "title": "Implementation Sha256",
+      "type": "string"
+    },
+    "provenance": {
+      "items": {
+        "$ref": "#/$defs/RawReference"
+      },
+      "title": "Provenance",
+      "type": "array"
+    },
+    "selection_policy_version": {
+      "const": "investigation/5.1.0",
+      "default": "investigation/5.1.0",
+      "title": "Selection Policy Version",
+      "type": "string"
+    },
+    "snapshot_binding": {
+      "$ref": "#/$defs/Snapshot"
+    }
+  },
+  "required": [
+    "context_envelope_id",
+    "case_id",
+    "case_revision",
+    "core_event_ids",
+    "contextual_event_ids",
+    "contextual_entities",
+    "contextual_edges",
+    "entries",
+    "deferred_event_ids",
+    "budget",
+    "implementation_sha256",
+    "snapshot_binding",
+    "provenance"
+  ],
+  "title": "Envelope",
+  "type": "object"
+}

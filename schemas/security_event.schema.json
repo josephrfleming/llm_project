@@ -1,0 +1,326 @@
+{
+  "$defs": {
+    "Derivation": {
+      "additionalProperties": false,
+      "properties": {
+        "source_event_ids": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Source Event Ids",
+          "type": "array"
+        },
+        "transformation": {
+          "title": "Transformation",
+          "type": "string"
+        },
+        "version": {
+          "default": "0.1.0",
+          "title": "Version",
+          "type": "string"
+        },
+        "output_id": {
+          "title": "Output Id",
+          "type": "string"
+        },
+        "timestamp": {
+          "format": "date-time",
+          "title": "Timestamp",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source_event_ids",
+        "transformation",
+        "output_id",
+        "timestamp"
+      ],
+      "title": "Derivation",
+      "type": "object"
+    },
+    "Entity": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "enum": [
+            "host",
+            "process",
+            "user",
+            "ip",
+            "domain",
+            "file"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "key": {
+          "title": "Key",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "key"
+      ],
+      "title": "Entity",
+      "type": "object"
+    },
+    "Fact": {
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "default": null,
+          "title": "Value"
+        },
+        "status": {
+          "$ref": "#/$defs/ObservationStatus",
+          "default": "OBSERVED"
+        },
+        "influenceability": {
+          "$ref": "#/$defs/Influence",
+          "default": "UNKNOWN"
+        },
+        "source_path": {
+          "title": "Source Path",
+          "type": "string"
+        },
+        "unknown_reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Unknown Reason"
+        }
+      },
+      "required": [
+        "source_path"
+      ],
+      "title": "Fact",
+      "type": "object"
+    },
+    "Influence": {
+      "enum": [
+        "ATTACKER_INFLUENCEABLE",
+        "UNKNOWN"
+      ],
+      "title": "Influence",
+      "type": "string"
+    },
+    "ObservationStatus": {
+      "enum": [
+        "OBSERVED",
+        "DERIVED_DETERMINISTIC",
+        "MODEL_INFERENCE",
+        "EXTERNAL_KNOWLEDGE",
+        "ANALYST_ASSERTION"
+      ],
+      "title": "ObservationStatus",
+      "type": "string"
+    },
+    "RawReference": {
+      "additionalProperties": false,
+      "properties": {
+        "raw_record_id": {
+          "title": "Raw Record Id",
+          "type": "string"
+        },
+        "sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Sha256",
+          "type": "string"
+        },
+        "source": {
+          "enum": [
+            "suricata",
+            "zeek",
+            "sysmon",
+            "wazuh",
+            "snort"
+          ],
+          "title": "Source",
+          "type": "string"
+        },
+        "sensor": {
+          "title": "Sensor",
+          "type": "string"
+        },
+        "source_file": {
+          "title": "Source File",
+          "type": "string"
+        },
+        "source_event_identity": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source Event Identity"
+        },
+        "ingest_timestamp": {
+          "format": "date-time",
+          "title": "Ingest Timestamp",
+          "type": "string"
+        },
+        "parser_version": {
+          "default": "0.1.0",
+          "title": "Parser Version",
+          "type": "string"
+        },
+        "normalizer_version": {
+          "default": "0.1.0",
+          "title": "Normalizer Version",
+          "type": "string"
+        },
+        "byte_offset": {
+          "minimum": 0,
+          "title": "Byte Offset",
+          "type": "integer"
+        },
+        "byte_length": {
+          "exclusiveMinimum": 0,
+          "title": "Byte Length",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "raw_record_id",
+        "sha256",
+        "source",
+        "sensor",
+        "source_file",
+        "ingest_timestamp",
+        "byte_offset",
+        "byte_length"
+      ],
+      "title": "RawReference",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "event_id": {
+      "title": "Event Id",
+      "type": "string"
+    },
+    "timestamp": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Timestamp"
+    },
+    "source": {
+      "title": "Source",
+      "type": "string"
+    },
+    "sensor": {
+      "title": "Sensor",
+      "type": "string"
+    },
+    "event_type": {
+      "enum": [
+        "process_creation",
+        "network_connection",
+        "dns",
+        "authentication",
+        "alert",
+        "file",
+        "unknown"
+      ],
+      "title": "Event Type",
+      "type": "string"
+    },
+    "entities": {
+      "items": {
+        "$ref": "#/$defs/Entity"
+      },
+      "title": "Entities",
+      "type": "array"
+    },
+    "relations": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Relations",
+      "type": "array"
+    },
+    "observation_status": {
+      "$ref": "#/$defs/ObservationStatus",
+      "default": "OBSERVED"
+    },
+    "provenance": {
+      "$ref": "#/$defs/Derivation"
+    },
+    "attacker_influenceability": {
+      "additionalProperties": {
+        "$ref": "#/$defs/Influence"
+      },
+      "title": "Attacker Influenceability",
+      "type": "object"
+    },
+    "parser_confidence": {
+      "maximum": 1,
+      "minimum": 0,
+      "title": "Parser Confidence",
+      "type": "number"
+    },
+    "derivation": {
+      "items": {
+        "$ref": "#/$defs/Derivation"
+      },
+      "title": "Derivation",
+      "type": "array"
+    },
+    "raw_reference": {
+      "$ref": "#/$defs/RawReference"
+    },
+    "facts": {
+      "additionalProperties": {
+        "$ref": "#/$defs/Fact"
+      },
+      "title": "Facts",
+      "type": "object"
+    },
+    "uncertainty": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Uncertainty",
+      "type": "array"
+    },
+    "original_fields": {
+      "additionalProperties": true,
+      "title": "Original Fields",
+      "type": "object"
+    }
+  },
+  "required": [
+    "event_id",
+    "timestamp",
+    "source",
+    "sensor",
+    "event_type",
+    "provenance",
+    "parser_confidence",
+    "raw_reference",
+    "facts",
+    "original_fields"
+  ],
+  "title": "Event",
+  "type": "object"
+}

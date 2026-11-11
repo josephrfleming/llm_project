@@ -1,0 +1,151 @@
+{
+  "$defs": {
+    "Derivation": {
+      "additionalProperties": false,
+      "properties": {
+        "source_event_ids": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Source Event Ids",
+          "type": "array"
+        },
+        "transformation": {
+          "title": "Transformation",
+          "type": "string"
+        },
+        "version": {
+          "default": "0.1.0",
+          "title": "Version",
+          "type": "string"
+        },
+        "output_id": {
+          "title": "Output Id",
+          "type": "string"
+        },
+        "timestamp": {
+          "format": "date-time",
+          "title": "Timestamp",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source_event_ids",
+        "transformation",
+        "output_id",
+        "timestamp"
+      ],
+      "title": "Derivation",
+      "type": "object"
+    },
+    "EvidencePointer": {
+      "additionalProperties": false,
+      "properties": {
+        "event_id": {
+          "title": "Event Id",
+          "type": "string"
+        },
+        "fact_key": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Fact Key"
+        }
+      },
+      "required": [
+        "event_id"
+      ],
+      "title": "EvidencePointer",
+      "type": "object"
+    },
+    "ObservationStatus": {
+      "enum": [
+        "OBSERVED",
+        "DERIVED_DETERMINISTIC",
+        "MODEL_INFERENCE",
+        "EXTERNAL_KNOWLEDGE",
+        "ANALYST_ASSERTION"
+      ],
+      "title": "ObservationStatus",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "claim_id": {
+      "title": "Claim Id",
+      "type": "string"
+    },
+    "statement": {
+      "title": "Statement",
+      "type": "string"
+    },
+    "epistemic_status": {
+      "$ref": "#/$defs/ObservationStatus"
+    },
+    "supported_by": {
+      "items": {
+        "$ref": "#/$defs/EvidencePointer"
+      },
+      "title": "Supported By",
+      "type": "array"
+    },
+    "contradicted_by": {
+      "items": {
+        "$ref": "#/$defs/EvidencePointer"
+      },
+      "title": "Contradicted By",
+      "type": "array"
+    },
+    "assumptions": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Assumptions",
+      "type": "array"
+    },
+    "derived_by": {
+      "$ref": "#/$defs/Derivation"
+    },
+    "confidence": {
+      "anyOf": [
+        {
+          "maximum": 1,
+          "minimum": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Confidence"
+    },
+    "verification_status": {
+      "default": "UNVERIFIED",
+      "enum": [
+        "UNVERIFIED",
+        "VERIFIED",
+        "REJECTED",
+        "INCONCLUSIVE"
+      ],
+      "title": "Verification Status",
+      "type": "string"
+    }
+  },
+  "required": [
+    "claim_id",
+    "statement",
+    "epistemic_status",
+    "derived_by"
+  ],
+  "title": "Claim",
+  "type": "object"
+}

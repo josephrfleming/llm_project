@@ -1,0 +1,63 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "development-response-policy/1.0.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "response_policy_id": {
+      "minLength": 1,
+      "title": "Response Policy Id",
+      "type": "string"
+    },
+    "version": {
+      "minLength": 1,
+      "title": "Version",
+      "type": "string"
+    },
+    "development": {
+      "const": true,
+      "title": "Development",
+      "type": "boolean"
+    },
+    "source_profile": {
+      "minLength": 1,
+      "title": "Source Profile",
+      "type": "string"
+    },
+    "operation": {
+      "minLength": 1,
+      "title": "Operation",
+      "type": "string"
+    },
+    "routing_rule_id": {
+      "minLength": 1,
+      "title": "Routing Rule Id",
+      "type": "string"
+    },
+    "routing_rule_version": {
+      "minLength": 1,
+      "title": "Routing Rule Version",
+      "type": "string"
+    },
+    "match_action": {
+      "const": "REQUIRE_REVIEW",
+      "title": "Match Action",
+      "type": "string"
+    }
+  },
+  "required": [
+    "schema_version",
+    "response_policy_id",
+    "version",
+    "development",
+    "source_profile",
+    "operation",
+    "routing_rule_id",
+    "routing_rule_version",
+    "match_action"
+  ],
+  "title": "ResponsePolicy",
+  "type": "object"
+}

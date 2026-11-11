@@ -1,0 +1,228 @@
+{
+  "$defs": {
+    "NamespaceIdentity": {
+      "additionalProperties": false,
+      "properties": {
+        "device": {
+          "minimum": 0,
+          "title": "Device",
+          "type": "integer"
+        },
+        "inode": {
+          "exclusiveMinimum": 0,
+          "title": "Inode",
+          "type": "integer"
+        },
+        "instance": {
+          "format": "uuid",
+          "title": "Instance",
+          "type": "string"
+        },
+        "boot": {
+          "format": "uuid",
+          "title": "Boot",
+          "type": "string"
+        }
+      },
+      "required": [
+        "device",
+        "inode",
+        "instance",
+        "boot"
+      ],
+      "title": "NamespaceIdentity",
+      "type": "object"
+    },
+    "Template": {
+      "additionalProperties": false,
+      "description": "A typed kernel request specification, NOT nft syntax or a command.",
+      "properties": {
+        "family": {
+          "const": "ip",
+          "default": "ip",
+          "title": "Family",
+          "type": "string"
+        },
+        "table": {
+          "const": "efs_lab_tcp_v1",
+          "default": "efs_lab_tcp_v1",
+          "title": "Table",
+          "type": "string"
+        },
+        "chain": {
+          "const": "output",
+          "default": "output",
+          "title": "Chain",
+          "type": "string"
+        },
+        "hook": {
+          "const": "output",
+          "default": "output",
+          "title": "Hook",
+          "type": "string"
+        },
+        "priority": {
+          "default": 0,
+          "maximum": 0,
+          "minimum": 0,
+          "title": "Priority",
+          "type": "integer"
+        },
+        "chain_policy": {
+          "const": "accept",
+          "default": "accept",
+          "title": "Chain Policy",
+          "type": "string"
+        },
+        "set_name": {
+          "const": "blocked_endpoint",
+          "default": "blocked_endpoint",
+          "title": "Set Name",
+          "type": "string"
+        },
+        "set_type": {
+          "const": "ipv4_addr.inet_service",
+          "default": "ipv4_addr.inet_service",
+          "title": "Set Type",
+          "type": "string"
+        },
+        "native_timeout": {
+          "const": true,
+          "default": true,
+          "title": "Native Timeout",
+          "type": "boolean"
+        },
+        "initial_syn_without_ack_only": {
+          "const": true,
+          "default": true,
+          "title": "Initial Syn Without Ack Only",
+          "type": "boolean"
+        },
+        "verdict": {
+          "const": "drop",
+          "default": "drop",
+          "title": "Verdict",
+          "type": "string"
+        },
+        "address": {
+          "const": "127.0.0.1",
+          "default": "127.0.0.1",
+          "title": "Address",
+          "type": "string"
+        },
+        "port": {
+          "default": 18080,
+          "maximum": 18080,
+          "minimum": 18080,
+          "title": "Port",
+          "type": "integer"
+        },
+        "packet_timeout_refresh": {
+          "const": false,
+          "default": false,
+          "title": "Packet Timeout Refresh",
+          "type": "boolean"
+        }
+      },
+      "title": "Template",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Structured netlink intent. No command language, paths or rule installation.",
+  "properties": {
+    "operation": {
+      "enum": [
+        "INSERT_ONCE",
+        "REMOVE_ONLY"
+      ],
+      "title": "Operation",
+      "type": "string"
+    },
+    "template": {
+      "$ref": "#/$defs/Template",
+      "default": {
+        "family": "ip",
+        "table": "efs_lab_tcp_v1",
+        "chain": "output",
+        "hook": "output",
+        "priority": 0,
+        "chain_policy": "accept",
+        "set_name": "blocked_endpoint",
+        "set_type": "ipv4_addr.inet_service",
+        "native_timeout": true,
+        "initial_syn_without_ack_only": true,
+        "verdict": "drop",
+        "address": "127.0.0.1",
+        "port": 18080,
+        "packet_timeout_refresh": false
+      }
+    },
+    "namespace": {
+      "$ref": "#/$defs/NamespaceIdentity"
+    },
+    "owner_key": {
+      "pattern": "^lab_tcp_use_[0-9a-f]{64}$",
+      "title": "Owner Key",
+      "type": "string"
+    },
+    "address": {
+      "const": "127.0.0.1",
+      "default": "127.0.0.1",
+      "title": "Address",
+      "type": "string"
+    },
+    "port": {
+      "default": 18080,
+      "maximum": 18080,
+      "minimum": 18080,
+      "title": "Port",
+      "type": "integer"
+    },
+    "timeout_seconds": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Timeout Seconds"
+    },
+    "latest_start_at": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Latest Start At"
+    },
+    "effect_must_end_before": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Effect Must End Before"
+    }
+  },
+  "required": [
+    "operation",
+    "namespace",
+    "owner_key"
+  ],
+  "title": "ElementRequest",
+  "type": "object"
+}

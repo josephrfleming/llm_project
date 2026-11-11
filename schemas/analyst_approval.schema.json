@@ -1,0 +1,30 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "proposal_id": {
+      "title": "Proposal Id",
+      "type": "string"
+    },
+    "analyst_id": {
+      "title": "Analyst Id",
+      "type": "string"
+    },
+    "approved": {
+      "title": "Approved",
+      "type": "boolean"
+    },
+    "timestamp": {
+      "format": "date-time",
+      "title": "Timestamp",
+      "type": "string"
+    }
+  },
+  "required": [
+    "proposal_id",
+    "analyst_id",
+    "approved",
+    "timestamp"
+  ],
+  "title": "AnalystApproval",
+  "type": "object"
+}

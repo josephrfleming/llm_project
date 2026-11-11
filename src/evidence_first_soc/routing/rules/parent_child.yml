@@ -1,0 +1,16 @@
+title: Fixture Office Shell Child
+id: 5b41b770-e7d6-4e86-ae28-c261dba0f302
+status: experimental
+date: 2026-09-07
+description: Project-owned synthetic test rule; not a production detection.
+logsource:
+  category: process_creation
+detection:
+  parent:
+    ParentImage|endswith: '\winword.exe'
+  child:
+    Image|endswith:
+      - '\powershell.exe'
+      - '\cmd.exe'
+  condition: parent and child
+level: medium

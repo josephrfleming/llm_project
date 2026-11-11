@@ -1,0 +1,13 @@
+title: Controlled POST request path
+id: a841b770-e7d6-4e86-ae28-c261dba0f603
+status: experimental
+description: 'RESEARCH_TEST_RULE: controlled source predicate; not a production detection.'
+author: Evidence-first SOC research fixtures
+logsource:
+  category: http_transaction
+detection:
+  selection:
+    method: POST
+    uri|startswith: /phase11f-rule-test/
+  condition: selection
+level: informational

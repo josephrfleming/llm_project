@@ -1,0 +1,15 @@
+title: Fixture Repeated Encoded Shell on Host
+id: 5b41b770-e7d6-4e86-ae28-c261dba0f304
+status: experimental
+date: 2026-09-07
+description: Project-owned bounded event_count test; not a production detection.
+correlation:
+  type: event_count
+  rules:
+    - 5b41b770-e7d6-4e86-ae28-c261dba0f301
+  group-by:
+    - Computer
+  timespan: 60s
+  condition:
+    gte: 3
+level: medium

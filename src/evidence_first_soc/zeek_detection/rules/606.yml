@@ -1,0 +1,12 @@
+title: Controlled QUIC client SNI
+id: a841b770-e7d6-4e86-ae28-c261dba0f606
+status: experimental
+description: 'RESEARCH_TEST_RULE: controlled source predicate; not a production detection.'
+author: Evidence-first SOC research fixtures
+logsource:
+  category: quic_protocol_observation
+detection:
+  selection:
+    server_name: phase11f-quic-test.invalid
+  condition: selection
+level: informational
