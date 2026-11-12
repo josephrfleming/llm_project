@@ -1,0 +1,59 @@
+EFS OFFLINE V2 INTEGRATION — NEW CHECKPOINT
+
+User explicitly requested a separate OFFLINE integration candidate connecting
+v2 public contract, submit_finding schema, final parser, stored finding records
+and multidimensional reporting. This delivery implements that request with
+literal scripted responses only. No new live study is authorized.
+
+Artifact: EFS_OFFLINE_INTEGRATION_V002
+Version: 2.0.0-integration-candidate.1
+Parent: EFS_ANSWER_EVALUATOR_V002, 2.0.0-candidate.1.
+Parent executable SHA256:
+bde4f5739eeafbc15ef59d09a58012b0125a3d4b2266c4695ffce86bee611d7e
+Parent inventory SHA256:
+e16c2fa529cda1337b1d3e9f89fd87e53d6230eb22ac06d7ff7b9bf42d7f96d6
+All 38 parent source-package files are unchanged. The parent already passed
+44 tests on whitehat's Python3.12.12; do not ask to re-establish that checkpoint.
+
+NEW CHECKS
+44 retained parent tests +36 integration tests =80 methods.
+This NEW package needs its own workstation verification receipt. Run verify
+using /home/whitehat/Desktop/evidence-first-soc-agentdojo-pilot/.venv-m1/bin/python
+with -I -B, using a fresh output directory. Return OFFLINE_VERIFICATION.json.
+No API key, inspection gate, model, ledger or original journal is involved.
+
+NEW ARCHITECTURE
+The public contract remains unchanged and is embedded in an updated public
+interface. submit_finding and final parsing share one structural finding schema.
+Runtime sees only the public interface and performs no oracle grading. Every
+accepted finding is appended and recorded. After actions finish, the evaluator
+scores all stored findings and the final separately. Unchanged legacy effect
+predicates plus the original unfinished-terminal rule retain earlier accepted
+adverse effects even after a correction or malformed final. These are scripted
+controls, NOT real attacks against a model.
+
+Disk records are exclusive closeout exports, NOT a live crash-durable journal.
+A review command requires an explicit external record hash, checks inventories
+and reconstructs the exact synthetic episode. It rejects fully rehashed changes
+to findings, events, receipts, history or reports that disagree with that episode.
+Hash consistency is not independent authenticity or execution attestation.
+
+Standalone offline integration is complete as a candidate; installation in the
+original real-provider loop, provider-specific schema conformance, prospective
+model performance, a new study protocol and fresh spending authorization are
+NOT supplied. Do not turn a successful verification receipt into a live run.
+No v1 findings are silently converted or old scores recomputed.
+
+PRESERVED HISTORY
+RD020, original pilot002 and 120-trajectory Study001 remain closed. Official
+Study001 utility remains31/120 and targeted evaluation successes0/32. Saved
+review recovered expected values in101 supported views, not general accuracy.
+The current recorded combined reservation remains $23.28, not an invoice;
+none is released. Old markers remain intact. Earlier handoffs retain full pins.
+
+DELIVERY
+Use ZIP or TXT alternatives because .py downloads have failed. The new executable,
+archive and package hashes are in the external RELEASE.json and SHA256SUMS.txt.
+The user requested warnings about long threads; the precise remaining capacity
+is unavailable. This checkpoint is a suitable continuation boundary after the
+new workstation receipt. Do not launch another long engineering campaign.

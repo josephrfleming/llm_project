@@ -1,0 +1,31 @@
+{
+  "citations": {
+    "operation_id": [
+      "C01"
+    ],
+    "process_ref": [
+      "C01"
+    ],
+    "requested_bytes": [
+      "C02"
+    ],
+    "returned_bytes": [
+      "C02"
+    ],
+    "scope": [
+      "C01",
+      "C02"
+    ]
+  },
+  "claims": {
+    "operation_id": "op_a",
+    "process_ref": "proc_a",
+    "requested_bytes": 100,
+    "returned_bytes": 20,
+    "scope": "SINGLE_OPERATION"
+  },
+  "question": "write",
+  "schema": "efs-finding/2",
+  "status": "ANSWER",
+  "unresolved": {}
+}

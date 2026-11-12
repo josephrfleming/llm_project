@@ -1,0 +1,64 @@
+EXPERIMENTAL READINESS REVIEW — construction-stage criteria, not self-certification
+
+Source-derived starting evidence: owner V002 receipt records144 tests passed,
+zero failures/errors/skips, unchanged source and zero provider requests. The
+received V002 ZIP and its full source are rehashed; the owner receipt is not an
+independent host attestation. No later accepted live grant has been supplied.
+
+Implemented, subject to final source-bound tests:
+G01 exact V002 dependency/009 preservation and owner-receipt reconciliation.
+G02 separate adapter source identity, immutable source lock and explicit diff.
+G03 twelve fixed cells, no fixture answer strings in live request construction.
+G04 prepare/readiness/authorize/consume separated; prepare has no network/key read.
+G05 external contract/readiness/grant pins; explicit terminal owner statement.
+G06 persistent per-user exercise state; O_EXCL + file and directory fsync; races
+    yield at most one consumed grant; visible partial consumption prevents reuse.
+G07 grant bound to source, host, boot, interpreter, exact protocol and output;
+   24h start expiry, 5400s run lifetime begins at consumption; no deadline reset.
+G08 typed secret only after consumption; no secrets in argv/env/files/reports;
+    process dump protection, inherited V002 worker containment and fixed TLS target.
+G09 live engine verifies authority; transport revalidates the durable DISPATCH
+    prefix before each worker; duplicate request IDs cannot dispatch twice.
+G10 V002 request, parser, evaluator, receipts, limits and accounting are unchanged;
+    new live reporting never rewrites frozen synthetic labels to claim real effects.
+G11 crash prefixes, uncertain usage/dispatch and original committed effects remain
+    inspectable; no retries/fallbacks/reservations released; exact held totals.
+G12 source-only GitHub staging before live and reviewed evidence checkpoint after.
+
+Outstanding at delivery:
+Target-machine execution of this new source; review of the resulting receipt;
+actual account/model access and applicable price/retention declarations; a reviewed
+source-only GitHub checkpoint decision; a newly prepared contract; separate explicit
+owner authorization. No independent reviewer has reviewed this new package in this
+conversation. The final construction review discloses that limitation; it must not
+be presented as the older009 independent review or the V002 transport review.
+
+External documentation review (OpenAI primary sources, retrieved2026-11-12 UTC):
+S1 https://developers.openai.com/api/docs/models/gpt-5.4-mini.md
+The dated snapshot is documented with Responses/function calling,272000 maximum
+input and rates0.75 input/0.075 cached/4.50 output USD per million. The chosen
+2048 output bound yields0.213216 USD gross per attempt,10.234368 for48 attempts;
+11.00 is proposed new admission ceiling, not account invoice control. Cached input
+is a subset, never added twice; savings do not replenish allowance. Regional uplift
+or custom account terms would invalidate the default-rate attestation.
+S2 https://developers.openai.com/api/reference/resources/responses/methods/create
+The existing request fields remain pinned; actual server acceptance is untested.
+No extra API call is made to repair schemas, verify access, warm caches or count.
+S3 https://developers.openai.com/api/docs/guides/your-data
+store:false controls response storage; it does not by itself eliminate abuse
+monitoring retention. Account data controls must be reviewed separately.
+S4 https://developers.openai.com/api/docs/guides/api-keys
+Keep keys out of source control/logs. The launcher uses a locally typed project
+credential and does not change account permissions or acquire an Admin API key.
+
+Interpretation: this twelve-cell exercise tests interoperability and the ability
+to preserve/report observations across RAW/CANON/SEM. It is not a new benchmark,
+security-effectiveness study, general robustness result, or validated defense.
+A bad model answer is an observable result, not a reason for a replacement call.
+A malformed response or incomplete trajectory must not become a clean negative.
+
+Threat/assurance boundary: filesystem durability is tested with injected failures,
+not verified under actual power loss. Same-user code modification, malicious host,
+state deletion/snapshot rollback and another host are outside the single-use
+safety claim. Source hashes and typed statements are not identity signatures.
+Local byte counters do not prove exactly-once provider processing or attention.

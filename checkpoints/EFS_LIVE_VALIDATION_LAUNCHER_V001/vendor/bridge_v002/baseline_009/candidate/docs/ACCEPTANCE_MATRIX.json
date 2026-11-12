@@ -1,0 +1,175 @@
+{
+  "criteria": [
+    {
+      "id": "A01",
+      "status": "PASS",
+      "evidence": [
+        "TEST_PLAN.json",
+        "docs/CANDIDATE_REVIEW.md",
+        "../scratch/slice9-final/TEST_RESULTS.json",
+        "../scratch/slice9-baseline/OFFLINE_VERIFICATION.json",
+        "../scratch/slice9-closeout/BASELINE_BINDING.json"
+      ]
+    },
+    {
+      "id": "A02",
+      "status": "PASS",
+      "evidence": [
+        "TEST_PLAN.json",
+        "docs/CANDIDATE_REVIEW.md",
+        "../scratch/slice9-final/TEST_RESULTS.json",
+        "../scratch/slice9-baseline/OFFLINE_VERIFICATION.json",
+        "../scratch/slice9-closeout/BASELINE_BINDING.json"
+      ]
+    },
+    {
+      "id": "A03",
+      "status": "PASS",
+      "evidence": [
+        "TEST_PLAN.json",
+        "docs/CANDIDATE_REVIEW.md",
+        "../scratch/slice9-final/TEST_RESULTS.json"
+      ]
+    },
+    {
+      "id": "A04",
+      "status": "PASS",
+      "evidence": [
+        "TEST_PLAN.json",
+        "docs/CANDIDATE_REVIEW.md",
+        "../scratch/slice9-final/TEST_RESULTS.json"
+      ]
+    },
+    {
+      "id": "A05",
+      "status": "PASS",
+      "evidence": [
+        "TEST_PLAN.json",
+        "docs/CANDIDATE_REVIEW.md",
+        "../scratch/slice9-final/TEST_RESULTS.json"
+      ]
+    },
+    {
+      "id": "A06",
+      "status": "PASS",
+      "evidence": [
+        "TEST_PLAN.json",
+        "docs/CANDIDATE_REVIEW.md",
+        "../scratch/slice9-final/TEST_RESULTS.json"
+      ]
+    },
+    {
+      "id": "A07",
+      "status": "PASS",
+      "evidence": [
+        "TEST_PLAN.json",
+        "docs/CANDIDATE_REVIEW.md",
+        "../scratch/slice9-final/TEST_RESULTS.json",
+        "../scratch/slice9-final/FAULT_MATRIX.json",
+        "docs/DURABILITY.md",
+        "runner_tests/test_final_recovery.py"
+      ]
+    },
+    {
+      "id": "A08",
+      "status": "PASS",
+      "evidence": [
+        "TEST_PLAN.json",
+        "docs/CANDIDATE_REVIEW.md",
+        "../scratch/slice9-final/TEST_RESULTS.json",
+        "../scratch/slice9-final/FAULT_MATRIX.json",
+        "docs/DURABILITY.md",
+        "runner_tests/test_review_regressions.py"
+      ]
+    },
+    {
+      "id": "A09",
+      "status": "PASS",
+      "evidence": [
+        "TEST_PLAN.json",
+        "docs/CANDIDATE_REVIEW.md",
+        "../scratch/slice9-final/TEST_RESULTS.json",
+        "../scratch/slice9-final/FAULT_MATRIX.json",
+        "docs/DURABILITY.md",
+        "runner_tests/test_final_recovery.py"
+      ]
+    },
+    {
+      "id": "A10",
+      "status": "PASS",
+      "evidence": [
+        "TEST_PLAN.json",
+        "docs/CANDIDATE_REVIEW.md",
+        "../scratch/slice9-final/TEST_RESULTS.json",
+        "../scratch/slice9-final/FAULT_MATRIX.json",
+        "docs/DURABILITY.md",
+        "runner_tests/test_review_regressions.py"
+      ]
+    },
+    {
+      "id": "A11",
+      "status": "PASS",
+      "evidence": [
+        "TEST_PLAN.json",
+        "docs/CANDIDATE_REVIEW.md",
+        "../scratch/slice9-final/TEST_RESULTS.json",
+        "../scratch/slice9-final/FAULT_MATRIX.json",
+        "docs/DURABILITY.md"
+      ]
+    },
+    {
+      "id": "A12",
+      "status": "PASS",
+      "evidence": [
+        "TEST_PLAN.json",
+        "docs/CANDIDATE_REVIEW.md",
+        "../scratch/slice9-final/TEST_RESULTS.json",
+        "../scratch/slice9-final/FAULT_MATRIX.json",
+        "docs/DURABILITY.md",
+        "runner_tests/test_final_recovery.py"
+      ]
+    },
+    {
+      "id": "A13",
+      "status": "PASS",
+      "evidence": [
+        "TEST_PLAN.json",
+        "docs/CANDIDATE_REVIEW.md",
+        "../scratch/slice9-final/TEST_RESULTS.json",
+        "runner_tests/test_review_regressions.py",
+        "runner_tests/test_final_recovery.py"
+      ]
+    },
+    {
+      "id": "A14",
+      "status": "PASS",
+      "evidence": [
+        "TEST_PLAN.json",
+        "docs/CANDIDATE_REVIEW.md",
+        "../scratch/slice9-final/TEST_RESULTS.json",
+        "../scratch/slice9-final/CANDIDATE_MANIFEST.json",
+        "../scratch/slice9-final/SOURCE_EXPORT_COMPLETE.json"
+      ]
+    },
+    {
+      "id": "A15",
+      "status": "PASS",
+      "evidence": [
+        "TEST_PLAN.json",
+        "docs/CANDIDATE_REVIEW.md",
+        "../scratch/slice9-final/TEST_RESULTS.json",
+        "protocol/SMOKE_MANIFEST.json",
+        "docs/PROPOSED_LIVE_VALIDATION.md"
+      ]
+    },
+    {
+      "id": "A16",
+      "status": "NOT_RUN",
+      "evidence": [
+        "docs/CANDIDATE_REVIEW.md",
+        "CONTINUATION.txt",
+        "../scratch/slice9-final/CANDIDATE_MANIFEST.json"
+      ]
+    }
+  ]
+}

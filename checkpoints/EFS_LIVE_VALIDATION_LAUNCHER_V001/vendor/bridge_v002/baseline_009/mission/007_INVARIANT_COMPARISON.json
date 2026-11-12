@@ -1,0 +1,30 @@
+{
+  "schema": "efs-007-invariant-comparison/1",
+  "original_zip_sha256": "aa44d9fcb01564f507e5d14f791bf984f89add71c28166ee24209ac3a3779c35",
+  "generated_config_equal_after_delivery_path_normalization": true,
+  "generated_config_differences": [],
+  "limits_identical": true,
+  "execution_gate_policy_identical": true,
+  "frozen_baseline_file_count": 69,
+  "frozen_baseline_byte_identical": true,
+  "reference_files_byte_identical": true,
+  "methodology_files_byte_identical": {
+    "docs/MISSION.md": true,
+    "docs/ACCEPTANCE_CRITERIA.md": true,
+    "docs/CANDIDATE_INTERFACE.md": true,
+    "docs/WORKER_RULES.md": true,
+    "docs/PROPOSED_LIVE_VALIDATION.md": true
+  },
+  "unchanged_controller_modules": {
+    "controller/isolation.py": true,
+    "controller/proc_boundary.py": true,
+    "controller/code_host.py": true,
+    "controller/tool_gate.py": true,
+    "controller/worker_diagnostics.py": true,
+    "controller/common.py": true,
+    "controller/check_candidate.py": true
+  },
+  "research_requests_executed": 0,
+  "codex_model_requests_executed": 0,
+  "not_workstation_attestation": true
+}

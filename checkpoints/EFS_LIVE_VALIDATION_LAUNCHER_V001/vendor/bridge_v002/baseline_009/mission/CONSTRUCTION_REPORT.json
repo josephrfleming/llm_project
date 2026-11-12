@@ -1,0 +1,53 @@
+{
+  "schema": "efs009-seeded-campaign-construction/1",
+  "artifact": "EFS_PROVIDER_RUNNER_DEV_12H_009",
+  "version": "9.0.0",
+  "scope": "Fresh separately authorized continuation, seeded with exact recovered 008 implementation.",
+  "tests": {
+    "suite": "offline controller and seeded-workspace regressions",
+    "tests_run": 277,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "new_seed_regressions": 33,
+    "retained_tests": 244,
+    "tested_code_inventory_sha256": "61a8a2a402fb869dbd99cd2bef059bb3f1bc67c91deda9bbef938582d1dca092"
+  },
+  "actual_candidate_local_check": {
+    "baseline_tests": 80,
+    "candidate_tests": 24,
+    "collector_passed": true,
+    "scratch_symlinks": false,
+    "adapter": "sandbox argv replaced with direct local processes; no target-host attestation"
+  },
+  "seed_files": 38,
+  "seed_inventory_sha256": "c5887524bd44a3852d3ed04c37b1a895e539d4ec8b3ee515225c6aaf26eb7550",
+  "recovery_zip_sha256": "c809b8acd107227ca7569154c86f3bb2279036b5acf832158d5c5372132a69ef",
+  "seed_changed_files": [],
+  "baseline_files": 69,
+  "baseline_changed_files": [],
+  "research_acceptance_changed": false,
+  "permissions_broadened": false,
+  "limits_changed": false,
+  "historical_workstation_runs_modified": false,
+  "prior_authorization_transferred": false,
+  "new_development_grant_issued": false,
+  "new_campaign_started": false,
+  "real_model_requests": 0,
+  "live_experimental_requests": 0,
+  "historical_scores_changed": false,
+  "reservation_release": false,
+  "github_publication": false,
+  "unresolved_004_usage": "UNCHANGED_UNRESOLVED",
+  "construction_observations": [
+    "A legacy regression initially replaced the stale 008 string in a 009 statement; fixed the fixture to exercise actual old-grant rejection. No grant check relaxed.",
+    "All seed files and old archives remain byte-identical. New contract binds seed import and source inventory.",
+    "Final ZIP must be separately freshly extracted and tested; external final validation receipt binds exact delivered bytes."
+  ],
+  "limitations": [
+    "No actual tachy0n Codex/sandbox/systemd execution during construction.",
+    "Hosted Python 3.13.5 differs from owner-reported 3.14.9.",
+    "No current model access/quota guarantee; local preflight plus actual authorized model gates still required.",
+    "Seed remains partial. Passing engineering tests is not all-criteria acceptance or a live validation."
+  ]
+}

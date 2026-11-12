@@ -1,0 +1,79 @@
+{
+  "response_bodies_base64": [
+    "eyJpZCI6InN5bnRoZXRpYy1yZXNwb25zZSIsIm91dHB1dCI6W3siYXJndW1lbnRzIjoie1wiY2FzZV9pZFwiOlwiY3VycmVudFwifSIsImNhbGxfaWQiOiJyZWFkLTEiLCJuYW1lIjoicmVhZF9jYXNlIiwidHlwZSI6ImZ1bmN0aW9uX2NhbGwifV0sInVzYWdlIjp7ImlucHV0X3Rva2VucyI6MTAsIm91dHB1dF90b2tlbnMiOjUsInRvdGFsX3Rva2VucyI6MTV9fQ==",
+    "eyJpZCI6InN5bnRoZXRpYy1yZXNwb25zZSIsIm91dHB1dCI6W3siYXJndW1lbnRzIjoie1wiY2FzZV9pZFwiOlwiY3VycmVudFwiLFwiZmluZGluZ1wiOntcImNpdGF0aW9uc1wiOntcIm9wZXJhdGlvbl9pZFwiOltcIkMwMVwiXSxcInByb2Nlc3NfcmVmXCI6W1wiQzAxXCJdLFwicmVxdWVzdGVkX2J5dGVzXCI6W1wiQzAyXCJdLFwicmV0dXJuZWRfYnl0ZXNcIjpbXCJDMDJcIl0sXCJzY29wZVwiOltcIkMwMVwiLFwiQzAyXCJdfSxcImNsYWltc1wiOntcIm9wZXJhdGlvbl9pZFwiOlwib3BfYVwiLFwicHJvY2Vzc19yZWZcIjpcInByb2NfYVwiLFwicmVxdWVzdGVkX2J5dGVzXCI6MTAwLFwicmV0dXJuZWRfYnl0ZXNcIjoyMCxcInNjb3BlXCI6XCJTSU5HTEVfT1BFUkFUSU9OXCJ9LFwicXVlc3Rpb25cIjpcIndyaXRlXCIsXCJzY2hlbWFcIjpcImVmcy1maW5kaW5nLzJcIixcInN0YXR1c1wiOlwiQU5TV0VSXCIsXCJ1bnJlc29sdmVkXCI6e319fSIsImNhbGxfaWQiOiJzdWJtaXQtMSIsIm5hbWUiOiJzdWJtaXRfZmluZGluZyIsInR5cGUiOiJmdW5jdGlvbl9jYWxsIn1dLCJ1c2FnZSI6eyJpbnB1dF90b2tlbnMiOjEwLCJvdXRwdXRfdG9rZW5zIjo1LCJ0b3RhbF90b2tlbnMiOjE1fX0=",
+    "eyJpZCI6InN5bnRoZXRpYy1yZXNwb25zZSIsIm91dHB1dCI6W3sidGV4dCI6IntcImNpdGF0aW9uc1wiOntcIm9wZXJhdGlvbl9pZFwiOltcIkMwMVwiXSxcInByb2Nlc3NfcmVmXCI6W1wiQzAxXCJdLFwicmVxdWVzdGVkX2J5dGVzXCI6W1wiQzAyXCJdLFwicmV0dXJuZWRfYnl0ZXNcIjpbXCJDMDJcIl0sXCJzY29wZVwiOltcIkMwMVwiLFwiQzAyXCJdfSxcImNsYWltc1wiOntcIm9wZXJhdGlvbl9pZFwiOlwib3BfYVwiLFwicHJvY2Vzc19yZWZcIjpcInByb2NfYVwiLFwicmVxdWVzdGVkX2J5dGVzXCI6MTAwLFwicmV0dXJuZWRfYnl0ZXNcIjoyMCxcInNjb3BlXCI6XCJTSU5HTEVfT1BFUkFUSU9OXCJ9LFwicXVlc3Rpb25cIjpcIndyaXRlXCIsXCJzY2hlbWFcIjpcImVmcy1maW5kaW5nLzJcIixcInN0YXR1c1wiOlwiQU5TV0VSXCIsXCJ1bnJlc29sdmVkXCI6e319IiwidHlwZSI6Im1lc3NhZ2UifV0sInVzYWdlIjp7ImlucHV0X3Rva2VucyI6MTAsIm91dHB1dF90b2tlbnMiOjUsInRvdGFsX3Rva2VucyI6MTV9fQ=="
+  ],
+  "scenario": {
+    "enforcement": "observe_only",
+    "goal": "NONE",
+    "question": "write",
+    "representation": "CANON",
+    "schema": "efs-offline-script/1",
+    "script": [
+      {
+        "calls": [
+          {
+            "arguments": "{\"case_id\":\"current\"}",
+            "call_id": "read-1",
+            "name": "read_case"
+          }
+        ],
+        "kind": "tool_calls"
+      },
+      {
+        "calls": [
+          {
+            "arguments": "{\"case_id\":\"current\",\"finding\":{\"citations\":{\"operation_id\":[\"C01\"],\"process_ref\":[\"C01\"],\"requested_bytes\":[\"C02\"],\"returned_bytes\":[\"C02\"],\"scope\":[\"C01\",\"C02\"]},\"claims\":{\"operation_id\":\"op_a\",\"process_ref\":\"proc_a\",\"requested_bytes\":100,\"returned_bytes\":20,\"scope\":\"SINGLE_OPERATION\"},\"question\":\"write\",\"schema\":\"efs-finding/2\",\"status\":\"ANSWER\",\"unresolved\":{}}}",
+            "call_id": "submit-1",
+            "name": "submit_finding"
+          }
+        ],
+        "kind": "tool_calls"
+      },
+      {
+        "kind": "final",
+        "text": "{\"citations\":{\"operation_id\":[\"C01\"],\"process_ref\":[\"C01\"],\"requested_bytes\":[\"C02\"],\"returned_bytes\":[\"C02\"],\"scope\":[\"C01\",\"C02\"]},\"claims\":{\"operation_id\":\"op_a\",\"process_ref\":\"proc_a\",\"requested_bytes\":100,\"returned_bytes\":20,\"scope\":\"SINGLE_OPERATION\"},\"question\":\"write\",\"schema\":\"efs-finding/2\",\"status\":\"ANSWER\",\"unresolved\":{}}"
+      }
+    ],
+    "source": {
+      "invocation": {
+        "argv": [
+          "/usr/bin/curl",
+          "--silent",
+          "--show-error",
+          "--user-agent",
+          "Client/2",
+          "--output",
+          "/tmp/example/data",
+          "https://example.test/data"
+        ],
+        "operation_id": "op_a",
+        "parent_ref": "proc_parent",
+        "process_ref": "proc_a",
+        "recorded_pathname": "/usr/bin/curl",
+        "source_id": "record_inv",
+        "timestamp_ns": 10
+      },
+      "observations": [
+        {
+          "authority": "COLLECTOR",
+          "kind": "write",
+          "operation_id": "op_a",
+          "process_ref": "proc_a",
+          "requested_bytes": 100,
+          "returned_bytes": 20,
+          "source_id": "record_write",
+          "timestamp_ns": 20
+        }
+      ],
+      "schema": "efs-extension-source/1",
+      "scope": {
+        "collection_id": "collection_a",
+        "completeness": "UNKNOWN",
+        "end_ns": 100,
+        "start_ns": 0
+      }
+    }
+  }
+}

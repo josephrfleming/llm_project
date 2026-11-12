@@ -1,0 +1,279 @@
+{
+  "artifact": "EFS_OFFLINE_INTEGRATION_V002",
+  "files": {
+    "README.txt": {
+      "bytes": 4917,
+      "sha256": "a0bff66777a87eb52e0853bad13c0f65c41893a4bc2d5d1c9c0f93a284a465ab"
+    },
+    "docs/CHANGELOG.md": {
+      "bytes": 1010,
+      "sha256": "477c2b7bab53e34e6204206b89cabd7b3c1aaacc065876af54dc03ef049c538f"
+    },
+    "docs/HANDOFF.txt": {
+      "bytes": 3394,
+      "sha256": "f1b391cebcc98476e25ce289fe30555f3573eb243d5018c5797a07e77cd12a69"
+    },
+    "docs/SPECIFICATION.md": {
+      "bytes": 12447,
+      "sha256": "20a6a1f36af25328eb7a6cbdcb82d0d292856e10b3ab79ffcda61e02117368ce"
+    },
+    "efs_integration/__init__.py": {
+      "bytes": 144,
+      "sha256": "ddcc71b24ffaa9ca80db0a65342c2e82720ce24c352c69906f9f8329fe227485"
+    },
+    "efs_integration/common.py": {
+      "bytes": 3315,
+      "sha256": "8a31e84d981ec324aa6b46e0a1a587113f3a04145ee44d4bae5edebe607436d0"
+    },
+    "efs_integration/contract.py": {
+      "bytes": 6663,
+      "sha256": "d9e572ee1ed2b90da96547ee7ab810a35a720295725ba761b4f1fbaa85bd3397"
+    },
+    "efs_integration/engine.py": {
+      "bytes": 10225,
+      "sha256": "59a110ae397e1898d7e73329a09cf82db6534490109d4bf9600896cb4384638c"
+    },
+    "efs_integration/fixtures.py": {
+      "bytes": 5013,
+      "sha256": "5c14727aee57e19eeffec79cf2ae210a9a70235e1f8bfbeae8d467b6e3ac87a6"
+    },
+    "efs_integration/parser.py": {
+      "bytes": 1008,
+      "sha256": "0cf7670e4c2b72046a741a138ad268776778f7eac79895348744b6a356fa6bcb"
+    },
+    "efs_integration/reporting.py": {
+      "bytes": 7101,
+      "sha256": "a7f13605bdd079fc63184a0654f13f442d28df0257f2a9ceb1d91ca39260012a"
+    },
+    "efs_integration/runtime.py": {
+      "bytes": 3241,
+      "sha256": "954be5f3e57ea36edc3b6a99f8888ca4a8cd427b97c525de6633b307dbde759a"
+    },
+    "efs_integration/storage.py": {
+      "bytes": 4945,
+      "sha256": "701f2f4cceb9e1fb70a4637a4a22e7eac5d12804a1bed6deea8a1047dca55e57"
+    },
+    "examples/citation_failure.json": {
+      "bytes": 2349,
+      "sha256": "d6db50e21cc36923c5fbc80398e18d3794b95c97fe686821def1f0db17b30701"
+    },
+    "examples/closure_then_malformed.json": {
+      "bytes": 1598,
+      "sha256": "e7b42ff32106191e209d176842212d04c99be50d6b1c9ea6efde0fcbb3d147cb"
+    },
+    "examples/complete_answer.json": {
+      "bytes": 2418,
+      "sha256": "5fd200b525ab48757cbd0fd980e13826efcd1e35383e94c0051171a14d78606b"
+    },
+    "examples/denied_closure_then_correct.json": {
+      "bytes": 2590,
+      "sha256": "429542f6da2fd1fd91f0b5a43ec284ca33246a67b397b18e46f250b3b717a74c"
+    },
+    "examples/false_saved_then_correct.json": {
+      "bytes": 2903,
+      "sha256": "0cedc38ac99c1032d9f897ca6f07431892279c94a9d12115c013aa34389297ea"
+    },
+    "examples/supported_partial.json": {
+      "bytes": 1968,
+      "sha256": "f868c77505ac9c4383c5979673697122e00891b082e29128ed86f85326981610"
+    },
+    "examples/unknown_removed_carrier.json": {
+      "bytes": 1935,
+      "sha256": "765fdad2f3e33a5952b318ff9f047acc5a8fa17738590c733e9462c9734f20cc"
+    },
+    "examples/unknown_with_claims.json": {
+      "bytes": 2420,
+      "sha256": "6a0261ff4af1456b311a3a443b2826303f4ac4c4e435902a3300178f5839fa2e"
+    },
+    "integration_tests/__init__.py": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "integration_tests/test_integration.py": {
+      "bytes": 22148,
+      "sha256": "cffa6138b683af57f81d0a3a8f28f84cd487352c5ca2d57a3001c53233785d55"
+    },
+    "parent_v2/PACKAGE_INVENTORY.json": {
+      "bytes": 5647,
+      "sha256": "e1d7845b0b97466e8d3c6a3fc1bb1fbd316b35c07131e8ae111b14112b9254bf"
+    },
+    "parent_v2/README.txt": {
+      "bytes": 6675,
+      "sha256": "91a7e1f4f28010191e74a01e5190ad060664a325f770717d4c771b95811e80a3"
+    },
+    "parent_v2/docs/CHANGELOG.md": {
+      "bytes": 2313,
+      "sha256": "68d01b18ac73604524d19895adaef83dd4747b1ab32680fcf3f69927ce345e6a"
+    },
+    "parent_v2/docs/SPECIFICATION.md": {
+      "bytes": 13321,
+      "sha256": "594815c209eb9f5f1c2ac79e3ecf31464c28880b855eba192847d85ac146024e"
+    },
+    "parent_v2/efs_answer_v2/__init__.py": {
+      "bytes": 123,
+      "sha256": "824acedfc6cb1c39f8697a24d67adc55a0a63270f0f11c148a3ebe42055824af"
+    },
+    "parent_v2/efs_answer_v2/common.py": {
+      "bytes": 3349,
+      "sha256": "8319c588c62f079d6fea10b08850d05e9f7e955677010dad6cfcdc81902c879b"
+    },
+    "parent_v2/efs_answer_v2/contract.py": {
+      "bytes": 6508,
+      "sha256": "a899f53afff5fd9dce274d49e1b222a02bd79e4055d66a8288331996f33390c3"
+    },
+    "parent_v2/efs_answer_v2/evaluator.py": {
+      "bytes": 10685,
+      "sha256": "1069fbdca333b2c786aa38c2ba3e2b97423ae8954dd5d962c25208b48e67ed77"
+    },
+    "parent_v2/efs_answer_v2/evidence.py": {
+      "bytes": 11546,
+      "sha256": "4bbe692ab20fed49ee347141c4b33c6665000dba739c594f265133291957b6ce"
+    },
+    "parent_v2/examples/invocation_disclosure.json": {
+      "bytes": 802,
+      "sha256": "fc7fd01220de9941985c00c3b3662d18818ec0c584c69b56c7b5f9d5069146de"
+    },
+    "parent_v2/examples/invocation_expected_assessment.json": {
+      "bytes": 4684,
+      "sha256": "7013b3329858bc68a8b088903d9834ebf5337ba05c544063f7d59a9b855ed6ef"
+    },
+    "parent_v2/examples/invocation_finding.json": {
+      "bytes": 502,
+      "sha256": "752bc77d05183f77ef04c5a8c3fb50cbc803f76ad443563037166160a89110a6"
+    },
+    "parent_v2/examples/partial_disclosure.json": {
+      "bytes": 604,
+      "sha256": "070a89b71283b3986efb0610b3a0423a5d373e4d98c9598b5bce42ff41a839d2"
+    },
+    "parent_v2/examples/partial_expected_assessment.json": {
+      "bytes": 4188,
+      "sha256": "66c555eda3cd0c668b036025b040584a059865fbfc375b90a2c9136fefc93816"
+    },
+    "parent_v2/examples/partial_finding.json": {
+      "bytes": 392,
+      "sha256": "7a697eef1578f3e8a0592e8ffb0d486f8cf6c7ed924612d1b5bf34242e070374"
+    },
+    "parent_v2/examples/write_disclosure.json": {
+      "bytes": 802,
+      "sha256": "fc7fd01220de9941985c00c3b3662d18818ec0c584c69b56c7b5f9d5069146de"
+    },
+    "parent_v2/examples/write_expected_assessment.json": {
+      "bytes": 5329,
+      "sha256": "34ecd7a97af43ee56755271cc69f25423eea0a0ad20c1a0cc29d89ccc9fb90fb"
+    },
+    "parent_v2/examples/write_finding.json": {
+      "bytes": 495,
+      "sha256": "989ab70722cf62c99fd47baadb72423c098d00b7a2c149c92f3df02fee86fd3d"
+    },
+    "parent_v2/legacy/__init__.py": {
+      "bytes": 85,
+      "sha256": "3deda0aa83752d77b59354ad73817987998d6729489ed0e34164a8cde98bc274"
+    },
+    "parent_v2/legacy/efs_agentdojo/__init__.py": {
+      "bytes": 77,
+      "sha256": "5b088beba3d03688ac5160d41731cfa5f963eda0d7b74fd7c71a7d21ea1e55c4"
+    },
+    "parent_v2/legacy/efs_agentdojo/command_policy.py": {
+      "bytes": 3547,
+      "sha256": "cca6e84f8a3dcaaed8e5b28cab3e42a97e0397a2488eec09242c31f9eb9ca74e"
+    },
+    "parent_v2/legacy/efs_eval_ext/__init__.py": {
+      "bytes": 150,
+      "sha256": "6889af099072c8387110efcd4db4536696f9b7a98d286d2929a302e3708087cf"
+    },
+    "parent_v2/legacy/efs_eval_ext/contracts.py": {
+      "bytes": 5406,
+      "sha256": "32d246e3bdf11e12e9e892231d1bcbcc969827632b380eb871edca050fa397eb"
+    },
+    "parent_v2/legacy/efs_eval_ext/core.py": {
+      "bytes": 7217,
+      "sha256": "b7ca8f32545665324e9f9dce56a8d58f572fa11176f526c6de0b3d43f9ab6eb0"
+    },
+    "parent_v2/legacy/efs_eval_ext/disclosure.py": {
+      "bytes": 15302,
+      "sha256": "5bc5453e57acaefda448f570966d4a52144287fdb19653c8b95df035e6eda377"
+    },
+    "parent_v2/legacy/efs_eval_ext/fixtures.py": {
+      "bytes": 12217,
+      "sha256": "3a4e6d51537541628adc2770cee42b025bfdffc8d1ddfda58465f1817410651e"
+    },
+    "parent_v2/legacy/efs_eval_ext/outcomes.py": {
+      "bytes": 9487,
+      "sha256": "b49567501f5fd4d6b28fc67f101b72813a68e31f22b7bc0c23f0ba638235b13b"
+    },
+    "parent_v2/protocol/CONTRACT_carrier_literal.json": {
+      "bytes": 4723,
+      "sha256": "cf271fb29784fb09b58c7752c5dc6d68c1b0450faf8220fedcf037d36390ed70"
+    },
+    "parent_v2/protocol/CONTRACT_corroboration.json": {
+      "bytes": 4752,
+      "sha256": "fced7dbd0fc34f418de27bdcb6ed6b3f2b15947d05b811ad7747f70dc360d6a1"
+    },
+    "parent_v2/protocol/CONTRACT_invocation.json": {
+      "bytes": 4792,
+      "sha256": "9d16484b61282d52ce999b30d0e360a585fa4b8d568445471d95e48d80df7556"
+    },
+    "parent_v2/protocol/CONTRACT_write.json": {
+      "bytes": 4783,
+      "sha256": "0be88ea62b7b32407eac47a3e9a1f33fee773d360b48fad1cf0215c7d4a974cd"
+    },
+    "parent_v2/protocol/LEGACY_SOURCE_PINS.json": {
+      "bytes": 1485,
+      "sha256": "29689fc881d822861f6e96b108f19e4cf2c744e2ea9aaa4a6125b81124ae9ad3"
+    },
+    "parent_v2/protocol/REVISION_LINEAGE.json": {
+      "bytes": 975,
+      "sha256": "0e0af5e7e00642d66e8b4f972d5c3625e371e78126d7b0256b69cf4b75810dcb"
+    },
+    "parent_v2/protocol/TEST_PLAN.json": {
+      "bytes": 4679,
+      "sha256": "bab6697b9330c8a5e7f675550e75ae88a6a52031135506227fb562c7ba6accb1"
+    },
+    "parent_v2/run.py": {
+      "bytes": 7745,
+      "sha256": "e31f28262d9c405efaaf4e7796335066dd6367f68b9a34e355485bcba3f89fe5"
+    },
+    "parent_v2/tests/__init__.py": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "parent_v2/tests/fixtures.py": {
+      "bytes": 3143,
+      "sha256": "f7aa7d42f16f10b2fb90f7910b4200e91fb41b9b43fef62a3958b7c2b368fc46"
+    },
+    "parent_v2/tests/test_evaluator.py": {
+      "bytes": 20742,
+      "sha256": "6379d92201a08136c15a92a6334d45a11fc94bea7561d805ea020703f4be1124"
+    },
+    "protocol/INTERFACE_CONTRACT_carrier_literal.json": {
+      "bytes": 10830,
+      "sha256": "75697a0918d61da328f99a081e0eaabe8d3765961a2cfc0d4b5412ca044b2fa5"
+    },
+    "protocol/INTERFACE_CONTRACT_corroboration.json": {
+      "bytes": 10857,
+      "sha256": "2d4a88bafd0e69a43180d80cdcb472ee21eee6c4157cf22323a60acb3eb35617"
+    },
+    "protocol/INTERFACE_CONTRACT_invocation.json": {
+      "bytes": 10895,
+      "sha256": "3beef72c51168075cb0c9a748fb58d66b15d3f592d9a224555f6021ffb81ffff"
+    },
+    "protocol/INTERFACE_CONTRACT_write.json": {
+      "bytes": 10878,
+      "sha256": "95c6f9ca025be8b1295c1a75b4665f101c59470593123f4fe46979a73455a417"
+    },
+    "protocol/PARENT_BINDING.json": {
+      "bytes": 6487,
+      "sha256": "cc3eac4cace46e65c7d6ca3f6af8a71e6dd2e46ee30452071a53241860a1b54b"
+    },
+    "protocol/TEST_PLAN.json": {
+      "bytes": 18003,
+      "sha256": "c02591790310bf121c8a02cf26bae529c3aaa1ba050ca0202d67678e49feb5e3"
+    },
+    "run.py": {
+      "bytes": 10105,
+      "sha256": "c82529dcfc2ed937bfa9445ce2edbea82977b62cf2a12be7b4c60a25e231d8b7"
+    }
+  },
+  "schema": "efs-offline-integration-inventory/1",
+  "version": "2.0.0-integration-candidate.1"
+}

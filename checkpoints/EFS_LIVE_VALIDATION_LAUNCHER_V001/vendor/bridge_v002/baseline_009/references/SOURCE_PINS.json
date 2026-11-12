@@ -1,0 +1,27 @@
+{
+  "embedded_archive_sha256": "71e6dd326af3bb8ba5b1dfa9f3844cb99c2fdcd10e5a64f8a5891e6e78e8366f",
+  "embedded_program_sha256": "85a3036a5b1180c76432f3570de35772607cdafdc877930d689356eea37ae120",
+  "files": {
+    "STUDY001_PROVIDER_REFERENCE.txt": {
+      "bytes": 13348,
+      "execution_authorized": false,
+      "sha256": "027c44676cbd9b9312e08940b81acafa05de75de51d9e961e5d0039cde420fd6",
+      "source_member": "efs_study/provider.py"
+    },
+    "STUDY001_STORAGE_REFERENCE.txt": {
+      "bytes": 4391,
+      "execution_authorized": false,
+      "sha256": "0e93de8ed649d5a160affd0a63fa1c02fe7b49b17bc4622f7234367b1d1efbbb",
+      "source_member": "efs_study/storage.py"
+    },
+    "STUDY001_WIRE_REFERENCE.txt": {
+      "bytes": 10611,
+      "execution_authorized": false,
+      "sha256": "5b063c77cdc13661e6ba08de770a57fac50724fb9327b62178740b39f23f8a31",
+      "source_member": "vendor/efs_agentdojo_pilot/wire.py"
+    }
+  },
+  "outer_bundle_sha256": "c97568cdbb968c1d55fa57ec3e41baedd9a68d0bafe33da5781bb1de073411b6",
+  "purpose": "Static reference only; no historical code executed; no live launcher included.",
+  "schema": "efs-study001-readonly-reference-extraction/1"
+}

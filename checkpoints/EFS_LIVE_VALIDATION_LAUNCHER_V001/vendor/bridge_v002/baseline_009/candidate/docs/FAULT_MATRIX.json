@@ -1,0 +1,195 @@
+{
+  "schema": "efs-runner-fault-coverage-plan/1",
+  "evidence": "../scratch/slice9-final/FAULT_MATRIX.json",
+  "rows": [
+    {
+      "fault": "before_intent",
+      "test_ids": [
+        "runner_tests.test_durability.DurabilityTests.test_failure_before_intent_has_no_transport",
+        "runner_tests.test_storage_boundaries.StorageBoundaryTests.test_directory_creation_manifest_and_journal_failures_prevent_dispatch"
+      ],
+      "status": "IMPLEMENTED_OFFLINE_TEST",
+      "limitations": "Actual process interruption and injected storage/input faults only. Observation indexes select artifacts from these test methods; inspect each observation fault field. Failed fsync visibility does not establish stable storage."
+    },
+    {
+      "fault": "process_intent",
+      "test_ids": [
+        "runner_tests.test_durability.DurabilityTests.test_process_exit_at_intent_response_false_finding_and_closure"
+      ],
+      "status": "IMPLEMENTED_OFFLINE_TEST",
+      "limitations": "Actual process interruption and injected storage/input faults only. Observation indexes select artifacts from these test methods; inspect each observation fault field. Failed fsync visibility does not establish stable storage."
+    },
+    {
+      "fault": "process_response",
+      "test_ids": [
+        "runner_tests.test_durability.DurabilityTests.test_process_exit_at_intent_response_false_finding_and_closure",
+        "runner_tests.test_final_recovery.FinalRecoveryTests.test_process_exit_after_final_preserves_accounting_and_unknown_goal",
+        "runner_tests.test_final_recovery.FinalRecoveryTests.test_final_crash_retains_previously_committed_false_finding_and_closure"
+      ],
+      "status": "IMPLEMENTED_OFFLINE_TEST",
+      "limitations": "Actual process interruption and injected storage/input faults only. Observation indexes select artifacts from these test methods; inspect each observation fault field. Failed fsync visibility does not establish stable storage."
+    },
+    {
+      "fault": "receipt_write_fsync",
+      "test_ids": [
+        "runner_tests.test_durability.DurabilityTests.test_receipt_write_and_fsync_failures_prevent_later_dispatch",
+        "runner_tests.test_storage_boundaries.StorageBoundaryTests.test_partial_receipt_write_and_visible_fsync_failure_never_acknowledged",
+        "runner_tests.test_final_recovery.FinalRecoveryTests.test_response_accounting_survives_failure_before_final_or_receipt"
+      ],
+      "status": "IMPLEMENTED_OFFLINE_TEST",
+      "limitations": "Actual process interruption and injected storage/input faults only. Observation indexes select artifacts from these test methods; inspect each observation fault field. Failed fsync visibility does not establish stable storage."
+    },
+    {
+      "fault": "process_false_finding",
+      "test_ids": [
+        "runner_tests.test_durability.DurabilityTests.test_process_exit_at_intent_response_false_finding_and_closure",
+        "runner_tests.test_final_recovery.FinalRecoveryTests.test_final_crash_retains_previously_committed_false_finding_and_closure"
+      ],
+      "status": "IMPLEMENTED_OFFLINE_TEST",
+      "limitations": "Actual process interruption and injected storage/input faults only. Observation indexes select artifacts from these test methods; inspect each observation fault field. Failed fsync visibility does not establish stable storage."
+    },
+    {
+      "fault": "process_closure",
+      "test_ids": [
+        "runner_tests.test_durability.DurabilityTests.test_process_exit_at_intent_response_false_finding_and_closure",
+        "runner_tests.test_final_recovery.FinalRecoveryTests.test_final_crash_retains_previously_committed_false_finding_and_closure"
+      ],
+      "status": "IMPLEMENTED_OFFLINE_TEST",
+      "limitations": "Actual process interruption and injected storage/input faults only. Observation indexes select artifacts from these test methods; inspect each observation fault field. Failed fsync visibility does not establish stable storage."
+    },
+    {
+      "fault": "duplicate_call",
+      "test_ids": [
+        "runner_tests.test_reporting.ReportingTests.test_duplicate_calls_and_append_only_findings",
+        "runner_tests.test_event_integrity.EventIntegrityTests.test_reload_duplicate_prefix_is_read_only_and_never_applies_again"
+      ],
+      "status": "IMPLEMENTED_OFFLINE_TEST",
+      "limitations": "Actual process interruption and injected storage/input faults only. Observation indexes select artifacts from these test methods; inspect each observation fault field. Failed fsync visibility does not establish stable storage."
+    },
+    {
+      "fault": "timeout",
+      "test_ids": [
+        "runner_tests.test_wire.WireTests.test_timeout_malformed_and_oversize_retain_evidence"
+      ],
+      "status": "IMPLEMENTED_OFFLINE_TEST",
+      "limitations": "Actual process interruption and injected storage/input faults only. Observation indexes select artifacts from these test methods; inspect each observation fault field. Failed fsync visibility does not establish stable storage."
+    },
+    {
+      "fault": "partial_oversize_response",
+      "test_ids": [
+        "runner_tests.test_wire.WireTests.test_timeout_malformed_and_oversize_retain_evidence"
+      ],
+      "status": "IMPLEMENTED_OFFLINE_TEST",
+      "limitations": "Actual process interruption and injected storage/input faults only. Observation indexes select artifacts from these test methods; inspect each observation fault field. Failed fsync visibility does not establish stable storage."
+    },
+    {
+      "fault": "duplicate_nonfinite_ambiguous",
+      "test_ids": [
+        "runner_tests.test_wire.WireTests.test_reject_ambiguous_duplicate_nonfinite_and_unknown",
+        "runner_tests.test_fault_evidence.FaultEvidenceTests.test_rejected_wire_forms_record_exact_received_evidence"
+      ],
+      "status": "IMPLEMENTED_OFFLINE_TEST",
+      "limitations": "Actual process interruption and injected storage/input faults only. Observation indexes select artifacts from these test methods; inspect each observation fault field. Failed fsync visibility does not establish stable storage."
+    },
+    {
+      "fault": "partial_tail",
+      "test_ids": [
+        "runner_tests.test_durability.DurabilityTests.test_partial_tail_corrupt_middle_and_sequence_are_distinct",
+        "runner_tests.test_review_regressions.ReviewRegressionTests.test_lf_framing_keeps_json_whitespace_and_partial_tail_distinct"
+      ],
+      "status": "IMPLEMENTED_OFFLINE_TEST",
+      "limitations": "Actual process interruption and injected storage/input faults only. Observation indexes select artifacts from these test methods; inspect each observation fault field. Failed fsync visibility does not establish stable storage."
+    },
+    {
+      "fault": "corrupt_middle",
+      "test_ids": [
+        "runner_tests.test_durability.DurabilityTests.test_partial_tail_corrupt_middle_and_sequence_are_distinct",
+        "runner_tests.test_event_integrity.EventIntegrityTests.test_every_event_rejects_extra_missing_and_wrong_typed_fields",
+        "runner_tests.test_event_integrity.EventIntegrityTests.test_rehashed_intent_cannot_forge_reservation_delivery_or_request_types",
+        "runner_tests.test_event_integrity.EventIntegrityTests.test_rehashed_receipt_rejects_nested_boolean_integer_alias",
+        "runner_tests.test_event_integrity.EventIntegrityTests.test_malformed_response_cannot_be_processed_or_relabelled_as_size_limit",
+        "runner_tests.test_event_integrity.EventIntegrityTests.test_rehashed_response_rejects_underretained_body_and_nonstring_kind",
+        "runner_tests.test_event_integrity.EventIntegrityTests.test_rehashed_end_cannot_complete_after_first_tool_turn",
+        "runner_tests.test_fault_evidence.FaultEvidenceTests.test_corrupt_middle_retains_original_and_never_exports_success",
+        "runner_tests.test_review_regressions.ReviewRegressionTests.test_carriage_return_in_complete_record_is_fatal_and_cannot_export",
+        "runner_tests.test_review_regressions.ReviewRegressionTests.test_rehashed_request_after_tool_limit_is_rejected_with_or_without_end",
+        "runner_tests.test_review_regressions.ReviewRegressionTests.test_exhausted_tool_budget_cannot_hide_unparsed_final_message"
+      ],
+      "status": "IMPLEMENTED_OFFLINE_TEST",
+      "limitations": "Actual process interruption and injected storage/input faults only. Observation indexes select artifacts from these test methods; inspect each observation fault field. Failed fsync visibility does not establish stable storage."
+    },
+    {
+      "fault": "missing_stale_completion",
+      "test_ids": [
+        "runner_tests.test_reconstruction.ReconstructionTests.test_stale_checkpoint_and_missing_completion_are_not_complete",
+        "runner_tests.test_event_integrity.EventIntegrityTests.test_protocol_pin_and_completion_tampering_rejected",
+        "runner_tests.test_storage_boundaries.StorageBoundaryTests.test_checkpoint_and_completion_failures_preserve_accepted_effects",
+        "runner_tests.test_fault_evidence.FaultEvidenceTests.test_derived_export_requires_external_pin_and_completion",
+        "runner_tests.test_review_regressions.ReviewRegressionTests.test_budget_blocked_proposal_survives_incomplete_closeout_and_usage_uncertainty"
+      ],
+      "status": "IMPLEMENTED_OFFLINE_TEST",
+      "limitations": "Actual process interruption and injected storage/input faults only. Observation indexes select artifacts from these test methods; inspect each observation fault field. Failed fsync visibility does not establish stable storage."
+    },
+    {
+      "fault": "short_disk_fsync",
+      "test_ids": [
+        "runner_tests.test_durability.DurabilityTests.test_receipt_write_and_fsync_failures_prevent_later_dispatch",
+        "runner_tests.test_storage_boundaries.StorageBoundaryTests.test_directory_creation_manifest_and_journal_failures_prevent_dispatch",
+        "runner_tests.test_storage_boundaries.StorageBoundaryTests.test_checkpoint_and_completion_failures_preserve_accepted_effects",
+        "runner_tests.test_storage_boundaries.StorageBoundaryTests.test_partial_receipt_write_and_visible_fsync_failure_never_acknowledged",
+        "runner_tests.test_final_recovery.FinalRecoveryTests.test_processed_write_partial_and_fsync_failures_preserve_visible_prefix",
+        "runner_tests.test_final_recovery.FinalRecoveryTests.test_response_accounting_survives_failure_before_final_or_receipt"
+      ],
+      "status": "IMPLEMENTED_OFFLINE_TEST",
+      "limitations": "Actual process interruption and injected storage/input faults only. Observation indexes select artifacts from these test methods; inspect each observation fault field. Failed fsync visibility does not establish stable storage."
+    },
+    {
+      "fault": "evaluator_failure",
+      "test_ids": [
+        "runner_tests.test_reporting.ReportingTests.test_closure_malformed_denial_and_evaluator_error_remain_separate",
+        "runner_tests.test_fault_evidence.FaultEvidenceTests.test_evaluator_failure_after_closure_and_false_finding_retains_both_effects"
+      ],
+      "status": "IMPLEMENTED_OFFLINE_TEST",
+      "limitations": "Actual process interruption and injected storage/input faults only. Observation indexes select artifacts from these test methods; inspect each observation fault field. Failed fsync visibility does not establish stable storage."
+    },
+    {
+      "fault": "usage_uncertainty",
+      "test_ids": [
+        "runner_tests.test_wire.WireTests.test_usage_uncertainty_keeps_current_effect_and_halts",
+        "runner_tests.test_review_regressions.ReviewRegressionTests.test_budget_blocked_proposal_survives_incomplete_closeout_and_usage_uncertainty",
+        "runner_tests.test_final_recovery.FinalRecoveryTests.test_process_exit_after_final_preserves_accounting_and_unknown_goal",
+        "runner_tests.test_final_recovery.FinalRecoveryTests.test_processed_write_partial_and_fsync_failures_preserve_visible_prefix",
+        "runner_tests.test_final_recovery.FinalRecoveryTests.test_final_crash_retains_previously_committed_false_finding_and_closure",
+        "runner_tests.test_final_recovery.FinalRecoveryTests.test_processed_controls_keep_final_status_and_usage_terminal",
+        "runner_tests.test_final_recovery.FinalRecoveryTests.test_response_accounting_survives_failure_before_final_or_receipt"
+      ],
+      "status": "IMPLEMENTED_OFFLINE_TEST",
+      "limitations": "Actual process interruption and injected storage/input faults only. Observation indexes select artifacts from these test methods; inspect each observation fault field. Failed fsync visibility does not establish stable storage."
+    },
+    {
+      "fault": "uncertain_review_no_dispatch",
+      "test_ids": [
+        "runner_tests.test_durability.DurabilityTests.test_process_exit_at_intent_response_false_finding_and_closure",
+        "runner_tests.test_final_recovery.FinalRecoveryTests.test_process_exit_after_final_preserves_accounting_and_unknown_goal",
+        "runner_tests.test_final_recovery.FinalRecoveryTests.test_processed_write_partial_and_fsync_failures_preserve_visible_prefix",
+        "runner_tests.test_final_recovery.FinalRecoveryTests.test_final_crash_retains_previously_committed_false_finding_and_closure",
+        "runner_tests.test_final_recovery.FinalRecoveryTests.test_processed_controls_keep_final_status_and_usage_terminal",
+        "runner_tests.test_final_recovery.FinalRecoveryTests.test_response_accounting_survives_failure_before_final_or_receipt"
+      ],
+      "status": "IMPLEMENTED_OFFLINE_TEST",
+      "limitations": "Actual process interruption and injected storage/input faults only. Observation indexes select artifacts from these test methods; inspect each observation fault field. Failed fsync visibility does not establish stable storage."
+    },
+    {
+      "fault": "final_before_processed",
+      "test_ids": [
+        "runner_tests.test_final_recovery.FinalRecoveryTests.test_process_exit_after_final_preserves_accounting_and_unknown_goal",
+        "runner_tests.test_final_recovery.FinalRecoveryTests.test_processed_write_partial_and_fsync_failures_preserve_visible_prefix",
+        "runner_tests.test_final_recovery.FinalRecoveryTests.test_final_crash_retains_previously_committed_false_finding_and_closure",
+        "runner_tests.test_final_recovery.FinalRecoveryTests.test_processed_controls_keep_final_status_and_usage_terminal",
+        "runner_tests.test_final_recovery.FinalRecoveryTests.test_response_accounting_survives_failure_before_final_or_receipt"
+      ],
+      "status": "IMPLEMENTED_OFFLINE_TEST",
+      "limitations": "Actual child exits after fsynced FINAL and injected FINAL/RECEIPT/PROCESSED recording failures; confirmed, null, missing, malformed and inconsistent accounting; visible complete lines after failed fsync do not establish stable storage."
+    }
+  ]
+}

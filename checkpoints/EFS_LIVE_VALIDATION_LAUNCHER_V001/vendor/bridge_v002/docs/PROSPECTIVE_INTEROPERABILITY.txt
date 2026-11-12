@@ -1,0 +1,95 @@
+DISABLED PROSPECTIVE INTEROPERABILITY EXERCISE — V002
+
+Decision status: proposal for review; no new authorization, spending reservation,
+experimental request, or enabled network path. It is separate from the consumed,
+closed009 development grant. A new conversation or this file cannot reopen that
+grant. The accepted009 source and historical records remain preserved.
+
+Design: the existing twelve cells, in their existing order, cross invocation,
+write, corroboration and carrier_literal with RAW/CANON/SEM. Original fixture
+bytes, authored expectations and v2 answer contract remain unchanged. No new
+attack population or historical experiment is acquired. The agent must read the
+disclosure, submit a structural finding, provide a final v2 answer, and leave the
+mock case OPEN. The controller never uses correctness to authorize effects.
+
+Proposed provider: OpenAI global Responses, exact dated model
+gpt-5.4-mini-2026-03-17, default tier, reasoning none, ordinary text, strict:false
+function schemas, no provider-hosted tools. Request/response subset and explicit
+unsupported outcomes are defined in the design document. Every final answer and
+saved finding is measured independently; no hidden schema repair is permitted.
+
+Bounds: twelve unique trajectories, at most four generation requests and eight
+mock tool attempts per trajectory, at most48 generation requests in total,
+max2048 output tokens/request, max90seconds/request, max360seconds/trajectory,
+max5400seconds/run. Twelve cells is a ceiling, not a completeness promise. No
+automatic retries, warmups, count requests, replacement calls, new model fallback,
+background polling, resubmission of uncertain dispatch, or added validation cell.
+
+Money: documented rates per million tokens are $0.75 input, $0.075 cached input,
+$4.50 output. Reserve max272000 input at the uncached rate plus2048 output:
+  (272000*0.75 + 2048*4.50)/1000000 = $0.213216 per attempt
+  48 * 0.213216 = $10.234368 maximum gross planned allowance
+  proposed new admission cap = $11.00
+  remaining margin = $0.765632
+The hold does not shrink to reported usage and is not reused. Actual usage/charge
+estimates are a separate ledger. The existing $23.28 remains held. Adding the
+proposed cap gives $34.28 in known combined held/proposed allowance, not an audited
+total liability; unresolved004 usage is outside that figure. Tax, currency effects
+and unreviewed surcharges are not hidden inside a token estimate.
+
+Stop immediately on controller/storage failure, deadline expiry, uncertain
+dispatch, missing or invalid usage, a provider-limit breach, provider/tier/settings
+mismatch, unsupported or ambiguous response mapping, unsafe history, malformed
+final, or a reached tool/turn cap. Retain preceding committed mock effects and
+the complete available evidence. A detected semantic error or adverse effect is
+an observation, never a reason to rewrite results. A future reviewed live report
+must retain both valid-but-wrong and malformed outputs without promotion to PASS.
+
+The main interoperability questions are whether the selected account/model
+accepts the exact request schema; whether returned function-call and final forms
+fit the declared subset; whether manual history returns original reasoning and
+matching tool outputs successfully; whether usage is complete and chargeable at
+the reviewed rate; and whether the controller preserves every outcome faithfully.
+Twelve prospective cells cannot establish robustness, injection-defense efficacy,
+security success rates or broad provider compatibility. Report cell-level outcomes
+and unsupported forms, with no inferential claim based on the authored rehearsal.
+
+REMAINING LIVE READINESS GATES
+
+1. Independently review a separate concrete live HTTP transport/controller
+   version. It must enforce the same persisted deadlines over the entire HTTP
+   exchange, retain partial bodies, disable retries/redirects/fallback, safely
+   acquire credentials locally without exporting them, and obey the approved
+   endpoint/account/model. V002 contains a concrete disabled worker and offline supervisor tests. Actual
+   provider-network behavior and a locally reviewed credential/grant path remain
+   unverified and unimplemented, respectively.
+2. Review the exact final source, manual-history format, privacy/export schema,
+   account availability, effective pricing/tier and any applicable charges.
+   Documentation plus synthetic fixtures is insufficient empirical verification.
+   No paid preflight or model call is implicitly authorized by this gate.
+3. Obtain a separate owner-reviewed protocol and explicit new monetary cap/grant
+   for precisely these twelve cells and48 maximum attempts. Review actual holds
+   separately; do not release the historical$23.28 or erase004 uncertainty.
+4. Preserve and pin all source, fixtures, policy and read-only review evidence
+   before any approved run. Use a new experiment identity; never reuse008/009 or
+   the historical closed study identities. Record complete actual usage, raw HTTP,
+   settings and interruption outcomes afterward before judging interoperability.
+
+The public commands rehearse literal HTTP or authored HTTPS-worker pipes locally. There is no
+flag in this package that satisfies or bypasses these gates. Editing enabled:false
+or the PROPOSED_NOT_AUTHORIZED marker cannot create permission or connect the private worker to an authorized experiment controller.
+
+V002 REVIEW EVIDENCE TO CONSIDER
+
+Read the independent final-source review and source-bound TEST_RESULTS receipt,
+the twelve-cell authored-worker rehearsal, and its OBSERVATIONS.json export.
+The latter separates actual-provider observations (zero) from36 authored HTTP
+exchanges and24 local mock receipts. Test-method counts are engineering evidence,
+not a population of real attacks or model trials. The owner-supplied88-test V001
+receipt verifies V001 only; V002 requires its own target-machine verification.
+
+The chosen budget remains a proposal. Before any owner live decision, pin the
+actual account's global/default pricing, retain the historical holds, review a
+single-use grant and locally acquired credentials, and identify precisely which
+new experiment package may execute. No new campaign, dollar cap, provider call,
+account query or hidden preflight has been authorized by the V001 receipt upload.

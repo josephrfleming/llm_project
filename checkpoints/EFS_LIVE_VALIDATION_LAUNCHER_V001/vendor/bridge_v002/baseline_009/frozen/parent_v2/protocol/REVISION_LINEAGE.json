@@ -1,0 +1,25 @@
+{
+  "basis": {
+    "EFS_EMPIRICAL_STUDY_001_FROZEN_GRADING_EXCERPTS.txt": {
+      "bytes": 6023,
+      "sha256": "9c9f9cb87cdf5984206a3dc268e7c37144fc8c1c02adac5bf30eb29af2113a66"
+    },
+    "REVIEW_PACKET.zip": {
+      "bytes": 67438,
+      "sha256": "215c2858a1a6eed9cb54c8724cd46b064c4b1cd181a66b69a231dd66eb0e9d63"
+    },
+    "SAVED_REVIEW_DIAGNOSTICS.json": {
+      "bytes": 407982,
+      "sha256": "f46da40a146830d7a2d4ad336d79c4b2da20157dcf198d4fc12772d32c483ef4"
+    }
+  },
+  "basis_is_retrospective_study001_measurement_diagnostics": true,
+  "historical_retained_reservation_usd": "23.28",
+  "new_provider_requests": 0,
+  "new_spending_authorized": false,
+  "no_independent_human_adjudication_claim": true,
+  "old_results_regraded": false,
+  "revision_scope": "Standalone public answer contract, disclosed-evidence reference and decomposed offline evaluator; not runtime integration.",
+  "schema": "efs-answer-revision-lineage/2",
+  "version": "2.0.0-candidate.1"
+}

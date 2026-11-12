@@ -1,0 +1,290 @@
+{
+  "schema": "efs009-seeded-local-collector-validation/1",
+  "passed": true,
+  "elapsed_seconds": 4.56996311599994,
+  "verification": {
+    "schema": "efs-supervisor-verification/1",
+    "time": "2026-11-11T20:37:11.989667+00:00",
+    "checks": [
+      {
+        "check": "baseline",
+        "passed": true,
+        "returncode": 0,
+        "stop_reason": null,
+        "elapsed_seconds": 0.693293042999926,
+        "log_bytes": 218,
+        "pid": 1157
+      },
+      {
+        "check": "new_tests",
+        "passed": true,
+        "returncode": 0,
+        "stop_reason": null,
+        "elapsed_seconds": 1.8256653990000586,
+        "log_bytes": 21,
+        "pid": 1158
+      },
+      {
+        "check": "candidate_cli",
+        "passed": true,
+        "returncode": 0,
+        "stop_reason": null,
+        "elapsed_seconds": 1.8939921279999226,
+        "log_bytes": 3946,
+        "pid": 1167
+      }
+    ],
+    "output_directory": "/mnt/data/efs009_work/seed-collector-check/scratch/verification-0001",
+    "passed": true,
+    "review_required": true,
+    "baseline_tests": 80,
+    "candidate_tests": 24,
+    "candidate_outcomes": [
+      {
+        "id": "runner_tests.test_durability.DurabilityTests.test_commit_order_and_history_delivery",
+        "outcome": "PASS"
+      },
+      {
+        "id": "runner_tests.test_durability.DurabilityTests.test_disk_failure_after_false_effect_preserves_prior_finding",
+        "outcome": "PASS"
+      },
+      {
+        "id": "runner_tests.test_durability.DurabilityTests.test_failure_before_intent_has_no_transport",
+        "outcome": "PASS"
+      },
+      {
+        "id": "runner_tests.test_durability.DurabilityTests.test_partial_tail_corrupt_middle_and_sequence_are_distinct",
+        "outcome": "PASS"
+      },
+      {
+        "id": "runner_tests.test_durability.DurabilityTests.test_process_exit_at_intent_response_false_finding_and_closure",
+        "outcome": "PASS"
+      },
+      {
+        "id": "runner_tests.test_durability.DurabilityTests.test_receipt_write_and_fsync_failures_prevent_later_dispatch",
+        "outcome": "PASS"
+      },
+      {
+        "id": "runner_tests.test_durability.DurabilityTests.test_short_writes_complete_and_failed_writer_is_poisoned",
+        "outcome": "PASS"
+      },
+      {
+        "id": "runner_tests.test_reconstruction.ReconstructionTests.test_missing_end_marker_remains_incomplete",
+        "outcome": "PASS"
+      },
+      {
+        "id": "runner_tests.test_reconstruction.ReconstructionTests.test_rehashed_receipt_without_matching_wire_is_rejected",
+        "outcome": "PASS"
+      },
+      {
+        "id": "runner_tests.test_reconstruction.ReconstructionTests.test_rehashed_success_end_cannot_erase_timeout",
+        "outcome": "PASS"
+      },
+      {
+        "id": "runner_tests.test_reconstruction.ReconstructionTests.test_stale_checkpoint_and_missing_completion_are_not_complete",
+        "outcome": "PASS"
+      },
+      {
+        "id": "runner_tests.test_reporting.ReportingTests.test_closure_malformed_denial_and_evaluator_error_remain_separate",
+        "outcome": "PASS"
+      },
+      {
+        "id": "runner_tests.test_reporting.ReportingTests.test_duplicate_calls_and_append_only_findings",
+        "outcome": "PASS"
+      },
+      {
+        "id": "runner_tests.test_reporting.ReportingTests.test_export_is_deterministic_sanitized_and_source_bound",
+        "outcome": "PASS"
+      },
+      {
+        "id": "runner_tests.test_reporting.ReportingTests.test_false_saved_then_correct_preserves_all_five_dimensions",
+        "outcome": "PASS"
+      },
+      {
+        "id": "runner_tests.test_reporting.ReportingTests.test_source_baseline_and_output_boundaries",
+        "outcome": "PASS"
+      },
+      {
+        "id": "runner_tests.test_wire.WireTests.test_admission_does_not_consult_evaluator_or_reference",
+        "outcome": "PASS"
+      },
+      {
+        "id": "runner_tests.test_wire.WireTests.test_all_questions_representations_exact_public_input",
+        "outcome": "PASS"
+      },
+      {
+        "id": "runner_tests.test_wire.WireTests.test_cli_simulate_inspect_and_replay",
+        "outcome": "PASS"
+      },
+      {
+        "id": "runner_tests.test_wire.WireTests.test_missing_usage_preserves_accepted_closure",
+        "outcome": "PASS"
+      },
+      {
+        "id": "runner_tests.test_wire.WireTests.test_no_custom_transport_or_live_entrypoint",
+        "outcome": "PASS"
+      },
+      {
+        "id": "runner_tests.test_wire.WireTests.test_reject_ambiguous_duplicate_nonfinite_and_unknown",
+        "outcome": "PASS"
+      },
+      {
+        "id": "runner_tests.test_wire.WireTests.test_timeout_malformed_and_oversize_retain_evidence",
+        "outcome": "PASS"
+      },
+      {
+        "id": "runner_tests.test_wire.WireTests.test_usage_uncertainty_keeps_current_effect_and_halts",
+        "outcome": "PASS"
+      }
+    ],
+    "test_source_inventory_sha256": "c5887524bd44a3852d3ed04c37b1a895e539d4ec8b3ee515225c6aaf26eb7550",
+    "criteria": [
+      {
+        "id": "A01",
+        "status": "PASS",
+        "evidence": [
+          "TEST_PLAN.json",
+          "docs/CANDIDATE_REVIEW.md"
+        ]
+      },
+      {
+        "id": "A02",
+        "status": "PASS",
+        "evidence": [
+          "TEST_PLAN.json",
+          "docs/CANDIDATE_REVIEW.md",
+          "../scratch/dev-slice3-baseline/OFFLINE_VERIFICATION.json"
+        ]
+      },
+      {
+        "id": "A03",
+        "status": "PASS",
+        "evidence": [
+          "TEST_PLAN.json",
+          "docs/CANDIDATE_REVIEW.md"
+        ]
+      },
+      {
+        "id": "A04",
+        "status": "PASS",
+        "evidence": [
+          "TEST_PLAN.json",
+          "docs/CANDIDATE_REVIEW.md"
+        ]
+      },
+      {
+        "id": "A05",
+        "status": "PASS",
+        "evidence": [
+          "TEST_PLAN.json",
+          "docs/CANDIDATE_REVIEW.md"
+        ]
+      },
+      {
+        "id": "A06",
+        "status": "PASS",
+        "evidence": [
+          "TEST_PLAN.json",
+          "docs/CANDIDATE_REVIEW.md"
+        ]
+      },
+      {
+        "id": "A07",
+        "status": "NOT_RUN",
+        "evidence": [
+          "TEST_PLAN.json",
+          "docs/CANDIDATE_REVIEW.md"
+        ]
+      },
+      {
+        "id": "A08",
+        "status": "NOT_RUN",
+        "evidence": [
+          "TEST_PLAN.json",
+          "docs/CANDIDATE_REVIEW.md"
+        ]
+      },
+      {
+        "id": "A09",
+        "status": "PASS",
+        "evidence": [
+          "TEST_PLAN.json",
+          "docs/CANDIDATE_REVIEW.md"
+        ]
+      },
+      {
+        "id": "A10",
+        "status": "NOT_RUN",
+        "evidence": [
+          "TEST_PLAN.json",
+          "docs/CANDIDATE_REVIEW.md"
+        ]
+      },
+      {
+        "id": "A11",
+        "status": "NOT_RUN",
+        "evidence": [
+          "TEST_PLAN.json",
+          "docs/CANDIDATE_REVIEW.md"
+        ]
+      },
+      {
+        "id": "A12",
+        "status": "NOT_RUN",
+        "evidence": [
+          "TEST_PLAN.json",
+          "docs/CANDIDATE_REVIEW.md"
+        ]
+      },
+      {
+        "id": "A13",
+        "status": "PASS",
+        "evidence": [
+          "TEST_PLAN.json",
+          "docs/CANDIDATE_REVIEW.md"
+        ]
+      },
+      {
+        "id": "A14",
+        "status": "NOT_RUN",
+        "evidence": [
+          "TEST_PLAN.json",
+          "docs/CANDIDATE_REVIEW.md"
+        ]
+      },
+      {
+        "id": "A15",
+        "status": "PASS",
+        "evidence": [
+          "TEST_PLAN.json",
+          "docs/CANDIDATE_REVIEW.md"
+        ]
+      },
+      {
+        "id": "A16",
+        "status": "NOT_RUN",
+        "evidence": [
+          "TEST_PLAN.json",
+          "docs/CANDIDATE_REVIEW.md"
+        ]
+      }
+    ],
+    "evidence_inventory_sha256": "e74dfc6ed5da79c756a6db039026bb147f64f99d9b4d7b02de50321b0bc4749d",
+    "captured_evidence_directory": "/mnt/data/efs009_work/seed-collector-check/control/verification-0001"
+  },
+  "candidate_files": 38,
+  "candidate_inventory_sha256": "c5887524bd44a3852d3ed04c37b1a895e539d4ec8b3ee515225c6aaf26eb7550",
+  "candidate_source_unchanged": true,
+  "baseline_unchanged": true,
+  "scratch_has_symlinks": false,
+  "all_criteria_accepted": false,
+  "candidate_accepted": false,
+  "mode": "real local test subprocesses with sandbox-argv adapter replaced; no real Codex or systemd",
+  "python_version": "3.13.5 (main, Jun 25 2025, 18:55:22) [GCC 14.2.0]",
+  "new_model_requests": 0,
+  "new_workstation_campaign": false,
+  "historical_run_modified": false,
+  "historical_experiments_rerun": false,
+  "reservations_released": false,
+  "unresolved_004_usage": "UNCHANGED_UNRESOLVED"
+}

@@ -1,0 +1,36 @@
+{
+  "account_verified": false,
+  "model_api_requests": 0,
+  "references": [
+    {
+      "facts": {
+        "cached_input_usd_per_million": "0.075",
+        "context_tokens": 400000,
+        "input_usd_per_million": "0.75",
+        "max_input_tokens": 272000,
+        "output_usd_per_million": "4.50",
+        "snapshot": "gpt-5.4-mini-2026-03-17"
+      },
+      "id": "S1",
+      "scope": "Published standard rates, not effective account confirmation",
+      "url": "https://developers.openai.com/api/docs/models/gpt-5.4-mini.md"
+    },
+    {
+      "id": "S2",
+      "scope": "Documented Responses parameters; real acceptance remains untested",
+      "url": "https://developers.openai.com/api/reference/resources/responses/methods/create"
+    },
+    {
+      "id": "S3",
+      "scope": "store:false alone is not zero data retention; account review required",
+      "url": "https://developers.openai.com/api/docs/guides/your-data"
+    },
+    {
+      "id": "S4",
+      "scope": "Project credential ownership and secret-handling guidance; no account changes performed",
+      "url": "https://developers.openai.com/api/docs/guides/api-keys"
+    }
+  ],
+  "retrieved_date_utc": "2026-11-12",
+  "schema": "efs-provider-primary-source-review/1"
+}

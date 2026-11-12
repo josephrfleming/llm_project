@@ -1,0 +1,16 @@
+{
+  "schema": "efs-owner-006-diagnostic-summary/1",
+  "basis": "owner-pasted diagnostic, not independently read from tachy0n",
+  "run": "/home/whitehat/Desktop/evidence-first-soc-runner-dev-12h-006/20261111T074646Z-2a531982",
+  "contract_sha256": "7cfb3abc39deaf2bf138785d734944210c44dfb5fb3c1d8a91ec60b86915f3a4",
+  "authorization_record_present": true,
+  "grant_consumed_record_present": false,
+  "worker_journal_present": false,
+  "launch_isolation_profiles_passed": [
+    "efs_dev",
+    "efs_review"
+  ],
+  "auth_success_receipt_present": false,
+  "raw_auth_failure_response_available": false,
+  "old_run_modified_by_007": false
+}

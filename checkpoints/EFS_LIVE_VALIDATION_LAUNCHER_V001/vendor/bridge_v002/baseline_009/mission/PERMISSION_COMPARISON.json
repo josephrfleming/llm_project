@@ -1,0 +1,15 @@
+{
+  "schema": "efs-006-policy-comparison/1",
+  "comparison": "generated 005 vs 006 config with identical synthetic run and executable paths; delivery-root relocation normalized only",
+  "differences": [
+    {
+      "key": "features.code_mode_host",
+      "before": false,
+      "after": true
+    }
+  ],
+  "filesystem_network_profiles_identical": true,
+  "all_other_settings_identical": true,
+  "local_codex_invoked": false,
+  "not_a_workstation_probe": true
+}

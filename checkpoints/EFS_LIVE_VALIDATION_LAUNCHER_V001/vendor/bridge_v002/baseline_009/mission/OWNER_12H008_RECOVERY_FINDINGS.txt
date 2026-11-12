@@ -1,0 +1,163 @@
+EVIDENCE-FIRST SOC — CLOSED 12H_008 PACKET REVIEW AND RECOVERED SEED
+==================================================================
+Status: SUBSTANTIVE PARTIAL CANDIDATE RECOVERED; TARGETED OFFLINE FIX VERIFIED.
+Not a new campaign, authorization, accepted candidate, or live experiment.
+
+1. Received evidence and integrity
+---------------------------------
+Original REVIEW_PACKET(3).zip SHA-256:
+79781dfc2f2ecf34049a087cc3509619f58f7a9e41675bcc67fca6c9768ec331
+Original EFS_PROVIDER_RUNNER_DEV_12H_008.zip SHA-256:
+95c3e04584acd9932c8e058f136ea3da2c74f4f4c8eb964538de6fdab71fd519
+Owner run:
+/home/whitehat/Desktop/evidence-first-soc-runner-dev-12h-008/20261111T174546Z-81dbb281
+Contract canonical SHA-256:
+5293a2bbf9ff57fc6d91f9fbfb5f95a8fea86e15ffaecfc5fe07788a2777f546
+
+PACKET_VERIFICATION.json records 44 successful archive, hash, journal, inventory,
+accounting and reproduction checks. The 11-event journal verifies completely.
+All 69 frozen files match the contract and original launcher; mission/reference
+inventories and the pinned configuration also match. Hashes bind supplied bytes;
+they do not independently attest events on the workstation.
+
+2. This run produced real implementation work
+--------------------------------------------
+Both model-mediated execution checks passed. Worker 0003 then completed a recorded
+685.23-second development invocation, with return code 0 and reported usage.
+The journal records changed source after that worker. The source archive contains
+38 candidate files: original AGENTS.md, unchanged, plus 37 new files; 145,995 bytes.
+Original candidate canonical inventory SHA-256:
+240947be18a34360e7fc00d16b3cc1237d57036c516f0703f35e42c585f3a188
+
+The implementation includes:
+- bounded synthetic provider-envelope validation, exact request/history assembly,
+  and a runner using the unchanged baseline contract/runtime/parser/reporting;
+- exclusive fsynced hash-chain journaling of intent, response bytes and receipts;
+- read-only inspection/reconstruction, uncertainty classification, source manifests,
+  completion markers, and sanitized review exports;
+- 24 authored test methods, including four actual child-process exit scenarios;
+- eight synthetic fixtures, an acceptance matrix, durability and compatibility
+  documentation, progress records and a disabled prospective validation proposal.
+
+These are source contents, not a claim that every requirement is implemented.
+The transport is strictly synthetic. Real-provider schema/API compatibility is
+not established, and no enabled live transport is supplied.
+
+3. Exact cause of TREE_SYMLINK
+-----------------------------
+Original candidate/runner_tests/test_reporting.py lines 57–65 implement
+ReportingTests.test_source_baseline_and_output_boundaries. Line 61 creates:
+    (root/'link').symlink_to(root, target_is_directory=True)
+Line 62 asserts that new_directory(root/'link'/'bad') raises ValueError.
+The fixture itself is never unlinked.
+
+candidate/efs_runner/verify.py sets runner_tests.support.EVIDENCE_ROOT to the
+verification output's PRIVATE directory. With that setting, Workspace uses mkdtemp
+and deliberately retains the directory after the test. Consequently the link
+survives even when all assertions pass.
+
+The owner's listing includes exactly this shape under
+scratch/verification-0001/candidate_cli/PRIVATE/case-6fzkdrr0/link, as well as four
+worker-run scratch checks. The received candidate archive has no symlinks.
+
+Original campaign.py verification() lines 815–822 inventory every output stage
+before copying it into control. controller/common.py tree_inventory() line 128
+rejects directory symlinks with TREE_SYMLINK. This exception escapes the stage
+collector before a completed VERIFICATION-0001.json can be recorded. The outer
+supervisor then closes the campaign instead of feeding an ordinary test failure
+back to development.
+
+REPRODUCED HERE, rather than inferred solely from filenames:
+The unchanged candidate verify command returns success with 24/24 tests, leaves
+one PRIVATE/case-*/link, and the unchanged controller inventory raises exactly
+TREE_SYMLINK on that generated output. This explains the owner failure without
+assuming a broken model, absent shell, authentication error, or exhausted tasks.
+
+4. Distinguish historical claims from new offline observations
+-------------------------------------------------------------
+Worker 0003 reports 24/24 candidate tests and 80/80 baseline tests passed on the
+workstation. Its raw stdout and scratch verification files are not in the packet.
+The original supervisor summary has latest_verification=null, readonly_review=null,
+offline_candidate_accepted=false and verification_bound_to_current_source=false.
+That historical state is preserved; this review does not retroactively mark the
+008 campaign accepted or fill in a missing supervisor receipt.
+
+New tests in this hosted review, on copies of the received source:
+- unchanged original candidate verifier: 24/24, zero failures/errors/skips;
+- unchanged independent discovery recorder: 24/24 with matching IDs;
+- unchanged frozen baseline verifier: 80/80 (44 parent + 36 integration);
+- original output inventory: reproduced TREE_SYMLINK, despite test success.
+These are engineering unit tests using synthetic data, not historical empirical
+experiment reruns. Source inventories were unchanged after the tests.
+
+5. One-file repair, separately preserved
+----------------------------------------
+Only runner_tests/test_reporting.py is changed in the recovered seed. The test now:
+- requires the precise PATH_SYMLINK rejection;
+- unlinks only its newly created synthetic fixture in a finally block;
+- confirms the target directory remains and prohibited output was not created;
+- retains a regular SYMLINK_BOUNDARY_RESULT.json instead of a live symlink.
+
+The source inventory now is:
+c5887524bd44a3852d3ed04c37b1a895e539d4ec8b3ee515225c6aaf26eb7550
+There are still 38 candidate files. All runtime/evaluator code, baseline,
+mission/reference files, and original controller permissions remain unchanged.
+Original candidate bytes remain available in the unmodified packet in original/.
+This does not delete any link on tachy0n or change historical evidence.
+
+Four focused regression tests pass:
+1. Normal rejection leaves regular evidence and no fixture link.
+2. Unexpected permission success fails the test while still removing the fixture.
+3. An unexpected exception remains an error while still removing the fixture.
+4. The original inventory still rejects any remaining directory symlink.
+
+The full original controller verification() path was then exercised with real
+local test subprocesses on the repaired seed. ONLY the Codex sandbox-argv adapter
+was replaced with direct local execution in the reproduction harness. No actual
+Codex, systemd, authentication service or model call occurred. The original
+collector ran the 80 baseline tests, the independent 24-test discovery recorder,
+and the candidate's 24-test verifier, copied evidence, reconciled source/test IDs,
+and produced passed=true. This is a successful LOCAL VERIFICATION/COLLECTION
+reproduction, not a new campaign, target-host sandbox test, or A01–A16 acceptance.
+
+6. Remaining development is substantial
+---------------------------------------
+The recovered worker-authored matrix has 9 PASS claims and 7 NOT_RUN entries:
+A07, A08, A10, A11, A12, A14, A16. Do not silently promote these based on 24 tests.
+The candidate's own checkpoint lists remaining work:
+- exact event schemas, types and rehashed/adversarial transition validation;
+- more write/flush/fsync/directory-creation failure boundaries and diagnostics;
+- explicit duplicate prevention after reloading a committed prefix;
+- persistent fault observations for every matrix row;
+- completion/export tamper and source-freeze validation;
+- populated four-question prospective smoke fixtures;
+- independent final-source review.
+
+The next separately authorized development campaign should start from this
+recovered, minimally repaired seed, not an empty AGENTS-only candidate. It must
+bind seed provenance and inventories into its new contract and preserve old runs.
+A controller improvement could later return unsafe TEST OUTPUT as an explicit
+failed verification for repair, without following/copying it, while maintaining
+hard stops for source/control integrity. That change is not implemented here and
+must not be confused with the verified one-file fixture repair.
+
+7. Accounting and authorization boundaries
+------------------------------------------
+Three worker admissions; recorded totals:
+input 1,273,975 (including 1,189,120 cached), output 32,958.
+No unresolved 008 worker usage; unresolved 004 usage remains separate and unchanged.
+Start 2026-11-11T17:46:04.572593Z; closeout 2026-11-11T17:58:10.592062Z:
+approximately 12 minutes 6 seconds. The 008 grant is consumed. No resumption.
+Historical $23.28 reservation remains held in the records; no live ledger audit.
+No GitHub changes, new grants, model requests, live experiments, acquisition,
+historical score changes, reservation releases, or workstation actions were made
+by this review.
+
+8. Limitations
+--------------
+Review environment: Linux / Python 3.13.5; owner reported Python 3.14.9. The local
+collector reproduction does not test Codex's sandbox, user service, or execution
+path on tachy0n. Four subprocess exits are not power-failure durability tests.
+Passing authored tests is not proof of adequacy, a validated prompt-injection
+defense, live readiness, or full independent A16 acceptance. This archive is a
+review and offline repair seed, NOT a 009 campaign launcher.

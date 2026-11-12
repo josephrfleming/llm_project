@@ -1,0 +1,312 @@
+{
+  "account_access_verified": false,
+  "checked_owner_local_date": "2026-11-11",
+  "checked_utc_date": "2026-11-12",
+  "classification": "DOCUMENTATION_REVIEW_AND_DISABLED_TRANSPORT_IMPLEMENTATION",
+  "design_decisions": {
+    "endpoint": "https://api.openai.com/v1/responses",
+    "evidence": "Retain bounded raw bytes and all parsed provider metadata; no universal wire-compatibility claim.",
+    "final_admission": "Exactly one completed assistant message with exactly one output_text content part; allowed reasoning items are retained and not evaluated.",
+    "history": "Explicit stateless history; preserve original replayable provider output items including opaque encrypted reasoning and phase, followed by matching local tool receipts.",
+    "hosted_tool_accounting": "Omission is an explicit pinned-local-function assumption; present zero components remain reported components; nonzero or unknown halts admission.",
+    "live_enabled": false,
+    "local_tool_calls_per_trajectory": 8,
+    "maximum_request_attempts": 48,
+    "mixed_commentary_and_calls": "AMBIGUOUS_OUTPUT; preserve raw evidence and execute no subset.",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "observation_reporting": "Separate provenance/accounting and unchanged frozen-measurement projection; simulated future-live format tests are not provider observations.",
+    "per_attempt_deadline_seconds": 90,
+    "provider_builtin_tools": [],
+    "rationale": "Prefer a documented dated snapshot over the cheaper undated Luna identifier; avoid the scheduled 4.1 mini shutdown.",
+    "request_attempts_per_trajectory": 4,
+    "request_controls": {
+      "all_local_function_tools_strict": false,
+      "background": false,
+      "include": [
+        "reasoning.encrypted_content"
+      ],
+      "max_output_tokens": 2048,
+      "parallel_tool_calls": false,
+      "reasoning": {
+        "effort": "none"
+      },
+      "service_tier": "default",
+      "store": false,
+      "stream": false,
+      "text": {
+        "format": {
+          "type": "text"
+        }
+      },
+      "tool_choice": "auto",
+      "truncation": "disabled"
+    },
+    "response_capture": "Bounded decrypted HTTP fragments committed before effects; capture does not guarantee retention of uncommitted or unread bytes.",
+    "retry_policy": "No automatic retries or fallback; uncertain sent attempts remain reserved and stop later admission.",
+    "token_count_calls": 0,
+    "trajectories": 12,
+    "transport": "Disabled fixed HTTPS worker with parent process containment; public engine admits authored workers only."
+  },
+  "external_api_requests_made": 0,
+  "inherited_source_ledger": "Original V001 source ledger retained byte for byte in checkpoint/EFS_PROVIDER_BRIDGE_V001.zip.",
+  "live_compatibility_verified": false,
+  "live_execution_authorized": false,
+  "monetary_proposal": {
+    "allowance_per_attempt": "0.213216",
+    "assumed_cache_discount": false,
+    "assumptions": [
+      "Selected model and checked rates remain valid.",
+      "Direct standard global endpoint with explicit default service tier.",
+      "No provider-hosted tools or separate billed resources.",
+      "Input and output remain within declared bounds.",
+      "Each dispatch consumes one attempt, including uncertain attempts.",
+      "No retries, replacement trajectories, or token-count requests.",
+      "Account pricing has no unreviewed regional uplift;10 percent uplift exceeds the proposed cap at maximum planned use."
+    ],
+    "authorized": false,
+    "caveat": "Conditional engineering allowance; not a verified invoice or complete historical usage audit.",
+    "conservative_input_tokens_per_attempt": 272000,
+    "count_input_token_requests": 0,
+    "currency": "USD",
+    "held_historical_reservation": "23.28",
+    "historical_reservation_release_authorized": false,
+    "known_combined_ceiling_if_new_cap_authorized": "34.28",
+    "margin": "0.765632",
+    "mathematical_total_allowance": "10.234368",
+    "maximum_attempts": 48,
+    "output_tokens_per_attempt": 2048,
+    "proposed_new_cap": "11.00",
+    "rate_source": "S01",
+    "regional_uplift_covered": false,
+    "unresolved_004_included": false
+  },
+  "owner_timezone": "America/Chicago",
+  "package": "EFS_PROVIDER_BRIDGE_V002",
+  "schema": "efs-provider-primary-sources/1",
+  "scope_limit": "Documentation plus offline source review cannot validate live compatibility, scientific defense efficacy, general robustness, or permission to execute.",
+  "sources": [
+    {
+      "id": "S01",
+      "limit_note": "Maximum input tokens is explicit in the Markdown; account availability is unverified.",
+      "retrieval_refs": [
+        "turn16view0",
+        "turn18view0"
+      ],
+      "title": "GPT-5.4 Mini model documentation",
+      "url": "https://developers.openai.com/api/docs/models/gpt-5.4-mini.md",
+      "verified_facts": {
+        "context_window_tokens": 400000,
+        "function_calling_supported": true,
+        "maximum_input_tokens": 272000,
+        "maximum_output_tokens": 128000,
+        "model_snapshot": "gpt-5.4-mini-2026-03-17",
+        "reasoning_none_supported": true,
+        "regional_processing_uplift_percent": 10,
+        "responses_supported": true,
+        "standard_usd_per_million_tokens": {
+          "cached_input": "0.075",
+          "input": "0.75",
+          "output": "4.50"
+        }
+      }
+    },
+    {
+      "id": "S02",
+      "retrieval_refs": [
+        "turn7view5",
+        "turn11view5"
+      ],
+      "title": "Deprecations",
+      "url": "https://developers.openai.com/api/docs/deprecations",
+      "verified_facts": {
+        "announcement_date": "2026-10-14",
+        "deprecated_tentative_snapshot": "gpt-4.1-mini-2025-04-14",
+        "recommended_replacement": "gpt-6-luna",
+        "shutdown_date": "2027-01-14"
+      }
+    },
+    {
+      "id": "S03",
+      "limit_note": "No undocumented dated snapshot is inferred. This model is not selected.",
+      "retrieval_refs": [
+        "turn6view0",
+        "turn7view0",
+        "turn7view1",
+        "turn7view2",
+        "turn7view3"
+      ],
+      "title": "GPT-6 Luna model documentation",
+      "url": "https://developers.openai.com/api/docs/models/gpt-6-luna",
+      "verified_facts": {
+        "dated_snapshot_listed": false,
+        "listed_snapshot_identifier": "gpt-6-luna",
+        "reasoning_none_supported": true,
+        "standard_short_context_usd_per_million_tokens": {
+          "cached_input": "0.01",
+          "ordinary_input": "0.10",
+          "output": "0.50"
+        }
+      }
+    },
+    {
+      "id": "S04",
+      "limit_note": "The schema is broader than the bridge's admitted subset. store:false does not establish full account data-retention policy.",
+      "retrieval_refs": [
+        "turn18view1",
+        "turn17view0",
+        "turn17view3",
+        "turn17view4",
+        "turn17view5",
+        "turn10view4",
+        "turn30view0",
+        "turn30view1"
+      ],
+      "title": "Create a model response",
+      "url": "https://developers.openai.com/api/reference/resources/responses/methods/create",
+      "verified_facts": {
+        "default_service_tier_when_omitted": "auto",
+        "encrypted_reasoning_include_supported": true,
+        "endpoint": "https://api.openai.com/v1/responses",
+        "explicit_standard_service_tier": "default",
+        "max_output_tokens_includes_reasoning": true,
+        "method": "POST",
+        "store_default": true,
+        "tool_usage": {
+          "final_billing_reconciliation_still_required": true,
+          "image_usage_may_be_incomplete": true,
+          "may_be_omitted_when_unavailable": true,
+          "optional": true,
+          "separate_from_base_model_usage": true
+        },
+        "usage_fields": [
+          "input_tokens",
+          "input_tokens_details.cached_tokens",
+          "input_tokens_details.cache_write_tokens",
+          "input_tokens_details.cache_write_tokens_details",
+          "output_tokens",
+          "output_tokens_details.reasoning_tokens",
+          "total_tokens"
+        ]
+      }
+    },
+    {
+      "id": "S05",
+      "retrieval_refs": [
+        "turn16view1",
+        "turn17view2"
+      ],
+      "title": "Function calling",
+      "url": "https://developers.openai.com/api/docs/guides/function-calling.md",
+      "verified_facts": [
+        "Explicit strict:false avoids the strict normalization described for omitted strict.",
+        "Function-call arguments are represented as JSON strings.",
+        "Function-call outputs correlate through call_id."
+      ]
+    },
+    {
+      "id": "S06",
+      "retrieval_refs": [
+        "turn16view2"
+      ],
+      "title": "Conversation state",
+      "url": "https://developers.openai.com/api/docs/guides/conversation-state.md",
+      "verified_facts": [
+        "Manual stateless conversation history is supported.",
+        "Replayable output items, encrypted reasoning, and message phase should be retained with their history."
+      ]
+    },
+    {
+      "id": "S07",
+      "retrieval_refs": [
+        "turn16view3",
+        "turn17view1"
+      ],
+      "title": "Reasoning",
+      "url": "https://developers.openai.com/api/docs/guides/reasoning.md",
+      "verified_facts": [
+        "Encrypted reasoning supports stateless store:false requests.",
+        "The legacy reasoning.encrypted_content include remains accepted.",
+        "Preserve replayable response output when continuing a stateless conversation."
+      ]
+    },
+    {
+      "id": "S08",
+      "retrieval_refs": [
+        "turn2view1",
+        "turn0search6"
+      ],
+      "selected_protocol_calls": 0,
+      "title": "Count input tokens",
+      "unresolved": [
+        "Pricing was not established from the inspected allowed reference."
+      ],
+      "url": "https://developers.openai.com/api/reference/resources/responses/subresources/input_tokens/methods/count",
+      "verified_facts": {
+        "endpoint": "https://api.openai.com/v1/responses/input_tokens",
+        "method": "POST",
+        "response_object": "response.input_tokens"
+      }
+    },
+    {
+      "id": "S09",
+      "retrieval_refs": [
+        "turn34view0",
+        "turn35view2"
+      ],
+      "title": "Python socket",
+      "url": "https://docs.python.org/3/library/socket.html",
+      "verified_facts": [
+        "getaddrinfo wraps the system resolver and has no timeout parameter.",
+        "Socket timeout does not establish a whole-operation hard real-time deadline."
+      ]
+    },
+    {
+      "design_decision": "Explicit verified client context, hostname check, HTTP/1.1 ALPN, no inherited key logging.",
+      "id": "S10",
+      "retrieval_refs": [
+        "turn34view1",
+        "turn35view0"
+      ],
+      "title": "Python SSL",
+      "url": "https://docs.python.org/3/library/ssl.html",
+      "verified_facts": [
+        "suppress_ragged_eofs=False propagates unexpected TLS EOF errors.",
+        "TLS behavior can depend on platform and linked OpenSSL."
+      ]
+    },
+    {
+      "id": "S11",
+      "retrieval_refs": [
+        "turn34view2"
+      ],
+      "title": "Python subprocess",
+      "url": "https://docs.python.org/3/library/subprocess.html",
+      "verified_facts": [
+        "Process creation cannot be interrupted on many platform APIs.",
+        "Explicit child cleanup remains necessary with low-level Popen orchestration."
+      ]
+    },
+    {
+      "id": "S12",
+      "retrieval_refs": [
+        "turn34view3",
+        "turn35view1"
+      ],
+      "title": "OpenAI request correlation",
+      "url": "https://developers.openai.com/api/reference/overview",
+      "verified_facts": [
+        "X-Client-Request-Id is caller-supplied ASCII up to512 characters, unique per request.",
+        "The ID supports request troubleshooting after timeout; no idempotency guarantee is inferred."
+      ]
+    }
+  ],
+  "unresolved_external_questions": [
+    "Actual account/project access and rate limits for the dated snapshot.",
+    "Provider acceptance of frozen local function schemas with strict:false.",
+    "Actual output item, phase, refusal, incomplete, and reasoning replay behavior for this workload.",
+    "Actual usage fields, effective tier, billing, and reconciliation for uncertain requests.",
+    "Full account retention configuration.",
+    "Real end-to-end transport deadline behavior.",
+    "Empirical feasibility and security-information tradeoffs across the prospective cells."
+  ]
+}

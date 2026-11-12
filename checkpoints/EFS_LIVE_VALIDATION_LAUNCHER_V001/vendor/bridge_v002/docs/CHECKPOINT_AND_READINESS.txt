@@ -1,0 +1,264 @@
+EVIDENCE-FIRST SOC — PRESERVED CHECKPOINT AND BRIDGE READINESS
+Package: EFS_PROVIDER_BRIDGE_V002
+Recording date: 2026-11-12 UTC
+Owner message timestamp: unspecified; not inferred from the recording date.
+Static source status: consult the later exact-source evidence/FINAL_REVIEW.txt.
+This source document does not self-certify its own final verification.
+
+1. OWNER DECISION AND ITS EXACT SCOPE
+
+The owner instructed:
+
+ok let's do this: **Preserve this exact version as the completed offline engineering checkpoint and use it as the base for a separately versioned provider bridge and experimental-readiness review.**
+
+That next scope should settle the real provider contract, any lossless wire mapping, deadline and uncertain-dispatch handling, usage accounting, and an explicit new monetary cap. The existing twelve-cell proposal provides a bounded prospective interoperability exercise once those details have been reviewed.
+
+This records owner acceptance of the exact reviewed 009 offline engineering
+checkpoint and authority to develop a separate offline bridge/readiness package.
+The authority is the current chat instruction. It is not an identity signature,
+a new workstation campaign grant, a live launch instruction, or spending approval.
+The machine-readable record is checkpoint/OWNER_ACCEPTANCE_009.json.
+
+The earlier 009 campaign summary correctly retains offline_candidate_accepted=false:
+it predates this later owner decision. The prior review report was an assistant
+recommendation. Neither historical record is rewritten. Candidate-authored A16
+NOT_RUN and pending-review wording also remain unchanged because those files were
+frozen before the later independent reviewer completed its work.
+
+This note records the bridge's construction-stage status. A later explicitly
+source-bound final verification/review receipt may supersede that status. This
+note itself does not claim that the new bridge's final review has already passed.
+
+2. EXACT PRESERVED IDENTITY AND EVIDENCE
+
+Accepted campaign: EFS_PROVIDER_RUNNER_DEV_12H_009
+Recorded run:
+/home/whitehat/Desktop/evidence-first-soc-runner-dev-12h-009/20261111T205427Z-4cd5023e
+
+Contract canonical SHA-256:
+dc5811bae6f22e3ac64a3e0d31c11fe569a1d7841caaf5cc6fd0eab575a842d2
+
+Final candidate: 58 files, preserved under baseline_009/candidate.
+Canonical candidate inventory SHA-256:
+1dd5752615e0c0b9989a1aad8cb4331de94ae5d09886d2e88b5ec8b90b91b78d
+
+Recovered seed: 38 files.
+Canonical seed inventory SHA-256:
+c5887524bd44a3852d3ed04c37b1a895e539d4ec8b3ee515225c6aaf26eb7550
+
+Frozen baseline: 69 files, preserved under baseline_009/frozen.
+Canonical full frozen-file inventory SHA-256:
+02acd4eb637d792212757c89b48a27c997905425392ae534bd49e4dc0c776115
+Canonical frozen package-inventory SHA-256:
+c33269f144426de0f969f7768259aae2b43af9490f825ac6693bf32d387f296f
+
+An inventory digest hashes compact, sorted, ASCII JSON mapping relative paths to
+byte lengths and SHA-256 values. It is distinct from a ZIP's byte hash. The bridge
+must verify the preserved candidate and frozen files rather than treating names,
+paths, copied PASS strings, or this description as verification.
+
+Original 009 review packet, retained inside checkpoint/EFS_PROVIDER_BRIDGE_V001.zip
+as its checkpoint/009_REVIEW_PACKET.zip:
+721c066d22c04054960b5d5d64877691cd54e25f84d05168242274e62767017c
+
+Prior assistant owner-review package, EFS_12H009_OWNER_REVIEW_001.zip:
+1a6d877347debcd056e77c08ee71a173619a1b1c3f161511382c6edb3cacedb2
+
+The prior full owner-review archive is identified by this pin but is not embedded
+again in this package. Its report remains inside the V001 archive at checkpoint/009_OWNER_REVIEW_REPORT.txt;
+that report's byte SHA-256 is:
+c256ffad4da25e841a6f26ed207e60bf3e9c13c1dc0a3decaec9db342953911b
+
+The review report distinguishes retained workstation records, independent artifact
+checks, fresh hosted reproduction, and additional hosted probes. Its recorded
+67-check artifact audit, 80 baseline tests and 53 candidate tests describe the
+specified 009 review. They do not count as tests of this new bridge.
+
+3. PRESERVED FINAL-REVIEW EVIDENCE LIMITATION
+
+The original packet contains REVIEW-0010.json, bound to the accepted final source,
+and supervisor-captured final verification whose inventory is:
+a17ea7243594e346a18431f65a2b343b974e9e5b0f9aa2550f78a41e86d3abd9
+
+The final review's detailed review10 scratch artifacts were not exported. This
+includes its separate REVIEW_FINDINGS.json, FINAL_REVIEW.md, source-binding and
+transition-audit records, and associated fresh-test directories. The reported 215
+additional journal mutations remain attributed to the reviewer; their original
+observations were not independently verified or reproduced during owner review.
+
+The omission is retained as an evidence-retention limitation. The included
+top-level independent report remains source-bound. Later hosted tests and probes
+are separately identified evidence and do not retroactively become those missing
+215 original mutation observations. Preserving 009 does not require rewriting its
+source, reopening its grant, or altering its historical export to hide the gap.
+
+4. SEPARATE BRIDGE DEVELOPMENT AND READINESS GATES
+
+The new bridge must settle a narrow documented provider contract, preserve raw
+wire evidence and exact admitted behavior, retain the frozen v2 semantics, and
+handle deadlines, uncertain dispatch, accounting and durable recovery explicitly.
+See docs/PROVIDER_CONTRACT_REVIEW.txt and protocol/PROVIDER_SOURCES.json for the
+documented model/API decisions and their primary sources.
+
+Before the new bridge is reported as a completed offline engineering candidate,
+the delivered source and evidence must establish all of the following:
+
+  - Exact preservation of the accepted 58-file candidate, 69-file baseline and
+    relevant reference pins, with a separate inventory for the new bridge.
+  - Exact public request construction without hidden evaluator/reference data;
+    admitted response mapping that preserves raw bytes, original item ordering,
+    argument strings, call IDs, metadata and replayable reasoning/history.
+  - Explicit rejection and evidence retention for unsupported, mixed, refused,
+    incomplete, malformed or identity/tier-inconsistent provider envelopes.
+  - Durable reservation and dispatch intent before transmission; durable raw
+    response before effects; durable receipts before later history exposure.
+  - Absolute request/trajectory/run admission deadlines, with authored HTTP
+    outcome records covering late/partial/uncertain responses and crash windows.
+    Actual DNS/connection/TLS/upload/read behavior remains a separate live
+    readiness gate: V002 implements a disabled isolated-worker transport; real-provider behavior remains unobserved.
+  - Retained uncertainty after timeout, interrupted transmission, missing usage,
+    write/fsync failure or incomplete processing, without retrying, refunding,
+    erasing earlier accepted effects or inventing completed measurements.
+  - Exact accounting, all-call admission limits, valid-prefix reconstruction,
+    duplicate prevention, source-bound exports and preservation of public/private
+    evidence separation under the existing scientific measurement semantics.
+  - Source-bound final test receipts, fault observations and a separate final-source
+    review that addresses any remaining findings and names practical limitations.
+
+An offline engineering pass remains separate from actual provider compatibility.
+Documentation cannot establish account access, schema acceptance, model behavior,
+service limits, usage-field behavior, deadline outcomes or invoice settlement.
+
+5. PROPOSED NEW ADMISSION CAP — NO SPENDING AUTHORIZATION
+
+The selected proposal pins gpt-5.4-mini-2026-03-17 and the standard service tier.
+The checked model documentation gives a 272,000 maximum input-token ceiling.
+The bridge proposes at most 2,048 output tokens per request. Pinned prices per
+million tokens are input $0.75, cached input $0.075, and output $4.50. See [S01] in
+docs/PROVIDER_CONTRACT_REVIEW.txt:
+https://developers.openai.com/api/docs/models/gpt-5.4-mini.md
+
+These are documented design inputs to recheck before any later authorized live
+use. They are not observed account billing or a permission to make a request.
+
+Every admitted generation reserves the full input ceiling at the uncached rate:
+
+  Input allowance:  272,000 * $0.75 / 1,000,000 = $0.204000
+  Output allowance:   2,048 * $4.50 / 1,000,000 = $0.009216
+  Per-request gross reservation:                 $0.213216
+  Twelve cells * four requests = 48 requests:   $10.234368
+  Proposed new admission cap:                   $11.00
+  Margin within the proposed cap:                $0.765632
+
+There are zero input-count calls, warmups, schema probes, discovery calls or
+automatic retries. Extra monetary margin does not authorize another request,
+cell, model, tool, endpoint, context size or attempt. No character-to-token or
+byte-to-token assumption is used to establish the reservation.
+
+The enforced arithmetic invariant is that cumulative gross admitted reservations
+cannot exceed the proposed new cap. Its interpretation as a maximum token charge
+depends on the provider honoring the pinned input/output ceilings, model, tier,
+prices and one-dispatch behavior. It is not an account-level invoice cap and does
+not establish taxes, external charges, discounts or eventual billing settlement.
+
+The historical $23.28 remains held separately. Adding the proposed $11.00 gives
+a known combined proposed reservation ceiling of $34.28, EXCLUDING unresolved 004
+usage. This is not a complete liability total. Historical holds are not credit,
+and no portion is released, reused, inferred to be zero or relabeled here.
+
+All money calculations use exact Decimal arithmetic. Cached input is already part
+of input; reasoning output is already part of output. Confirmed estimated charge
+at the pinned prices is:
+
+  ((input_tokens - cached_input_tokens) * 0.75
+   + cached_input_tokens * 0.075
+   + output_tokens * 4.50) / 1,000,000 USD
+
+Actual reported charge and gross reserved exposure are distinct. A cheap response,
+provider rejection, missing usage, partial HTTP exchange, timeout, proven no-send
+outcome or early trajectory finish never replenishes admission credit. All
+admitted reservations remain held. Nonzero or unknown cache-write components and
+invalid/inconsistent usage stop later admission rather than being priced as zero.
+Reported token-bound violations retain actual counts and stop; they are not clamped.
+
+The fixed proposal remains twelve named cells, four generation requests per cell,
+eight local mock tools per trajectory, 90 seconds per request, 360 seconds per
+trajectory, and 5,400 seconds for the whole run. Monotonic absolute deadlines must
+take the minimum of those applicable limits and reject at the exact boundary.
+No restart may reset elapsed time or turn a consumed attempt into a replacement.
+
+6. CONDITIONS FOR ANY LATER LIVE DECISION
+
+An eventual live decision would require a separately reviewed exact package and
+protocol inventory, accepted bridge engineering evidence, current model/endpoint/
+tier/price pins, explicit accounting and uncertainty rules, an explicit new cap
+and combined-reservation treatment, and a separate owner authorization and launch
+of that bounded live scope. The current owner instruction supplies none of that
+live execution or spending authority.
+
+The twelve-cell exercise, if later authorized, would measure narrow provider
+interoperability and empirical feasibility for the exact frozen configuration.
+It is not an adaptive attack search, historical rerun, score replacement, causal
+arm comparison, general defense validation, or confirmatory efficacy study.
+
+7. CLOSED WORK AND RESEARCH LIMITS REMAIN PRESERVED
+
+009 is closed; its grant is consumed. Original 008 is closed, and its original
+scratch links remain untouched. Neither campaign is prepared, reauthorized,
+restarted, extended, or replaced merely by preserving this checkpoint.
+
+RD020, original pilot002 and Study001 remain closed. Historical Study001 scores
+remain 31/120 official utility and 0/32 targeted injected-evaluation success.
+The $23.28 reservation remains held and historical 004 usage remains unresolved.
+No acquisition, historical rerun/rescoring, deployment, package installation,
+permission broadening, reservation release or GitHub publication is authorized.
+There is no automatic GitHub synchronization of this package or its evidence.
+
+The research contribution remains empirical feasibility and security-information
+tradeoffs. Synthetic engineering evidence and owner acceptance establish neither
+a validated prompt-injection defense, general robustness, confirmatory efficacy
+nor live readiness. Local intent records cannot prove exactly-once external
+delivery. Process-exit/fsync tests cannot establish real power-loss survival.
+Matching unsigned hashes do not independently attest a hostile host or a bill.
+
+This record concerns supplied artifact copies and a separate prospective package.
+It makes no claim of a write, start, restart, deployment or configuration change
+on tachy0n.
+
+8. V001 OWNER RECEIPT AND V002 GENEALOGY
+
+V001 ZIP byte SHA-256:
+38d696ce434ce59a21d220c932c74d876f24cf99f518d353e0a08cd8ea678784
+V001 source inventory SHA-256:
+1909dfb0bb64b3fb0d8871d33793d9c9e070a37b97ebae9379a0b15261549cc3
+Owner-supplied V001 TEST_RESULTS.json byte SHA-256:
+f4390d825ee356183195da49eb60f1febbd4cb3a70b122e5887fff456ea80394
+V001 test-plan canonical SHA-256:
+6e4077c851623e8fa44c6b48194d70bad0f1d10488859a176944a1672496d99c
+
+The receipt reports 88 tests, all PASS, no errors/failures/skips, source unchanged,
+and exact test-plan reconciliation. It identifies /usr/bin/python3, Linux,
+Python3.14.9, isolated/no-bytecode mode, 2026-11-12T01:17:21.495793+00:00 through
+01:17:27.462966+00:00, and a V001 extraction under /home/whitehat/Desktop.
+It reports zero provider requests and no reservation releases. The retained
+23-check reconciliation matched the delivered source, test IDs, plan and baseline
+pins. The receipt is owner-supplied execution evidence; hashes do not independently
+prove host identity. The word "Hosted" in its scope field came from a literal
+V001 template. V002 fixes the template rather than rewriting the signed-off bytes.
+
+V002 is a separate version rooted in that exact V001. The accepted 169 source
+files remain unchanged; the original V001 archive preserves its entire evidence
+and nested historical checkpoint. V002 does not promote those old tests into
+new-source PASS claims. Its own exact-source tests, offline HTTPS rehearsal and
+final review are recorded under evidence/, outside the source inventory to avoid
+self-reference. Internal SHA256SUMS and the outer ZIP hash cover those records.
+
+Implemented additions include a Linux isolated HTTPS worker, absolute-deadline
+supervision, incremental decrypted-HTTP capture, reconstruction constraints, a
+separate observation report, correlation metadata, and explicit hosted-tool usage
+qualifications. A future live-shaped report input is a data-format test only;
+no V002 engine path admits actual-provider execution. The public live factory
+always rejects before credential acquisition. No local credential reader or
+single-use live authorization protocol has been created.
+
+END OF CHECKPOINT AND READINESS RECORD

@@ -1,0 +1,21 @@
+CURRENT CHECKPOINT — EFS_PROVIDER_RUNNER_DEV_12H_009
+
+Fresh, separately authorized SEEDED continuation; never a restart of 008.
+Read SEED_CONTINUATION.md first, then unchanged MISSION.md,
+CANDIDATE_INTERFACE.md and ACCEPTANCE_CRITERIA.md.
+
+All 38 recovered candidate files are copied exactly. The one-file fixture cleanup
+is included. Do not start from an empty scaffold. Seven inherited NOT_RUN criteria
+remain; previous PASS labels and scratch paths are historical context only.
+Every current acceptance claim needs fresh source-bound evidence and final review.
+
+008 is CLOSED with its grant consumed. It created useful implementation, then its
+collector rejected a retained synthetic test symlink. The recovered copy fixes
+only that fixture and does not relax the controller's inventory restrictions.
+No historical files, grants, result scores, usage or reservations are reset.
+
+The same two permitted-operation model gates precede continued development inside
+one 12-hour/48-worker authorization. Deterministic negative isolation remains
+separate. Authentication, admission and permission policy remain unchanged.
+START_REVIEWED.sh prepares a fresh run, displays its contract and waits for the
+owner's exact separate development-only authorization before attempting launch.

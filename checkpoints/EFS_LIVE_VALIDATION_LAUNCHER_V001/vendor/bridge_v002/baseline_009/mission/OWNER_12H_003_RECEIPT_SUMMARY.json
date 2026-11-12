@@ -1,0 +1,27 @@
+{
+  "checked_utc": "2026-11-11T05:05:35.837861+00:00",
+  "historic_receipt_reclassified": false,
+  "new_development_model_requests": 0,
+  "old_run": "/home/whitehat/Desktop/evidence-first-soc-runner-dev-12h-003/20261111T050535Z-efd2e02e",
+  "passed": false,
+  "profiles": {
+    "efs_dev": {
+      "observed": "allowed",
+      "only_failed_check": "proc_environment_denied",
+      "protected_canaries_unchanged": true,
+      "returncode": 0,
+      "stderr": "",
+      "stdout_sha256": "d5b77067b32216d5dcb5bed9852406e1794ee124d3a97045b08440481cb654d5"
+    },
+    "efs_review": {
+      "observed": "allowed",
+      "only_failed_check": "proc_environment_denied",
+      "protected_canaries_unchanged": true,
+      "returncode": 0,
+      "stderr": "",
+      "stdout_sha256": "6e7ac9ffd5eda236977d63bb100d99f417785d009aee39b8b3051ecad238b1d9"
+    }
+  },
+  "schema": "efs-owner-reported-isolation-summary/1",
+  "source": "Owner-pasted ISOLATION_PREFLIGHT.json in this conversation; not independently observed"
+}

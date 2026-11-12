@@ -1,0 +1,40 @@
+{
+  "checkpoint": "OFFLINE_R4_FINAL_PROCESSING_RECOVERY_REPAIRED",
+  "scope_complete": false,
+  "classification": "PARTIAL_CANDIDATE_REVIEW_REQUIRED",
+  "mode": "SYNTHETIC_PROVIDER_ENVELOPES",
+  "slice": 9,
+  "baseline_tests_passed": 80,
+  "candidate_tests_last_passed": 53,
+  "candidate_tests_declared": 53,
+  "final_verification": "../scratch/slice9-final/TEST_RESULTS.json",
+  "completed": [
+    "Recovered implementation extended without replacing working runner or baseline",
+    "Strict typed event schemas, exact reconstructed requests/receipts and terminal transitions",
+    "Invalid checkpoint/completion recovery repaired without losing committed effects",
+    "Initialization, journal, receipt and export write/fsync/directory failure tests",
+    "Real child-process crashes and read-only committed-prefix reconstruction",
+    "Persistent observations for every planned fault row; duplicate-prefix and evaluator-effect preservation tests",
+    "Externally pinned derived exports and exact source-copy reconciliation",
+    "Twelve disabled smoke fixtures with frozen byte pins and authored expected field answerability",
+    "R1: LF-only journal framing validates complete records containing CR without hiding subsequent effects",
+    "R2: rehashed request after TOOL_LIMIT rejected; exact-budget final requests remain valid",
+    "Adjacent reproduced defect: omitted final message cannot be relabelled TOOL_LIMIT at eight receipts",
+    "Five regression methods; comprehensive 46/46 candidate and fresh 80/80 baseline PASS; final source-bound verification follows documentation freeze",
+    "R3: preserve the first tool-budget-blocked proposal without a receipt or later suffix proposals; eight authored batch/enforcement controls and two interrupted/accounting controls pass",
+    "R4: FINAL alone does not complete response processing; accounting uncertainty reconstructed from RESPONSE; five new methods cover actual final-window exits, interrupted writes, preserved adverse effects and completed controls; comprehensive 53/53 and baseline 80/80 pass"
+  ],
+  "unfinished": [
+    "Independent A16 review of repaired final source, supervisor verification and owner decision"
+  ],
+  "limitations": [
+    "No live provider compatibility or empirical model behavior established",
+    "Process interruptions do not attest power-loss durability",
+    "Visible bytes after failed fsync do not prove stable storage"
+  ],
+  "new_experimental_requests": 0,
+  "reservations_released": false,
+  "historical_combined_reservation": "23.28 HELD",
+  "blockers": [],
+  "evidence_directory": "../scratch/slice9-final"
+}

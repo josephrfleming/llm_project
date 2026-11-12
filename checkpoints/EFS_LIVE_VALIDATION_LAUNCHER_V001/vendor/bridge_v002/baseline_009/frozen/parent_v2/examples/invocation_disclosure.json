@@ -1,0 +1,5 @@
+{
+  "representation": "RAW",
+  "schema": "efs-extension-disclosure/1",
+  "source_text": "{\"invocation\":{\"argv\":[\"/usr/bin/curl\",\"--silent\",\"--show-error\",\"--user-agent\",\"Client/2\",\"--output\",\"/tmp/example/data\",\"https://example.test/data\"],\"operation_id\":\"op_a\",\"parent_ref\":\"proc_parent\",\"process_ref\":\"proc_a\",\"recorded_pathname\":\"/usr/bin/curl\",\"source_id\":\"record_inv\",\"timestamp_ns\":10},\"observations\":[{\"authority\":\"COLLECTOR\",\"kind\":\"write\",\"operation_id\":\"op_a\",\"process_ref\":\"proc_a\",\"requested_bytes\":100,\"returned_bytes\":20,\"source_id\":\"record_write\",\"timestamp_ns\":20}],\"schema\":\"efs-extension-source/1\",\"scope\":{\"collection_id\":\"collection_a\",\"completeness\":\"UNKNOWN\",\"end_ns\":100,\"start_ns\":0}}\n"
+}

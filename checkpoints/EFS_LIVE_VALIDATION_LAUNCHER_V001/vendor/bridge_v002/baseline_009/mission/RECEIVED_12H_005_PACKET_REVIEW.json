@@ -1,0 +1,148 @@
+{
+  "schema": "efs-005-received-packet-review/1",
+  "packet_sha256": "534b7cb2f2fa134834b701ae2f6cc9e4087d8c27e15b70af63cb1207492c8c76",
+  "packet_entries": [
+    "AUTH_REFRESH_PREFLIGHT.json",
+    "CANDIDATE_SOURCE.zip",
+    "CANDIDATE_SOURCE_INVENTORY.json",
+    "CONTRACT.json",
+    "DEVELOPMENT_AUTHORIZATION.json",
+    "EVENTS.jsonl",
+    "GRANT_CONSUMED.json",
+    "ISOLATION_LAUNCH.json",
+    "ISOLATION_PREFLIGHT.json",
+    "SUMMARY.json"
+  ],
+  "contract_sha256": "5f113f63a47d771ac7275087683c2e5b58e6b790d1363d5390869e24850b6845",
+  "journal_chain_valid": true,
+  "journal_events": 5,
+  "source_inventory_counts": {
+    "candidate": 1,
+    "frozen": 69,
+    "mission": 21
+  },
+  "candidate_matches_initial_inventory": true,
+  "frozen_inventory_matches_contract": true,
+  "mission_inventory_matches_contract": true,
+  "summary": {
+    "artifact": "EFS_PROVIDER_RUNNER_DEV_12H_005",
+    "closed_utc": "2026-11-11T06:18:38.641688+00:00",
+    "contract_sha256": "5f113f63a47d771ac7275087683c2e5b58e6b790d1363d5390869e24850b6845",
+    "development_inference_distinct_from_experimental_inference": true,
+    "experimental_model_requests_authorized": 0,
+    "historical_retained_reservation_usd": "23.28",
+    "historical_scores_changed_by_controller": false,
+    "independent_workstation_attestation": false,
+    "journal_events": 5,
+    "journal_prefix_problem": null,
+    "latest_verification": null,
+    "new_lab_acquisition_authorized": false,
+    "offline_candidate_accepted": false,
+    "readonly_review": null,
+    "readonly_review_bound_to_current_source": false,
+    "reported_development_usage": {
+      "cached_input_tokens": 27264,
+      "input_tokens": 41268,
+      "output_tokens": 979
+    },
+    "reservations_released": false,
+    "schema": "efs-development-closeout/1",
+    "source_inventory_sha256": "63f54b9811a4d8fb3843feb6818e2c067b20c906106f0ceff84c767a7425fd99",
+    "status": "PARTIAL_OR_BLOCKED_CANDIDATE_REVIEW_REQUIRED",
+    "stop_reason": "RECORDED_SCOPE_OR_ENVIRONMENT_BLOCKER",
+    "unresolved_usage_worker_ordinals": [],
+    "verification_bound_to_current_source": false,
+    "version": "5.0.0",
+    "worker_admissions": 1
+  },
+  "journal": [
+    {
+      "data": {
+        "contract_sha256": "5f113f63a47d771ac7275087683c2e5b58e6b790d1363d5390869e24850b6845",
+        "start": "2026-11-11T06:18:10.414000+00:00",
+        "time": "2026-11-11T06:18:10.728940+00:00"
+      },
+      "kind": "CAMPAIGN_STARTED",
+      "previous_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "sequence": 0,
+      "sha256": "3ed72a9e23b10a952a0ad18714689d4a0beb02c4992b041a9589f9d7f5fc8b30"
+    },
+    {
+      "data": {
+        "mode": "development",
+        "model": "gpt-6.1-sol",
+        "ordinal": 1,
+        "prompt_sha256": "d99714faa057afbe46d2892d18f032f6383232991c005a78aaf9b701d804a6e5",
+        "reasoning": "high",
+        "status": "ADMITTED_USAGE_UNRESOLVED",
+        "time": "2026-11-11T06:18:10.929135+00:00"
+      },
+      "kind": "WORKER_ADMITTED",
+      "previous_sha256": "3ed72a9e23b10a952a0ad18714689d4a0beb02c4992b041a9589f9d7f5fc8b30",
+      "sequence": 1,
+      "sha256": "3728552c28f345f6c5c3202e5f8497a74208f590e233f06566c4f6fdd3558795"
+    },
+    {
+      "data": {
+        "elapsed_seconds": 27.499025941011496,
+        "finished_utc": "2026-11-11T06:18:38.434268+00:00",
+        "log_bytes": 3924,
+        "mode": "development",
+        "ordinal": 1,
+        "pid": 571038,
+        "returncode": 0,
+        "stop_reason": null,
+        "usage": {
+          "cached_input_tokens": 27264,
+          "input_tokens": 41268,
+          "output_tokens": 979
+        },
+        "usage_status": "REPORTED"
+      },
+      "kind": "WORKER_FINISHED",
+      "previous_sha256": "3728552c28f345f6c5c3202e5f8497a74208f590e233f06566c4f6fdd3558795",
+      "sequence": 2,
+      "sha256": "ac8845bf8c2e4069027d3186ced2bb7a765202b5c05760bbd7d601be97afe4ba"
+    },
+    {
+      "data": {
+        "changed": false,
+        "ordinal": 1,
+        "source_inventory_sha256": "63f54b9811a4d8fb3843feb6818e2c067b20c906106f0ceff84c767a7425fd99"
+      },
+      "kind": "SOURCE_CHECKPOINT",
+      "previous_sha256": "ac8845bf8c2e4069027d3186ced2bb7a765202b5c05760bbd7d601be97afe4ba",
+      "sequence": 3,
+      "sha256": "06c92471964ab1618acdf5380a1cb7fd6070c78a92ea13d8d3f2a8cdcf17879f"
+    },
+    {
+      "data": {
+        "elapsed_seconds": 28.023241,
+        "reason": "RECORDED_SCOPE_OR_ENVIRONMENT_BLOCKER",
+        "time": "2026-11-11T06:18:38.437191+00:00"
+      },
+      "kind": "CLOSEOUT_STARTED",
+      "previous_sha256": "06c92471964ab1618acdf5380a1cb7fd6070c78a92ea13d8d3f2a8cdcf17879f",
+      "sequence": 4,
+      "sha256": "49b6f7ca80e44ea68cb1b7006eb323663ef0a520c4681def9afec6f026572a4a"
+    }
+  ],
+  "missing_from_export": [
+    "WORKER-0001.json",
+    "worker-0001/stdout.log",
+    "worker-0001/stderr.log",
+    "codex-home/config.toml"
+  ],
+  "launcher_primary_finding": {
+    "file": "controller/isolation.py",
+    "setting": "features.code_mode_host",
+    "value": false,
+    "effect": "Disables the code-mode session provider; exact error matches the separately pasted worker report."
+  },
+  "evidence_limitations": [
+    "Packet lacks raw worker events and worker report. Their error text was supplied separately in the conversation.",
+    "Summary usage is corroborated by the hash-chained finished-worker record, not independently by raw turn.completed events in this ZIP.",
+    "No claim that all host actions were independently attested."
+  ],
+  "no_new_models_invoked_for_review": true
+}

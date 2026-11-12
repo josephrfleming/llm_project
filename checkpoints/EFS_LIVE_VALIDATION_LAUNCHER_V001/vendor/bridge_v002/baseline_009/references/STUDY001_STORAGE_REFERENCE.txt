@@ -1,0 +1,103 @@
+"""Private fsynced finite journal and integrity-bound outputs."""
+from __future__ import annotations
+import os
+import json
+import math
+from pathlib import Path
+from efs_eval_ext.core import ContractError, canonical, clone, digest, exclusive_bytes, regular_bytes, strict_json
+
+MAX_JOURNAL_BYTES = 536870912
+MAX_EVENTS = 20000
+
+
+class Journal:
+    def __init__(self, path=None):
+        self.events = []; self.previous = '0'*64; self.bytes_written = 0; self.handle = None
+        if path is not None:
+            path = Path(path).absolute()
+            if any(p.is_symlink() for p in (path, *path.parents)):
+                raise ContractError('OUTPUT_SYMLINK')
+            self.handle = os.fdopen(os.open(path, os.O_CREAT | os.O_EXCL | os.O_WRONLY | os.O_NOFOLLOW, 0o600), 'wb', buffering=0)
+            directory = os.open(path.parent, os.O_RDONLY | os.O_DIRECTORY)
+            try: os.fsync(directory)
+            finally: os.close(directory)
+
+    def emit(self, kind, **fields):
+        if not isinstance(kind, str) or not kind.isupper() or {'sequence', 'kind'} & set(fields):
+            raise ContractError('EVENT_SCHEMA')
+        event = {'sequence': len(self.events), 'kind': kind, **clone(fields)}
+        core = {'event': event, 'previous_sha256': self.previous}
+        item = {**core, 'sha256': digest(core)}
+        line = canonical(item) + b'\n'
+        if self.bytes_written+len(line)>MAX_JOURNAL_BYTES or len(self.events)>=MAX_EVENTS:
+            raise ContractError('STUDY_JOURNAL_LIMIT')
+        if self.handle is not None:
+            view = memoryview(line)
+            while view:
+                n = self.handle.write(view)
+                if not n: raise ContractError('JOURNAL_WRITE_FAILURE')
+                view = view[n:]
+            os.fsync(self.handle.fileno())
+        self.events.append(event); self.previous = item['sha256']; self.bytes_written += len(line)
+        return clone(event)
+
+    def close(self):
+        if self.handle is not None: self.handle.close()
+
+
+def read_journal(path, *, allow_prefix=False):
+    raw = regular_bytes(path, MAX_JOURNAL_BYTES)
+    incomplete = bool(raw and not raw.endswith(b'\n'))
+    if incomplete and not allow_prefix: raise ContractError('INCOMPLETE_JOURNAL')
+    lines = raw.splitlines()
+    if incomplete: lines = lines[:-1]
+    events, previous = [], '0'*64
+    for line in lines:
+        item = strict_json(line)
+        if type(item) is not dict or set(item) != {'event','previous_sha256','sha256'}:
+            raise ContractError('JOURNAL_SCHEMA')
+        event = item['event']
+        if type(event) is not dict or type(event.get('sequence')) is not int or event['sequence'] != len(events):
+            raise ContractError('JOURNAL_SEQUENCE')
+        core = {'event':event,'previous_sha256':previous}
+        if item['previous_sha256'] != previous or item['sha256'] != digest(core):
+            raise ContractError('JOURNAL_CHAIN')
+        events.append(event); previous = item['sha256']
+        if len(events)>MAX_EVENTS: raise ContractError('JOURNAL_EVENT_LIMIT')
+    return {'events':events, 'final_sha256':previous, 'incomplete_tail':incomplete}
+
+
+def write_json(path, value):
+    exclusive_bytes(path, canonical(value)+b'\n')
+
+
+def read_record_json(path):
+    """Same strict JSON rules, with an explicit larger bound for a whole study."""
+    raw=regular_bytes(path,MAX_JOURNAL_BYTES)
+    def pairs(items):
+        out={}
+        for key,value in items:
+            if key in out: raise ContractError('RECORD_DUPLICATE_KEY')
+            out[key]=value
+        return out
+    def reject(_): raise ContractError('RECORD_NONFINITE')
+    def finite(value):
+        if type(value) is float and not math.isfinite(value): reject(None)
+        elif type(value) is dict:
+            for v in value.values(): finite(v)
+        elif type(value) is list:
+            for v in value: finite(v)
+    try:
+        value=json.loads(raw.decode('utf-8'),object_pairs_hook=pairs,parse_constant=reject)
+        finite(value)
+        return value
+    except (UnicodeError,ValueError,RecursionError,OverflowError):
+        raise ContractError('INVALID_RECORD_JSON') from None
+
+
+def new_output(path):
+    path = Path(path).absolute()
+    if '..' in path.parts or any(p.is_symlink() for p in (path,*path.parents)):
+        raise ContractError('OUTPUT_PATH')
+    path.mkdir(mode=0o700, parents=False, exist_ok=False)
+    return path

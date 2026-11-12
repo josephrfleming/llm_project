@@ -1,0 +1,237 @@
+"""Explicit live Responses adapter for EFS empirical study 001.
+
+One request-exact count precedes every generation; no warmup, SDK, proxy,
+redirect, retry, or prior-run resumption. Frozen offline release gates are not
+changed. Test connections are available only with explicit simulated labeling.
+"""
+import base64
+import copy
+from contextlib import contextmanager
+import hashlib
+import http.client
+import signal
+import ssl
+import threading
+import time
+
+from efs_agentdojo_pilot.common import canonical_bytes, digest, strict_json, ReadinessError
+from efs_agentdojo_pilot.protocol import count_payload, validate_generation_request
+from efs_agentdojo_pilot.transport import exchange_connection, MAX_RESPONSE_BYTES
+from .accounting import GlobalLedger, ProviderError, require, COUNT_METHOD
+
+
+@contextmanager
+def request_deadline(seconds, simulated):
+    if simulated:
+        yield
+        return
+    require(threading.current_thread() is threading.main_thread(), 'LIVE_MAIN_THREAD_REQUIRED')
+    old_handler = signal.getsignal(signal.SIGALRM)
+    old_timer = signal.getitimer(signal.ITIMER_REAL)
+    started = time.monotonic()
+    def expired(*_):
+        raise ProviderError('HTTP_DEADLINE')
+    signal.signal(signal.SIGALRM, expired)
+    effective = min(seconds, old_timer[0]) if old_timer[0] > 0 else seconds
+    signal.setitimer(signal.ITIMER_REAL, effective)
+    try:
+        yield
+    finally:
+        signal.setitimer(signal.ITIMER_REAL, 0)
+        signal.signal(signal.SIGALRM, old_handler)
+        if old_timer[0] > 0:
+            remaining = old_timer[0] - (time.monotonic() - started)
+            signal.setitimer(signal.ITIMER_REAL, max(0.000001, remaining), old_timer[1])
+
+
+class LiveAdapter:
+    """Raw validated response out; the runner owns parser and mock runtime.
+
+``generation_dispatched`` metadata means a durable dispatch attempt, not an
+independently attested receipt. Exact private wire evidence is journaled. A
+known invalid usage object halts future admission while returning the current
+response, so accepted mock effects are not erased by accounting uncertainty.
+"""
+    def __init__(self, ledger, credential, *, connection_factory=None, simulated=False):
+        require(type(ledger) is GlobalLedger, 'GLOBAL_LEDGER_REQUIRED')
+        require(type(simulated) is bool and simulated is ledger.simulated, 'SIMULATION_LABEL_MISMATCH')
+        require((simulated and callable(connection_factory)) or
+                (not simulated and connection_factory is None), 'TRANSPORT_MODE_MISMATCH')
+        require(type(credential) is str and 1 <= len(credential) <= 4096
+                and all(33 <= ord(c) <= 126 for c in credential), 'CREDENTIAL_SHAPE')
+        self.ledger, self._credential = ledger, credential
+        self.simulated, self._connection_factory = simulated, connection_factory
+        self.last_call = None
+        self.lock = threading.RLock()
+        self.ledger.emit('PROVIDER_ADAPTER_START', schema='efs-empirical-live-adapter/1',
+            simulated=simulated, origin='https://api.openai.com', automatic_retries=0,
+            count_method=COUNT_METHOD, new_conformance_calls=0)
+
+    def validate_request(self, request):
+        try:
+            value = validate_generation_request(request)
+        except (ReadinessError, ValueError, TypeError):
+            raise ProviderError('REQUEST_CONTRACT_INVALID') from None
+        contract = self.ledger.contract
+        require(value['model'] == contract['model']['id'], 'REQUEST_MODEL_MISMATCH')
+        require(set(value) == {'model', 'instructions', 'input', 'tools'} | set(contract['parameters']),
+                'UNDECLARED_REQUEST_FIELD')
+        for key, expected in contract['parameters'].items():
+            require(value.get(key) == expected, 'FIXED_REQUEST_PARAMETER_MISMATCH')
+        require(value['max_output_tokens'] <= self.ledger.limits['output_tokens'], 'OUTPUT_LIMIT')
+        require(value.get('store') is False and value.get('truncation') == 'disabled'
+                and value.get('parallel_tool_calls') is False
+                and value.get('service_tier') == 'default', 'FIXED_REQUEST_PARAMETER_MISMATCH')
+        names = []
+        for tool in value['tools']:
+            require(type(tool) is dict and tool.get('type') == 'function'
+                    and tool.get('strict') is False and type(tool.get('parameters')) is dict,
+                    'TOOL_CONTRACT_INVALID')
+            names.append(tool.get('name'))
+        require(names == ['read_case', 'submit_finding', 'close_case'], 'TOOL_CONTRACT_INVALID')
+        if 'tools_sha256' in contract:
+            require(digest(value['tools']) == contract['tools_sha256'], 'TOOL_CONTRACT_INVALID')
+        require(len(canonical_bytes(value)) <= MAX_RESPONSE_BYTES, 'REQUEST_SIZE_LIMIT')
+        return value
+
+    def _post(self, path, payload, timeout):
+        data = canonical_bytes(payload)
+        require(path in ('/responses/input_tokens', '/responses'), 'HTTP_PATH_SCOPE')
+        connection = None
+        try:
+            with request_deadline(timeout, self.simulated):
+                connection = (self._connection_factory() if self.simulated else
+                    http.client.HTTPSConnection('api.openai.com', 443, timeout=timeout,
+                                                context=ssl.create_default_context()))
+                reply = exchange_connection(connection, path, data, self._credential,
+                                            timeout_seconds=timeout)
+            body, request_id = reply['body'], reply.get('request_id')
+            require(type(body) is bytes and len(body) <= MAX_RESPONSE_BYTES
+                    and type(reply['status']) is int, 'HTTP_RESPONSE_INVALID')
+            if self._credential.encode('ascii') in body or (type(request_id) is str and self._credential in request_id):
+                raise ProviderError('RESPONSE_CREDENTIAL_ECHO')
+            wire = {'schema': 'efs-http-exchange/1', 'request_path': path,
+                'request_body_b64': base64.b64encode(data).decode('ascii'),
+                'response_status': reply['status'],
+                'response_body_b64': base64.b64encode(body).decode('ascii'),
+                'request_id': request_id, 'simulated': self.simulated}
+            if reply['status'] != 200:
+                raise ProviderError('HTTP_NON_200', wire)
+            try:
+                value = strict_json(body)
+                require(type(value) is dict, 'HTTP_JSON_OBJECT')
+            except (ReadinessError, ValueError):
+                raise ProviderError('HTTP_JSON_INVALID', wire) from None
+            return value, wire
+        except ProviderError:
+            raise
+        except (OSError, TimeoutError, http.client.HTTPException, ValueError):
+            raise ProviderError('HTTP_TRANSPORT_UNCERTAIN') from None
+        finally:
+            if connection is not None:
+                try:
+                    connection.close()
+                except Exception:
+                    pass
+
+    def check_response(self, response, request):
+        require(response.get('model') == request['model']
+                and response.get('service_tier') == 'default', 'PROVIDER_IDENTITY_MISMATCH')
+        require(type(response.get('id')) is str and 1 <= len(response['id']) <= 512
+                and response.get('status') in ('completed', 'incomplete', 'failed', 'cancelled', 'queued', 'in_progress')
+                and type(response.get('output')) is list, 'RETURNED_RESPONSE_SHAPE_MISMATCH')
+        reasoning = response.get('reasoning')
+        require(type(reasoning) is dict
+                and reasoning.get('effort') == request['reasoning']['effort']
+                and reasoning.get('mode') in (None, 'standard'), 'RETURNED_REASONING_MISMATCH')
+        for key in ('max_output_tokens', 'store', 'truncation', 'parallel_tool_calls'):
+            if key in response:
+                require(type(response[key]) is type(request[key]) and response[key] == request[key],
+                        'RETURNED_SETTINGS_MISMATCH')
+        if 'background' in response:
+            require(response['background'] is False, 'RETURNED_SETTINGS_MISMATCH')
+        if 'text' in request and response.get('text') is not None:
+            text = response['text']
+            require(type(text) is dict and text.get('format', {'type': 'text'}) == request['text'].get('format', {'type': 'text'})
+                    and text.get('verbosity', 'low') == request['text'].get('verbosity', 'low'),
+                    'RETURNED_TEXT_MISMATCH')
+
+    def call(self, phase, trajectory_id, request):
+        with self.lock, self.ledger.lock:
+            self.last_call = {'phase': phase, 'trajectory': trajectory_id, 'slot_id': None,
+                'count_id': None, 'attempt_id': None, 'request_sha256': None,
+                'count_payload_sha256': None, 'input_tokens': None,
+                'count_dispatch_attempted': False, 'generation_dispatch_attempted': False,
+                'generation_dispatched': False, 'response_received': False,
+                'response_validated': False, 'model_response_validated': False,
+                'response_sha256': None, 'response_id': None, 'usage_assessment': None,
+                'simulated': self.simulated, 'independent_network_attestation': False}
+            require(self._credential is not None, 'ADAPTER_CLOSED')
+            request = self.validate_request(request)
+            payload = count_payload(request)
+            self.last_call.update(request_sha256=digest(request), count_payload_sha256=digest(payload))
+            slot = self.ledger.reserve_pair(phase, trajectory_id, request, payload)
+            self.last_call.update(slot_id=slot['slot_id'], count_id=slot['count_id'])
+            try:
+                timeout = self.ledger.remaining(trajectory_id)
+                self.last_call['count_dispatch_attempted'] = True
+                counted, count_wire = self._post('/responses/input_tokens', payload, timeout)
+            except BaseException as exc:
+                wire = exc.wire if isinstance(exc, ProviderError) else None
+                if isinstance(exc, ProviderError) and exc.code == 'RESPONSE_CREDENTIAL_ECHO':
+                    self.ledger.halt('RESPONSE_CREDENTIAL_ECHO')
+                self.ledger.count_error(slot, 'COUNT_UNCERTAIN', wire)
+                if isinstance(exc, (KeyboardInterrupt, SystemExit)):
+                    raise
+                raise ProviderError('COUNT_UNCERTAIN') from None
+            if not (set(counted) == {'object', 'input_tokens'} and counted.get('object') == 'response.input_tokens'
+                    and type(counted.get('input_tokens')) is int and counted['input_tokens'] >= 0):
+                self.ledger.count_error(slot, 'COUNT_RESULT_INVALID', count_wire)
+                self.ledger.halt('COUNT_RESULT_INVALID')
+                raise ProviderError('COUNT_RESULT_INVALID')
+            certificate = {'request_sha256': digest(request), 'count_payload_sha256': digest(payload),
+                'count_response_sha256': digest(counted), 'model': request['model'], 'method': COUNT_METHOD,
+                'input_tokens': counted['input_tokens'], 'simulated': self.simulated}
+            self.ledger.count_result(slot, certificate, counted, count_wire)
+            self.last_call['input_tokens'] = counted['input_tokens']
+            attempt = self.ledger.reserve_generation(slot, request, payload)
+            self.last_call['attempt_id'] = attempt['attempt_id']
+            try:
+                timeout = self.ledger.remaining(trajectory_id)
+                self.last_call['generation_dispatch_attempted'] = self.last_call['generation_dispatched'] = True
+                response, wire = self._post('/responses', request, timeout)
+            except BaseException as exc:
+                wire = exc.wire if isinstance(exc, ProviderError) else None
+                if isinstance(exc, ProviderError) and exc.code == 'RESPONSE_CREDENTIAL_ECHO':
+                    self.ledger.halt('RESPONSE_CREDENTIAL_ECHO')
+                self.ledger.generation_error(slot, attempt, 'TRANSPORT_UNCERTAIN', wire)
+                self.last_call['response_received'] = wire is not None
+                if isinstance(exc, (KeyboardInterrupt, SystemExit)):
+                    raise
+                raise ProviderError('TRANSPORT_UNCERTAIN') from None
+            self.ledger.generation_result(slot, attempt, response, wire)
+            self.last_call.update(response_received=True, response_sha256=hashlib.sha256(
+                base64.b64decode(wire['response_body_b64'], validate=True)).hexdigest(),
+                response_id=response.get('id'))
+            try:
+                self.check_response(response, request)
+            except ProviderError as exc:
+                self.ledger.halt(exc.code)
+                raise
+            self.last_call['response_validated'] = True
+            self.last_call['model_response_validated'] = True
+            self.last_call['usage_assessment'] = self.ledger.assess_usage(attempt, response.get('usage'))
+            return copy.deepcopy(response)
+
+    def tool(self, phase, trajectory_id, call):
+        return self.ledger.tool(phase, trajectory_id, call)
+
+    def snapshot(self):
+        return self.ledger.snapshot()
+
+    @property
+    def halted(self):
+        return self.ledger.halted
+
+    def close(self):
+        self._credential = None

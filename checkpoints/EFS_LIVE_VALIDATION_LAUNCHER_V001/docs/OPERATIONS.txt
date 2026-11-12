@@ -1,0 +1,64 @@
+OPERATIONS — sequential review gates; do not run future gates by copying this file
+
+Immediate operation: CHECK_OFFLINE.sh only. Submit its TEST_RESULTS.json.
+After review of that receipt, prepare performs no network/credential operation:
+  python3 -I -B run_launcher.py prepare --verification /ABS/PACKAGE/scratch/owner-verification-001/TEST_RESULTS.json --output /ABS/PACKAGE/scratch/owner-preparation-001
+Use the actual package's absolute path. This is this NEW launcher only; it does
+not call prepare/authorize/start for any old campaign.
+
+prepare freezes a logical exercise, source, exact cells, account-independent
+policy, verification receipt, host/boot/interpreter and output path. It writes
+PREPARATION.json, CONTRACT.json and ACCOUNT_REVIEW_TEMPLATE.json in the requested
+scratch output. It also writes its contract/receipt to the fixed per-user state
+location. Repeating prepare refuses to overwrite or mint a replacement exercise.
+Send PREPARATION.json and CONTRACT.json for review. They contain local path/host
+metadata but no credentials; do not publish them automatically.
+
+Account review: the template starts unapproved. It is not executable permission.
+Review the effective account/model access, default global rates, intended project,
+retention terms and synthetic-only scope. Record true only for things actually
+checked, a timezone-aware reviewed_utc, DEFAULT_LOGGING_ACCEPTED or
+ZDR_CONFIRMED_BY_OWNER, and a GitHub checkpoint decision. Use a separate edited
+copy in scratch; never modify pinned protocol/source. No account probes are sent.
+The source-bound readiness step consumes this locally supplied non-secret review:
+  python3 -I -B run_launcher.py readiness --contract-sha256 REVIEWED_PIN --account-review /ABS/PACKAGE/scratch/owner-preparation-001/ACCOUNT_REVIEW.json --output /ABS/PACKAGE/scratch/owner-readiness-001
+A passing readiness record says READY_FOR_SEPARATE_OWNER_AUTHORIZATION. It is
+not a live grant. Account review must be no more than24h old at authorize/launch.
+
+Later, ONLY after a new explicit owner live authorization, the authorize command
+requires the exact reviewed contract/readiness hashes and an exact statement typed
+on the controlling terminal. No echo fallback or piped input is accepted. The
+statement includes the logical exercise, USD11.00, and the full contract digest.
+A grant is valid for one start within24h on the same boot; no automatic replacement
+is provided on expiry, reboot or source change. The launcher deliberately does not
+embed today's development instruction as a live authorization.
+
+launch requires the contract/grant pins; exclusively creates and fsyncs CONSUMED
+before reading a credential, spawning a network worker, or creating the run.
+A crash or fsync uncertainty after visible consumption never makes it reusable.
+The whole-run5400s begins at consumption, including credential-entry/setup time. The hidden credential prompt has the
+same absolute deadline; expiry restores echo, stops, and leaves the grant consumed.
+The required credential is a project-scoped standard API key entered through
+hidden TTY input. Its scope and billing project are owner-attested, not inferred
+from the key string. It is not read from auth.json, Codex, environment, command-line flags, or
+files; never upload it. Disable core dumps/dumpability before prompting. Python
+strings do not provide a guaranteed cryptographic memory-erasure property.
+The HTTPS worker receives the key over a local pipe, not argv or inherited env.
+No account/admin/model-access API request is made before the first admitted cell.
+A rejected API response is recorded; there is no retry or corrective prompt.
+
+Read-only status:
+  python3 -I -B run_launcher.py status
+This reports saved records, not process liveness. A corrupt consumed marker still
+blocks launch. After a run, use the manifest hash printed at completion, or obtain
+it from the retained MANIFEST.json via reviewed status. Never infer it from a name.
+  python3 -I -B run_launcher.py inspect --run /ABS/PACKAGE/scratch/live-RUNID --manifest-sha256 EXTERNAL_PIN
+  python3 -I -B run_launcher.py export-review --run /ABS/PACKAGE/scratch/live-RUNID --manifest-sha256 EXTERNAL_PIN --output /ABS/PACKAGE/scratch/review-001
+Inspection never sends requests or invokes the mock runtime. The raw journal
+remains private. The public report omits raw bodies, request IDs, claim values and
+credentials, while preserving measurements and accounting uncertainty.
+
+Interruptions: preserve the entire local run and state directory. Do not delete,
+retry, reset, resume, or transfer a grant to another package. Review source,
+journal and usage separately. A failure before any response is not evidence of
+zero billing. A recorded complete export is not proof every cell succeeded.

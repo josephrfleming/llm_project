@@ -1,0 +1,53 @@
+{
+  "schema": "efs-offline-integration-owner-receipt-review/1",
+  "artifact": "EFS_OFFLINE_INTEGRATION_V002_OWNER_RECEIPT_REVIEW_001",
+  "method": "Static byte/hash/test-ID reconciliation only; no uploaded source or tests executed.",
+  "owner_receipt_sha256": "2a9acf4533c6d74067b45c4ad64ddb3b5234f241a260a532049c6fb4ef1d89ed",
+  "program_sha256": "293302adbd2f54f35999d90dd1e889d2e8203b037808f010e1134dc731809ed3",
+  "package_inventory_sha256": "c33269f144426de0f969f7768259aae2b43af9490f825ac6693bf32d387f296f",
+  "version": "2.0.0-integration-candidate.1",
+  "checks": {
+    "correct_artifact": true,
+    "version_matches_release": true,
+    "package_inventory_matches_release": true,
+    "receipt_matches_all_80_plan_ids_exactly": true,
+    "source_defined_test_ids_match_plan": true,
+    "all_outcomes_pass": true,
+    "no_failures_errors_skips": true,
+    "outcomes_match_release_receipt": true,
+    "local_program_matches_released_sha256": true,
+    "parent_test_ids_match_previous_owner_receipt": true,
+    "canonical_inventory_hash_matches_receipt": true,
+    "all_68_listed_payload_files_match_size_and_hash": true,
+    "exact_69_file_source_tree_including_inventory": true
+  },
+  "passed": true,
+  "tests_run": 80,
+  "parent_tests": 44,
+  "integration_tests": 36,
+  "recorded_environment": {
+    "dont_write_bytecode": true,
+    "executable": "/home/whitehat/Desktop/evidence-first-soc-agentdojo-pilot/.venv-m1/bin/python",
+    "implementation": "cpython",
+    "isolated": true,
+    "python": "3.12.12"
+  },
+  "recorded_finished_utc": "2026-11-11T03:07:17.265438+00:00",
+  "differences_from_construction_receipt": [
+    "environment",
+    "finished_utc",
+    "started_utc"
+  ],
+  "independent_workstation_execution_attestation": false,
+  "new_codex_campaign_started": false,
+  "new_experimental_requests": 0,
+  "historical_scores_changed": false,
+  "reservations_released": false,
+  "limitations": [
+    "Receipt and package consistency is not independent execution attestation.",
+    "Live provider bridge and provider acceptance remain untested.",
+    "No empirical model evidence follows from scripted software checks."
+  ],
+  "inventory_hash_convention": "SHA-256 of canonical compact sorted ASCII JSON object, not pretty-printed inventory bytes.",
+  "source_file_count_including_inventory": 69
+}

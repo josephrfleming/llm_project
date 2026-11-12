@@ -1,0 +1,37 @@
+GITHUB CHECKPOINT — recommendation and local staging, no publication permission
+
+Recommended time: after this launcher passes local verification and receipt/source
+review, BEFORE live authorization. The completed009 and V002 work are substantial
+new checkpoints relative to the last verified backup described by the owner:
+repo josephrfleming/llm_project
+branch backup/tachy0n-20261111T063428Z-f3cdb8f6
+commit 46153cea45f61cb7bdb49ff6337a03709906fdfe
+These are last-verified values, not a fresh remote inspection. Do not assume that
+main, the working tree, or the remote is unchanged or synchronized.
+
+Create a reviewable source-only ZIP locally (no git/network calls):
+  python3 -I -B run_launcher.py stage-checkpoint --output /ABS/PACKAGE/scratch/github-checkpoint-001
+Review CHECKPOINT_MANIFEST.json and SOURCE_ONLY_CHECKPOINT.zip. The selection is
+an explicit source inventory, not an unrestricted recursive upload or git add .
+It includes launcher code/tests/protocol/docs and unchanged V002/009 source and
+synthetic fixtures. It excludes scratch runs, checkpoint ZIPs, owner receipts,
+governance state, raw response journals, credentials, PCAPs and external files.
+The allowlist is not an exhaustive secret-detection system: inspect the exact
+staged diff before publication. Do not attach raw API outputs or account settings.
+
+Proposed destination: a NEW reviewed branch such as
+checkpoint/efs-offline-009-live-launcher-v001
+Do not force-push or overwrite main. First inspect the actual working tree/remote;
+then commit only the reviewed paths and verify the remote commit after pushing.
+That push is a separately reviewed action, not performed or authorized here.
+Use a subsequent source-bound evidence checkpoint after the live report is reviewed.
+Do not automatically synchronize live runs or authority state to GitHub.
+
+Source-only backup is not a complete runnable/evidence archive. Retain the full
+original delivery ZIP, its external SHA-256, V002 archive and original receipts
+locally on a separate backup medium as appropriate. To restore from Git, supply
+the exact checkpoint files from the original delivery and verify SOURCE_LOCK and
+SHA256SUMS; never manufacture a replacement receipt or clear consumed authority.
+Public/source labels in old documents remain historical; do not edit frozen files
+to make a commit hash appear inside an already-tested inventory. Record the Git
+commit externally in a new receipt/manifest instead.

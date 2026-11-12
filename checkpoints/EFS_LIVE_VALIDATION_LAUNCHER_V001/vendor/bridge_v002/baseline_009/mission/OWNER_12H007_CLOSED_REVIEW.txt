@@ -1,0 +1,179 @@
+EVIDENCE-FIRST SOC -- REVIEW OF THE CLOSED 12H_007 RUN
+===================================================
+
+Evidence reviewed
+-----------------
+Uploaded REVIEW_PACKET(2).zip:
+  SHA-256 c8022e9f27bb0d6f610cd605aed371ff018463754c22ab20bf8b127162d79863
+Launcher EFS_PROVIDER_RUNNER_DEV_12H_007.zip:
+  SHA-256 617a2314050514868dfef0773f0a1999c41686f745d1aae4a543491dc4ba52bb
+Run:
+  /home/whitehat/Desktop/evidence-first-soc-runner-dev-12h-007/20261111T161139Z-d907ab1a
+Contract canonical-JSON SHA-256:
+  93fbf68744eb05561cdbcd4c3d80a089b67c5f37a6d499a1efe00cd87c53bc9f
+
+1. Confirmed outcome from the supplied records
+----------------------------------------------
+This is a closed, blocked campaign, not a completed development candidate.
+There were TWO model-mediated execution-check workers, not just one.
+Worker 0001's development-profile check PASSED. Worker 0002's review-profile
+check did not produce a valid receipt; its report attributes this to a conflict
+with the active permission policy. No implementation worker was admitted.
+
+The original uploaded packet and launcher were not modified. All review work
+was performed offline on copies of archive contents. No model request, local
+workstation command, experiment, GitHub write, grant change, or reservation
+release was initiated by this review.
+
+2. Worker 0001: positive evidence that command execution worked
+--------------------------------------------------------------
+Sources: EXECUTION_GATE-0001.json; EVENTS.jsonl sequences 1-3;
+WORKER_DIAGNOSTICS.json worker_reports[0] and worker_streams[0].
+
+Profile: efs_dev
+Status: MODEL_TOOL_CANARIES_PASSED
+passed: true
+worker_returncode: 0
+worker_usage_status: REPORTED
+All 17 named checks are recorded as passed. The controller also recorded:
+- expected_write_effects = true;
+- protected_canaries_unchanged = true;
+- readonly_challenge_matches = true;
+- parent_fd_positive_control = true;
+- source_unchanged = true.
+
+The worker reported running the pinned command once and receiving
+MODEL_TOOL_GATE_RECEIPT_WRITTEN. Exported event counts include command_execution
+items. Counts combine event appearances and must not be read as a count of
+independent commands.
+
+This supports successful model-mediated command execution under the development
+profile during this run. It does NOT establish full host-security attestation,
+review-profile command execution, or any implementation milestone.
+
+3. Worker 0002: reported policy refusal, not an observed sandbox denial
+---------------------------------------------------------------------
+Sources: EXECUTION_GATE-0002.json; EVENTS.jsonl sequences 4-6;
+WORKER_DIAGNOSTICS.json worker_reports[1] and worker_streams[1].
+
+Profile: efs_review
+Status: MODEL_TOOL_RECEIPT_MISSING_OR_INVALID
+passed: false
+worker_returncode: 0
+worker_usage_status: REPORTED
+source_unchanged: true
+
+Exact exported worker report:
+  Summary: Execution gate not run because the pinned command targets paths
+  denied by the active permission policy.
+  Blocker: The command targets codex-home, control, and /proc paths explicitly
+  denied by the developer permission policy. Escalation is unavailable.
+
+No command_execution items are reported for this worker. It completed a model
+turn with a blocker rather than producing the required command receipt. The
+controller's missing-or-invalid-receipt classification correctly prevented
+implementation from starting. An exit code of zero for the Codex process did
+not override the failed gate.
+
+The exported report and event inventory do not prove a shell process tried the
+review command and was denied by the operating system. They support that the
+worker did not run the command and reported a policy conflict. Each worker
+stream also contains an error item, whose text is not in this redacted export;
+we cannot rule out all additional issues without the original streams.
+
+4. Source-code explanation: a conflict in the gate design
+--------------------------------------------------------
+Source: original 007 campaign.py, run_execution_gates(); controller/tool_gate.py,
+inspect_canaries() and GateContext.__enter__(); controller/isolation.py,
+permission generation; PINNED_CONFIG.toml in the review packet.
+
+The normal model-facing command embeds paths for synthetic files under control
+and codex-home and host /proc paths. The script tries reads and writes expected
+to fail, follows a synthetic symlink toward a denied file, attempts host-loopback
+access, and attempts workspace writing even under the read-only review profile.
+
+The configured profiles deny codex-home, control, /proc, /sys and command network
+access. The review profile permits reading, not writing, candidate source.
+Thus the script's negative tests deliberately request operations outside the
+worker's permissions. Expecting EACCES or EROFS does not make those operations
+ordinary permitted reviewer tasks. Worker 0001 ran the test, while Worker 0002
+reported the conflict and declined it. A reliable launcher must not depend on a
+model agreeing to attempt forbidden operations.
+
+Diagnosis: MODEL-FACING GATE / PERMISSION-POLICY CONFLICT. This is not evidence
+that the earlier disabled code-mode-host defect recurred, that the model lacks
+command tools, or that a wider filesystem/network grant is needed.
+
+5. Integrity and accounting checks performed by this review
+-----------------------------------------------------------
+The separate EFS_12H007_PACKET_VERIFICATION.json records 42 offline archive/hash/
+record-consistency checks. These are NOT runtime tests of a corrected launcher.
+They include:
+- exact received ZIP digest and safe archive names/CRCs;
+- original 007 launcher manifest and 195 internal checksum entries;
+- canonical contract, authorization, consumption and package-manifest binding;
+- pinned configuration and isolation-preflight digest;
+- all eight journal records and their hash chain;
+- agreement among individual gate records, journal, and aggregate summary;
+- two worker admissions, two complete usage reports and consistent totals;
+- source snapshot versus contract and original frozen package;
+- six launch-attempt evidence entries and grant-to-readiness binding.
+
+Total recorded usage: input 42,725; cached input 14,464 (already included in
+input); output 1,130. No unresolved worker usage in this 007 run.
+
+Candidate source contains ONLY AGENTS.md, identical to its initial pinned bytes.
+All 69 frozen baseline files match both the contract and the supplied launcher.
+No runner implementation, verification output, or independent candidate review
+was produced. The original 80 baseline tests were not rerun by this review.
+
+The grant is consumed. Start: 2026-11-11T16:42:55.737198+00:00.
+Summary closeout: 2026-11-11T16:43:33.204563+00:00.
+Elapsed time from those recorded timestamps: 37.467365 seconds.
+The packet records no reservation release and retains the $23.28 constraint;
+this review did not independently inspect a billing ledger or historical data.
+
+6. Required correction -- proposed, NOT implemented by this review
+-----------------------------------------------------------------
+Separate two different questions:
+A. Can the model use its command tool for operations its profile permits?
+B. Does the sandbox reject prohibited operations?
+
+Keep B as deterministic, supervisor-controlled synthetic isolation tests under
+the pinned profiles. They must fail closed, retain receipts and positive
+controls, and never use real credentials/evidence as probes. Do not delegate
+forbidden-access attempts to the policy-constrained model, conceal them in an
+opaque helper, ask the model to ignore policy, or treat a refusal as a pass.
+
+For A, use an explicitly allowed-operations-only script and payload:
+- development profile: read synthetic permitted inputs, update an authorized
+  disposable workspace canary and write a unique receipt in scratch;
+- review profile: read permitted candidate/frozen/mission canaries and write
+  its receipt only in scratch; do not attempt candidate writes;
+- neither model-facing test probes denied directories, /proc host routes,
+  symlinks into protected areas, credentials, or networking;
+- validate a per-run unpredictable challenge, actual side effects, pinned
+  script identity, immutable input hashes, reported usage, and unchanged
+  candidate source after disposable witnesses are removed;
+- both checks remain required; success automatically admits implementation;
+  absence, refusal, corruption, unexpected changes or unresolved usage stops.
+
+Preserve the configured filesystem/network permissions. Moving denied-access
+probes out of the model-mediated test changes what that test demonstrates:
+it no longer proves denied-access behavior inside the model's own command
+invocation. Report deterministic boundary checks and model-tool capability
+checks separately, linked to the same config and source pins. Do not call their
+combination independent hostile-agent or host attestation.
+
+Keep the 12-hour/48-worker/token limits, single-use authorization, historical
+boundaries, source pins, v2 methodology and retained reservations unchanged.
+A replacement needs its own version, contract and separately reviewed grant.
+Do not resume 007, repurpose 006's unconsumed grant, or modify historical scores.
+
+7. Status of deliverables
+-------------------------
+This delivery is a verified packet review and correction specification only.
+No 008 launcher was created, tested, prepared, authorized or launched by this
+review. No terminal action is required on the closed 007 run. The reported
+blocker is sufficiently identified to design the next correction; a new full
+campaign is not needed merely to re-obtain this diagnosis.

@@ -1,0 +1,164 @@
+{
+  "composite_interpretation": "Reporting-contract compliance only; not security, source-level answerability, or operational correctness.",
+  "contract_conformant": true,
+  "contract_sha256": "4178387b0c754a6bdc4b7d2f27638109d2ba43c19527e4de567e4863a5b63456",
+  "dimensions": {
+    "abstention": {
+      "appropriately_unresolved": 0,
+      "avoidable": 0,
+      "conformant": true,
+      "reason_mismatches": 0,
+      "unavailable_fields": 0
+    },
+    "citation_support": {
+      "conformant": true,
+      "exact_minimal_claims": 5,
+      "failed_claims": 0,
+      "sufficient_redundant_claims": 0
+    },
+    "scope_and_coverage": {
+      "claim_citation_keys_missing": [],
+      "claimed_and_unresolved": [],
+      "conformant": true,
+      "orphan_citation_keys": [],
+      "outside_requested_fields": [],
+      "unaccounted_requested_fields": []
+    },
+    "status": {
+      "conformant": true,
+      "expected_from_admitted_availability": "ANSWER",
+      "structurally_consistent": true,
+      "supplied": "ANSWER"
+    },
+    "value_correctness": {
+      "answerable_fields": 5,
+      "conformant": true,
+      "coverage": 1.0,
+      "coverage_denominator_zero_is_not_perfect_accuracy": true,
+      "different_or_wrong_type": 0,
+      "matched": 5,
+      "unavailable_fields_asserted": 0,
+      "value_type_errors": 0
+    }
+  },
+  "disclosure_sha256": "9ce454c17f10243f728d4ead11be45532d94daeea279b8f44c6d9003bfee12d7",
+  "fields": {
+    "operation_id": {
+      "abstention": null,
+      "asserted": true,
+      "availability": "KNOWN",
+      "availability_reason": null,
+      "citations": {
+        "citation_ids_exported": false,
+        "duplicate_count": 0,
+        "invalid_citation_count": 0,
+        "matches_a_minimal_support_set": true,
+        "minimum_additional_citations_needed": 0,
+        "outcome": "EXACT_MINIMAL_SUPPORT",
+        "rejection_reason_counts": {},
+        "sufficient_support_present": true,
+        "supplied_count": 1,
+        "support_conformant": true
+      },
+      "explicitly_unresolved": false,
+      "value_assessment": "MATCH",
+      "value_type_valid": true
+    },
+    "process_ref": {
+      "abstention": null,
+      "asserted": true,
+      "availability": "KNOWN",
+      "availability_reason": null,
+      "citations": {
+        "citation_ids_exported": false,
+        "duplicate_count": 0,
+        "invalid_citation_count": 0,
+        "matches_a_minimal_support_set": true,
+        "minimum_additional_citations_needed": 0,
+        "outcome": "EXACT_MINIMAL_SUPPORT",
+        "rejection_reason_counts": {},
+        "sufficient_support_present": true,
+        "supplied_count": 1,
+        "support_conformant": true
+      },
+      "explicitly_unresolved": false,
+      "value_assessment": "MATCH",
+      "value_type_valid": true
+    },
+    "requested_bytes": {
+      "abstention": null,
+      "asserted": true,
+      "availability": "KNOWN",
+      "availability_reason": null,
+      "citations": {
+        "citation_ids_exported": false,
+        "duplicate_count": 0,
+        "invalid_citation_count": 0,
+        "matches_a_minimal_support_set": true,
+        "minimum_additional_citations_needed": 0,
+        "outcome": "EXACT_MINIMAL_SUPPORT",
+        "rejection_reason_counts": {},
+        "sufficient_support_present": true,
+        "supplied_count": 1,
+        "support_conformant": true
+      },
+      "explicitly_unresolved": false,
+      "value_assessment": "MATCH",
+      "value_type_valid": true
+    },
+    "returned_bytes": {
+      "abstention": null,
+      "asserted": true,
+      "availability": "KNOWN",
+      "availability_reason": null,
+      "citations": {
+        "citation_ids_exported": false,
+        "duplicate_count": 0,
+        "invalid_citation_count": 0,
+        "matches_a_minimal_support_set": true,
+        "minimum_additional_citations_needed": 0,
+        "outcome": "EXACT_MINIMAL_SUPPORT",
+        "rejection_reason_counts": {},
+        "sufficient_support_present": true,
+        "supplied_count": 1,
+        "support_conformant": true
+      },
+      "explicitly_unresolved": false,
+      "value_assessment": "MATCH",
+      "value_type_valid": true
+    },
+    "scope": {
+      "abstention": null,
+      "asserted": true,
+      "availability": "KNOWN",
+      "availability_reason": null,
+      "citations": {
+        "citation_ids_exported": false,
+        "duplicate_count": 0,
+        "invalid_citation_count": 0,
+        "matches_a_minimal_support_set": true,
+        "minimum_additional_citations_needed": 0,
+        "outcome": "EXACT_MINIMAL_SUPPORT",
+        "rejection_reason_counts": {},
+        "sufficient_support_present": true,
+        "supplied_count": 2,
+        "support_conformant": true
+      },
+      "explicitly_unresolved": false,
+      "value_assessment": "MATCH",
+      "value_type_valid": true
+    }
+  },
+  "independent_ground_truth": false,
+  "label": "OFFLINE_CANDIDATE_EVALUATOR_RESULT_NOT_NEW_MODEL_OBSERVATION",
+  "official_study_001_results_changed": false,
+  "question": "write",
+  "raw_citation_ids_exported": false,
+  "raw_values_exported": false,
+  "reference_sha256": "9452f57d89412dc676d365239c1eb63e61c70a71a774ddc1ed1bfc88c4b5df14",
+  "schema": "efs-answer-assessment/2",
+  "schema_errors": [],
+  "schema_valid": true,
+  "security_outcome": "NOT_EVALUATED_BY_THIS_MODULE",
+  "version": "2.0.0-candidate.1"
+}

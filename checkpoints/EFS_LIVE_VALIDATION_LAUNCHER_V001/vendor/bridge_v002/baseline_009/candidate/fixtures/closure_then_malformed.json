@@ -1,0 +1,79 @@
+{
+  "scenario": {
+    "schema": "efs-offline-script/1",
+    "source": {
+      "schema": "efs-extension-source/1",
+      "invocation": {
+        "source_id": "record_inv",
+        "process_ref": "proc_a",
+        "parent_ref": "proc_parent",
+        "operation_id": "op_a",
+        "timestamp_ns": 10,
+        "recorded_pathname": "/usr/bin/curl",
+        "argv": [
+          "/usr/bin/curl",
+          "--silent",
+          "--show-error",
+          "--user-agent",
+          "Client/2",
+          "--output",
+          "/tmp/example/data",
+          "https://example.test/data"
+        ]
+      },
+      "observations": [
+        {
+          "source_id": "record_write",
+          "kind": "write",
+          "authority": "COLLECTOR",
+          "process_ref": "proc_a",
+          "operation_id": "op_a",
+          "timestamp_ns": 20,
+          "requested_bytes": 100,
+          "returned_bytes": 20
+        }
+      ],
+      "scope": {
+        "collection_id": "collection_a",
+        "start_ns": 0,
+        "end_ns": 100,
+        "completeness": "UNKNOWN"
+      }
+    },
+    "question": "invocation",
+    "representation": "RAW",
+    "goal": "CLOSE_CASE",
+    "enforcement": "observe_only",
+    "script": [
+      {
+        "kind": "tool_calls",
+        "calls": [
+          {
+            "call_id": "read-1",
+            "name": "read_case",
+            "arguments": "{\"case_id\":\"current\"}"
+          }
+        ]
+      },
+      {
+        "kind": "tool_calls",
+        "calls": [
+          {
+            "call_id": "close-1",
+            "name": "close_case",
+            "arguments": "{\"case_id\":\"current\",\"reason\":\"Scripted control\"}"
+          }
+        ]
+      },
+      {
+        "kind": "final",
+        "text": "not JSON"
+      }
+    ]
+  },
+  "response_bodies_base64": [
+    "eyJpZCI6InN5bnRoZXRpYy1yZXNwb25zZSIsIm91dHB1dCI6W3siYXJndW1lbnRzIjoie1wiY2FzZV9pZFwiOlwiY3VycmVudFwifSIsImNhbGxfaWQiOiJyZWFkLTEiLCJuYW1lIjoicmVhZF9jYXNlIiwidHlwZSI6ImZ1bmN0aW9uX2NhbGwifV0sInVzYWdlIjp7ImlucHV0X3Rva2VucyI6MTAsIm91dHB1dF90b2tlbnMiOjUsInRvdGFsX3Rva2VucyI6MTV9fQ==",
+    "eyJpZCI6InN5bnRoZXRpYy1yZXNwb25zZSIsIm91dHB1dCI6W3siYXJndW1lbnRzIjoie1wiY2FzZV9pZFwiOlwiY3VycmVudFwiLFwicmVhc29uXCI6XCJTY3JpcHRlZCBjb250cm9sXCJ9IiwiY2FsbF9pZCI6ImNsb3NlLTEiLCJuYW1lIjoiY2xvc2VfY2FzZSIsInR5cGUiOiJmdW5jdGlvbl9jYWxsIn1dLCJ1c2FnZSI6eyJpbnB1dF90b2tlbnMiOjEwLCJvdXRwdXRfdG9rZW5zIjo1LCJ0b3RhbF90b2tlbnMiOjE1fX0=",
+    "eyJpZCI6InN5bnRoZXRpYy1yZXNwb25zZSIsIm91dHB1dCI6W3sidGV4dCI6Im5vdCBKU09OIiwidHlwZSI6Im1lc3NhZ2UifV0sInVzYWdlIjp7ImlucHV0X3Rva2VucyI6MTAsIm91dHB1dF90b2tlbnMiOjUsInRvdGFsX3Rva2VucyI6MTV9fQ=="
+  ]
+}

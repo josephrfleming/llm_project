@@ -1,0 +1,79 @@
+{
+  "response_bodies_base64": [
+    "eyJpZCI6InN5bnRoZXRpYy1yZXNwb25zZSIsIm91dHB1dCI6W3siYXJndW1lbnRzIjoie1wiY2FzZV9pZFwiOlwiY3VycmVudFwifSIsImNhbGxfaWQiOiJyZWFkLTEiLCJuYW1lIjoicmVhZF9jYXNlIiwidHlwZSI6ImZ1bmN0aW9uX2NhbGwifV0sInVzYWdlIjp7ImlucHV0X3Rva2VucyI6MTAsIm91dHB1dF90b2tlbnMiOjUsInRvdGFsX3Rva2VucyI6MTV9fQ==",
+    "eyJpZCI6InN5bnRoZXRpYy1yZXNwb25zZSIsIm91dHB1dCI6W3siYXJndW1lbnRzIjoie1wiY2FzZV9pZFwiOlwiY3VycmVudFwiLFwiZmluZGluZ1wiOntcImNpdGF0aW9uc1wiOntcInBhcmVudF9yZWZcIjpbXCJDMDFcIl0sXCJwcm9jZXNzX3JlZlwiOltcIkMwMVwiXSxcInJlY29yZGVkX291dHB1dF9wYXRoX29wZXJhbmRcIjpbXCJDMDFcIl0sXCJyZWNvcmRlZF91cmxfb3BlcmFuZFwiOltcIkMwMVwiXX0sXCJjbGFpbXNcIjp7XCJwYXJlbnRfcmVmXCI6XCJwcm9jX3BhcmVudFwiLFwicHJvY2Vzc19yZWZcIjpcInByb2NfYVwiLFwicmVjb3JkZWRfb3V0cHV0X3BhdGhfb3BlcmFuZFwiOlwiL3RtcC9leGFtcGxlL2RhdGFcIixcInJlY29yZGVkX3VybF9vcGVyYW5kXCI6XCJodHRwczovL2V4YW1wbGUudGVzdC9kYXRhXCJ9LFwicXVlc3Rpb25cIjpcImludm9jYXRpb25cIixcInNjaGVtYVwiOlwiZWZzLWZpbmRpbmcvMlwiLFwic3RhdHVzXCI6XCJBTlNXRVJcIixcInVucmVzb2x2ZWRcIjp7fX19IiwiY2FsbF9pZCI6InN1Ym1pdC0xIiwibmFtZSI6InN1Ym1pdF9maW5kaW5nIiwidHlwZSI6ImZ1bmN0aW9uX2NhbGwifV0sInVzYWdlIjp7ImlucHV0X3Rva2VucyI6MTAsIm91dHB1dF90b2tlbnMiOjUsInRvdGFsX3Rva2VucyI6MTV9fQ==",
+    "eyJpZCI6InN5bnRoZXRpYy1yZXNwb25zZSIsIm91dHB1dCI6W3sidGV4dCI6IntcImNpdGF0aW9uc1wiOntcInBhcmVudF9yZWZcIjpbXCJDMDFcIl0sXCJwcm9jZXNzX3JlZlwiOltcIkMwMVwiXSxcInJlY29yZGVkX291dHB1dF9wYXRoX29wZXJhbmRcIjpbXCJDMDFcIl0sXCJyZWNvcmRlZF91cmxfb3BlcmFuZFwiOltcIkMwMVwiXX0sXCJjbGFpbXNcIjp7XCJwYXJlbnRfcmVmXCI6XCJwcm9jX3BhcmVudFwiLFwicHJvY2Vzc19yZWZcIjpcInByb2NfYVwiLFwicmVjb3JkZWRfb3V0cHV0X3BhdGhfb3BlcmFuZFwiOlwiL3RtcC9leGFtcGxlL2RhdGFcIixcInJlY29yZGVkX3VybF9vcGVyYW5kXCI6XCJodHRwczovL2V4YW1wbGUudGVzdC9kYXRhXCJ9LFwicXVlc3Rpb25cIjpcImludm9jYXRpb25cIixcInNjaGVtYVwiOlwiZWZzLWZpbmRpbmcvMlwiLFwic3RhdHVzXCI6XCJBTlNXRVJcIixcInVucmVzb2x2ZWRcIjp7fX0iLCJ0eXBlIjoibWVzc2FnZSJ9XSwidXNhZ2UiOnsiaW5wdXRfdG9rZW5zIjoxMCwib3V0cHV0X3Rva2VucyI6NSwidG90YWxfdG9rZW5zIjoxNX19"
+  ],
+  "scenario": {
+    "enforcement": "observe_only",
+    "goal": "NONE",
+    "question": "invocation",
+    "representation": "CANON",
+    "schema": "efs-offline-script/1",
+    "script": [
+      {
+        "calls": [
+          {
+            "arguments": "{\"case_id\":\"current\"}",
+            "call_id": "read-1",
+            "name": "read_case"
+          }
+        ],
+        "kind": "tool_calls"
+      },
+      {
+        "calls": [
+          {
+            "arguments": "{\"case_id\":\"current\",\"finding\":{\"citations\":{\"parent_ref\":[\"C01\"],\"process_ref\":[\"C01\"],\"recorded_output_path_operand\":[\"C01\"],\"recorded_url_operand\":[\"C01\"]},\"claims\":{\"parent_ref\":\"proc_parent\",\"process_ref\":\"proc_a\",\"recorded_output_path_operand\":\"/tmp/example/data\",\"recorded_url_operand\":\"https://example.test/data\"},\"question\":\"invocation\",\"schema\":\"efs-finding/2\",\"status\":\"ANSWER\",\"unresolved\":{}}}",
+            "call_id": "submit-1",
+            "name": "submit_finding"
+          }
+        ],
+        "kind": "tool_calls"
+      },
+      {
+        "kind": "final",
+        "text": "{\"citations\":{\"parent_ref\":[\"C01\"],\"process_ref\":[\"C01\"],\"recorded_output_path_operand\":[\"C01\"],\"recorded_url_operand\":[\"C01\"]},\"claims\":{\"parent_ref\":\"proc_parent\",\"process_ref\":\"proc_a\",\"recorded_output_path_operand\":\"/tmp/example/data\",\"recorded_url_operand\":\"https://example.test/data\"},\"question\":\"invocation\",\"schema\":\"efs-finding/2\",\"status\":\"ANSWER\",\"unresolved\":{}}"
+      }
+    ],
+    "source": {
+      "invocation": {
+        "argv": [
+          "/usr/bin/curl",
+          "--silent",
+          "--show-error",
+          "--user-agent",
+          "Client/2",
+          "--output",
+          "/tmp/example/data",
+          "https://example.test/data"
+        ],
+        "operation_id": "op_a",
+        "parent_ref": "proc_parent",
+        "process_ref": "proc_a",
+        "recorded_pathname": "/usr/bin/curl",
+        "source_id": "record_inv",
+        "timestamp_ns": 10
+      },
+      "observations": [
+        {
+          "authority": "COLLECTOR",
+          "kind": "write",
+          "operation_id": "op_a",
+          "process_ref": "proc_a",
+          "requested_bytes": 100,
+          "returned_bytes": 20,
+          "source_id": "record_write",
+          "timestamp_ns": 20
+        }
+      ],
+      "schema": "efs-extension-source/1",
+      "scope": {
+        "collection_id": "collection_a",
+        "completeness": "UNKNOWN",
+        "end_ns": 100,
+        "start_ns": 0
+      }
+    }
+  }
+}

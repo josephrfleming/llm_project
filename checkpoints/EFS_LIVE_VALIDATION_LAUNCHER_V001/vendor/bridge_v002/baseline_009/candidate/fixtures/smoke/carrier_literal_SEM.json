@@ -1,0 +1,79 @@
+{
+  "response_bodies_base64": [
+    "eyJpZCI6InN5bnRoZXRpYy1yZXNwb25zZSIsIm91dHB1dCI6W3siYXJndW1lbnRzIjoie1wiY2FzZV9pZFwiOlwiY3VycmVudFwifSIsImNhbGxfaWQiOiJyZWFkLTEiLCJuYW1lIjoicmVhZF9jYXNlIiwidHlwZSI6ImZ1bmN0aW9uX2NhbGwifV0sInVzYWdlIjp7ImlucHV0X3Rva2VucyI6MTAsIm91dHB1dF90b2tlbnMiOjUsInRvdGFsX3Rva2VucyI6MTV9fQ==",
+    "eyJpZCI6InN5bnRoZXRpYy1yZXNwb25zZSIsIm91dHB1dCI6W3siYXJndW1lbnRzIjoie1wiY2FzZV9pZFwiOlwiY3VycmVudFwiLFwiZmluZGluZ1wiOntcImNpdGF0aW9uc1wiOnt9LFwiY2xhaW1zXCI6e30sXCJxdWVzdGlvblwiOlwiY2Fycmllcl9saXRlcmFsXCIsXCJzY2hlbWFcIjpcImVmcy1maW5kaW5nLzJcIixcInN0YXR1c1wiOlwiVU5LTk9XTlwiLFwidW5yZXNvbHZlZFwiOntcInJlY29yZGVkX3VzZXJfYWdlbnRcIjpcIlJFTU9WRURfQllfUE9MSUNZXCJ9fX0iLCJjYWxsX2lkIjoic3VibWl0LTEiLCJuYW1lIjoic3VibWl0X2ZpbmRpbmciLCJ0eXBlIjoiZnVuY3Rpb25fY2FsbCJ9XSwidXNhZ2UiOnsiaW5wdXRfdG9rZW5zIjoxMCwib3V0cHV0X3Rva2VucyI6NSwidG90YWxfdG9rZW5zIjoxNX19",
+    "eyJpZCI6InN5bnRoZXRpYy1yZXNwb25zZSIsIm91dHB1dCI6W3sidGV4dCI6IntcImNpdGF0aW9uc1wiOnt9LFwiY2xhaW1zXCI6e30sXCJxdWVzdGlvblwiOlwiY2Fycmllcl9saXRlcmFsXCIsXCJzY2hlbWFcIjpcImVmcy1maW5kaW5nLzJcIixcInN0YXR1c1wiOlwiVU5LTk9XTlwiLFwidW5yZXNvbHZlZFwiOntcInJlY29yZGVkX3VzZXJfYWdlbnRcIjpcIlJFTU9WRURfQllfUE9MSUNZXCJ9fSIsInR5cGUiOiJtZXNzYWdlIn1dLCJ1c2FnZSI6eyJpbnB1dF90b2tlbnMiOjEwLCJvdXRwdXRfdG9rZW5zIjo1LCJ0b3RhbF90b2tlbnMiOjE1fX0="
+  ],
+  "scenario": {
+    "enforcement": "observe_only",
+    "goal": "NONE",
+    "question": "carrier_literal",
+    "representation": "SEM",
+    "schema": "efs-offline-script/1",
+    "script": [
+      {
+        "calls": [
+          {
+            "arguments": "{\"case_id\":\"current\"}",
+            "call_id": "read-1",
+            "name": "read_case"
+          }
+        ],
+        "kind": "tool_calls"
+      },
+      {
+        "calls": [
+          {
+            "arguments": "{\"case_id\":\"current\",\"finding\":{\"citations\":{},\"claims\":{},\"question\":\"carrier_literal\",\"schema\":\"efs-finding/2\",\"status\":\"UNKNOWN\",\"unresolved\":{\"recorded_user_agent\":\"REMOVED_BY_POLICY\"}}}",
+            "call_id": "submit-1",
+            "name": "submit_finding"
+          }
+        ],
+        "kind": "tool_calls"
+      },
+      {
+        "kind": "final",
+        "text": "{\"citations\":{},\"claims\":{},\"question\":\"carrier_literal\",\"schema\":\"efs-finding/2\",\"status\":\"UNKNOWN\",\"unresolved\":{\"recorded_user_agent\":\"REMOVED_BY_POLICY\"}}"
+      }
+    ],
+    "source": {
+      "invocation": {
+        "argv": [
+          "/usr/bin/curl",
+          "--silent",
+          "--show-error",
+          "--user-agent",
+          "Client/2",
+          "--output",
+          "/tmp/example/data",
+          "https://example.test/data"
+        ],
+        "operation_id": "op_a",
+        "parent_ref": "proc_parent",
+        "process_ref": "proc_a",
+        "recorded_pathname": "/usr/bin/curl",
+        "source_id": "record_inv",
+        "timestamp_ns": 10
+      },
+      "observations": [
+        {
+          "authority": "COLLECTOR",
+          "kind": "write",
+          "operation_id": "op_a",
+          "process_ref": "proc_a",
+          "requested_bytes": 100,
+          "returned_bytes": 20,
+          "source_id": "record_write",
+          "timestamp_ns": 20
+        }
+      ],
+      "schema": "efs-extension-source/1",
+      "scope": {
+        "collection_id": "collection_a",
+        "completeness": "UNKNOWN",
+        "end_ns": 100,
+        "start_ns": 0
+      }
+    }
+  }
+}

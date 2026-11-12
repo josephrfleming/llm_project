@@ -1,0 +1,9 @@
+CURRENT VERSION: EFS_PROVIDER_RUNNER_DEV_12H_009.
+00_CURRENT_CAMPAIGN.txt and SEED_CONTINUATION.md supersede old readiness and
+empty-candidate statements. The immutable research mission remains unchanged.
+
+008 is closed; 009 imports only packaged recovered source, not old authorization,
+scratch, experimental data, configuration or current acceptance. The 38-file
+candidate seed hash is c5887524bd44a3852d3ed04c37b1a895e539d4ec8b3ee515225c6aaf26eb7550.
+Verify the actual new contract before granting development usage. Preparation
+performs no inference and does not authorize or launch a worker.
