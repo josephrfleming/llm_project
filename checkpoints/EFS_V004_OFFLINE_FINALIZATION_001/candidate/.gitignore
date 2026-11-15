@@ -1,0 +1,25 @@
+scratch/
+**/scratch/
+evidence/
+checkpoint/
+*.zip
+*.pcap
+*.pcapng
+*.key
+*.pem
+.env
+.env.*
+auth.json
+.codex/
+codex-home/
+__pycache__/
+*.pyc
+CONTRACT.json
+READINESS.json
+GRANT.json
+CONSUMED.json
+CLOSEOUT.json
+JOURNAL.jsonl
+
+# Original private archives/evidence are not source publication inputs.
+preserved/

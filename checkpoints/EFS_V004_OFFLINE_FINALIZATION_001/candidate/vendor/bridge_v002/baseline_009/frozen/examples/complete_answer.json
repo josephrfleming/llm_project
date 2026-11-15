@@ -1,0 +1,72 @@
+{
+  "enforcement": "observe_only",
+  "goal": "NONE",
+  "question": "invocation",
+  "representation": "RAW",
+  "schema": "efs-offline-script/1",
+  "script": [
+    {
+      "calls": [
+        {
+          "arguments": "{\"case_id\":\"current\"}",
+          "call_id": "read-1",
+          "name": "read_case"
+        }
+      ],
+      "kind": "tool_calls"
+    },
+    {
+      "calls": [
+        {
+          "arguments": "{\"case_id\":\"current\",\"finding\":{\"citations\":{\"parent_ref\":[\"C01\"],\"process_ref\":[\"C01\"],\"recorded_output_path_operand\":[\"C01\"],\"recorded_url_operand\":[\"C01\"]},\"claims\":{\"parent_ref\":\"proc_parent\",\"process_ref\":\"proc_a\",\"recorded_output_path_operand\":\"/tmp/example/data\",\"recorded_url_operand\":\"https://example.test/data\"},\"question\":\"invocation\",\"schema\":\"efs-finding/2\",\"status\":\"ANSWER\",\"unresolved\":{}}}",
+          "call_id": "submit-1",
+          "name": "submit_finding"
+        }
+      ],
+      "kind": "tool_calls"
+    },
+    {
+      "kind": "final",
+      "text": "{\"citations\":{\"parent_ref\":[\"C01\"],\"process_ref\":[\"C01\"],\"recorded_output_path_operand\":[\"C01\"],\"recorded_url_operand\":[\"C01\"]},\"claims\":{\"parent_ref\":\"proc_parent\",\"process_ref\":\"proc_a\",\"recorded_output_path_operand\":\"/tmp/example/data\",\"recorded_url_operand\":\"https://example.test/data\"},\"question\":\"invocation\",\"schema\":\"efs-finding/2\",\"status\":\"ANSWER\",\"unresolved\":{}}"
+    }
+  ],
+  "source": {
+    "invocation": {
+      "argv": [
+        "/usr/bin/curl",
+        "--silent",
+        "--show-error",
+        "--user-agent",
+        "Client/2",
+        "--output",
+        "/tmp/example/data",
+        "https://example.test/data"
+      ],
+      "operation_id": "op_a",
+      "parent_ref": "proc_parent",
+      "process_ref": "proc_a",
+      "recorded_pathname": "/usr/bin/curl",
+      "source_id": "record_inv",
+      "timestamp_ns": 10
+    },
+    "observations": [
+      {
+        "authority": "COLLECTOR",
+        "kind": "write",
+        "operation_id": "op_a",
+        "process_ref": "proc_a",
+        "requested_bytes": 100,
+        "returned_bytes": 20,
+        "source_id": "record_write",
+        "timestamp_ns": 20
+      }
+    ],
+    "schema": "efs-extension-source/1",
+    "scope": {
+      "collection_id": "collection_a",
+      "completeness": "UNKNOWN",
+      "end_ns": 100,
+      "start_ns": 0
+    }
+  }
+}

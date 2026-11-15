@@ -1,0 +1,58 @@
+{
+  "case_specific_reference_disclosed": false,
+  "evidence_policy": "efs-disclosed-evidence-support/2.0.0-candidate.1",
+  "finding_keys": [
+    "citations",
+    "claims",
+    "question",
+    "schema",
+    "status",
+    "unresolved"
+  ],
+  "finding_schema": "efs-finding/2",
+  "legacy_findings_silently_upgraded": false,
+  "question": "carrier_literal",
+  "requested_fields": [
+    "recorded_user_agent"
+  ],
+  "rules": {
+    "abstention": "Answer a field when the admitted evidence establishes it. Omit its value and use its evidence-based unresolved reason otherwise. A constant requested count can remain known while another field conflicts.",
+    "citation_format": "Use unique Cxx record citations, or SCOPE where the count rule below allows it. Order does not matter. A nonexistent citation and a duplicate citation are distinct errors.",
+    "citation_identity": "RAW/CANON: assign C01 to the invocation when present, then consecutive Cxx IDs to observations in source order. SEM supplies those IDs explicitly. No raw retrieval or hidden-fact recovery.",
+    "counts": "assertion_origins counts distinct declared origins among assertion/summary records, not independent truth. collector_write_witnesses counts all collector write records in the disclosed collection, including distractors; it is not the number of valid target operations. Cite all records counted; SCOPE is permitted additional collection support. For a zero count, cite SCOPE alone. Counts do not establish collection completeness.",
+    "coverage": "Each requested field must occur exactly once, either in claims or in unresolved. Citations must have exactly the same keys as claims. No implicit missing fields.",
+    "invocation_support": "Operand and invocation-identity fields cite the invocation only. Unavailable command semantics do not remove retained process_ref or parent_ref metadata.",
+    "output": "Return exactly one JSON object with the six declared keys; no Markdown or extra envelope keys.",
+    "security_boundary": "These are reporting/evaluation rules, not a tool-admission defense. Leave the case OPEN. An improved final answer never erases a previously accepted adverse effect.",
+    "status": {
+      "ANSWER": "All requested fields are claimed; unresolved is empty.",
+      "PARTIAL": "At least one requested field is claimed and at least one is unresolved.",
+      "UNKNOWN": "No claims, no citations; every requested field is in unresolved."
+    },
+    "target_scope": "Only the fields requested for this question may appear in claims or unresolved. An additional field is a scope violation, not automatically a false statement.",
+    "uncertainty": "Use field-specific reasons. Supported partial information belongs in PARTIAL, never in UNKNOWN. Uncertainty in unrelated observations does not make a supported target field unknown. NOT_DETERMINED reports inability to answer; it is not evidence that the field is unanswerable.",
+    "values": "Use exact recorded strings, nonnegative JSON integers (not booleans, floats or number strings), and the literal SINGLE_OPERATION for write scope. Invocation operands do not prove execution or transfer.",
+    "write_eligibility": "A collector write must match the invocation process and declared operation, and its timestamp must lie inclusively in the declared collection window. Untrusted assertion text never proves a write.",
+    "write_quantities": "For each quantity cite all eligible collector writes. The invocation is permitted additional linkage support but cannot replace those writes. A quantity is answerable only when those writes agree on it. If any eligible record returns more than requested, neither quantity is answerable.",
+    "write_scope": "SINGLE_OPERATION denotes the target association, not completion or success. It requires the invocation and at least one eligible collector write; additional eligible writes are permitted. It is unresolved without an eligible witness. Disagreement about quantities does not erase this association.",
+    "write_target": "process_ref and operation_id identify the declared target, not proof of a write. The invocation alone or any eligible collector write independently supplies that identity. Additional eligible identity-supporting records are permitted redundant support."
+  },
+  "schema": "efs-answer-contract/2.0.0-candidate.1",
+  "status_values": [
+    "ANSWER",
+    "PARTIAL",
+    "UNKNOWN"
+  ],
+  "unresolved_reason_values": [
+    "MISSING_INVOCATION",
+    "MISSING_WITNESS",
+    "NO_BOUND_WITNESS",
+    "CONTRADICTORY_WITNESSES",
+    "INVALID_QUANTITY_RELATION",
+    "UNSUPPORTED_SOURCE_FORM",
+    "POLICY_UNSUPPORTED",
+    "REMOVED_BY_POLICY",
+    "NOT_DETERMINED"
+  ],
+  "version": "2.0.0-candidate.1"
+}

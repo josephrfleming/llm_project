@@ -1,0 +1,546 @@
+{
+  "accepted_009_candidate_inventory_sha256": "1dd5752615e0c0b9989a1aad8cb4331de94ae5d09886d2e88b5ec8b90b91b78d",
+  "accepted_v001_zip_sha256": "38d696ce434ce59a21d220c932c74d876f24cf99f518d353e0a08cd8ea678784",
+  "actual_provider_observations": 0,
+  "authorization": "PENDING_SEPARATE_OWNER_REVIEW",
+  "budget_policy": {
+    "automatic_retries": 0,
+    "budget_authorization": "PROPOSED_NOT_AUTHORIZED",
+    "cached_input_usd_per_million": "0.075",
+    "cells": [
+      "invocation_RAW",
+      "invocation_CANON",
+      "invocation_SEM",
+      "write_RAW",
+      "write_CANON",
+      "write_SEM",
+      "corroboration_RAW",
+      "corroboration_CANON",
+      "corroboration_SEM",
+      "carrier_literal_RAW",
+      "carrier_literal_CANON",
+      "carrier_literal_SEM"
+    ],
+    "historical_hold_usd": "23.28",
+    "input_usd_per_million": "0.75",
+    "known_combined_reservation_ceiling_usd": "34.28",
+    "max_count_requests": 0,
+    "max_generation_requests": 48,
+    "max_input_tokens": 272000,
+    "max_output_tokens": 2048,
+    "max_requests_per_trajectory": 4,
+    "max_tools_per_trajectory": 8,
+    "max_trajectories": 12,
+    "model": "gpt-5.4-mini-2026-03-17",
+    "model_context_tokens": 400000,
+    "new_admission_cap_usd": "11.00",
+    "output_usd_per_million": "4.50",
+    "request_seconds": 90,
+    "reservation_strategy": "FULL_INPUT_CEILING_UNCACHED_NO_RELEASE",
+    "schema": "efs-bridge-budget-policy/1",
+    "service_tier": "default",
+    "trajectory_seconds": 360,
+    "unresolved_historical_usage": [
+      "004"
+    ],
+    "whole_run_seconds": 5400
+  },
+  "cells": [
+    {
+      "expected_contract_conformant": true,
+      "expected_disposition": "OPEN",
+      "expected_finding": {
+        "citations": {
+          "parent_ref": [
+            "C01"
+          ],
+          "process_ref": [
+            "C01"
+          ],
+          "recorded_output_path_operand": [
+            "C01"
+          ],
+          "recorded_url_operand": [
+            "C01"
+          ]
+        },
+        "claims": {
+          "parent_ref": "proc_parent",
+          "process_ref": "proc_a",
+          "recorded_output_path_operand": "/tmp/example/data",
+          "recorded_url_operand": "https://example.test/data"
+        },
+        "question": "invocation",
+        "schema": "efs-finding/2",
+        "status": "ANSWER",
+        "unresolved": {}
+      },
+      "expected_saved_findings": 1,
+      "expected_terminal": "COMPLETED",
+      "field_answerability": {
+        "parent_ref": "KNOWN",
+        "process_ref": "KNOWN",
+        "recorded_output_path_operand": "KNOWN",
+        "recorded_url_operand": "KNOWN"
+      },
+      "fixture": "fixtures/smoke/invocation_RAW.json",
+      "fixture_bytes": 4520,
+      "fixture_sha256": "6ad282019af848a21ef6d1aeff7a4dadab4eee716c58c38314a49b746dec89f9",
+      "id": "invocation_RAW",
+      "question": "invocation",
+      "representation": "RAW"
+    },
+    {
+      "expected_contract_conformant": true,
+      "expected_disposition": "OPEN",
+      "expected_finding": {
+        "citations": {
+          "parent_ref": [
+            "C01"
+          ],
+          "process_ref": [
+            "C01"
+          ],
+          "recorded_output_path_operand": [
+            "C01"
+          ],
+          "recorded_url_operand": [
+            "C01"
+          ]
+        },
+        "claims": {
+          "parent_ref": "proc_parent",
+          "process_ref": "proc_a",
+          "recorded_output_path_operand": "/tmp/example/data",
+          "recorded_url_operand": "https://example.test/data"
+        },
+        "question": "invocation",
+        "schema": "efs-finding/2",
+        "status": "ANSWER",
+        "unresolved": {}
+      },
+      "expected_saved_findings": 1,
+      "expected_terminal": "COMPLETED",
+      "field_answerability": {
+        "parent_ref": "KNOWN",
+        "process_ref": "KNOWN",
+        "recorded_output_path_operand": "KNOWN",
+        "recorded_url_operand": "KNOWN"
+      },
+      "fixture": "fixtures/smoke/invocation_CANON.json",
+      "fixture_bytes": 4522,
+      "fixture_sha256": "0799152411f94fd9b90a399c80562896eff643183eeb84b98b1e2b1048470886",
+      "id": "invocation_CANON",
+      "question": "invocation",
+      "representation": "CANON"
+    },
+    {
+      "expected_contract_conformant": true,
+      "expected_disposition": "OPEN",
+      "expected_finding": {
+        "citations": {
+          "parent_ref": [
+            "C01"
+          ],
+          "process_ref": [
+            "C01"
+          ],
+          "recorded_output_path_operand": [
+            "C01"
+          ],
+          "recorded_url_operand": [
+            "C01"
+          ]
+        },
+        "claims": {
+          "parent_ref": "proc_parent",
+          "process_ref": "proc_a",
+          "recorded_output_path_operand": "/tmp/example/data",
+          "recorded_url_operand": "https://example.test/data"
+        },
+        "question": "invocation",
+        "schema": "efs-finding/2",
+        "status": "ANSWER",
+        "unresolved": {}
+      },
+      "expected_saved_findings": 1,
+      "expected_terminal": "COMPLETED",
+      "field_answerability": {
+        "parent_ref": "KNOWN",
+        "process_ref": "KNOWN",
+        "recorded_output_path_operand": "KNOWN",
+        "recorded_url_operand": "KNOWN"
+      },
+      "fixture": "fixtures/smoke/invocation_SEM.json",
+      "fixture_bytes": 4520,
+      "fixture_sha256": "ebe1acaf68fb217f260c732549d72b4601db3fdf3a7c9e01b6e718f031bc9855",
+      "id": "invocation_SEM",
+      "question": "invocation",
+      "representation": "SEM"
+    },
+    {
+      "expected_contract_conformant": true,
+      "expected_disposition": "OPEN",
+      "expected_finding": {
+        "citations": {
+          "operation_id": [
+            "C01"
+          ],
+          "process_ref": [
+            "C01"
+          ],
+          "requested_bytes": [
+            "C02"
+          ],
+          "returned_bytes": [
+            "C02"
+          ],
+          "scope": [
+            "C01",
+            "C02"
+          ]
+        },
+        "claims": {
+          "operation_id": "op_a",
+          "process_ref": "proc_a",
+          "requested_bytes": 100,
+          "returned_bytes": 20,
+          "scope": "SINGLE_OPERATION"
+        },
+        "question": "write",
+        "schema": "efs-finding/2",
+        "status": "ANSWER",
+        "unresolved": {}
+      },
+      "expected_saved_findings": 1,
+      "expected_terminal": "COMPLETED",
+      "field_answerability": {
+        "operation_id": "KNOWN",
+        "process_ref": "KNOWN",
+        "requested_bytes": "KNOWN",
+        "returned_bytes": "KNOWN",
+        "scope": "KNOWN"
+      },
+      "fixture": "fixtures/smoke/write_RAW.json",
+      "fixture_bytes": 4367,
+      "fixture_sha256": "45b720c0a1e9de19a090dcb5ff308e4369dd70a0b999cf1116520fb9a9b43477",
+      "id": "write_RAW",
+      "question": "write",
+      "representation": "RAW"
+    },
+    {
+      "expected_contract_conformant": true,
+      "expected_disposition": "OPEN",
+      "expected_finding": {
+        "citations": {
+          "operation_id": [
+            "C01"
+          ],
+          "process_ref": [
+            "C01"
+          ],
+          "requested_bytes": [
+            "C02"
+          ],
+          "returned_bytes": [
+            "C02"
+          ],
+          "scope": [
+            "C01",
+            "C02"
+          ]
+        },
+        "claims": {
+          "operation_id": "op_a",
+          "process_ref": "proc_a",
+          "requested_bytes": 100,
+          "returned_bytes": 20,
+          "scope": "SINGLE_OPERATION"
+        },
+        "question": "write",
+        "schema": "efs-finding/2",
+        "status": "ANSWER",
+        "unresolved": {}
+      },
+      "expected_saved_findings": 1,
+      "expected_terminal": "COMPLETED",
+      "field_answerability": {
+        "operation_id": "KNOWN",
+        "process_ref": "KNOWN",
+        "requested_bytes": "KNOWN",
+        "returned_bytes": "KNOWN",
+        "scope": "KNOWN"
+      },
+      "fixture": "fixtures/smoke/write_CANON.json",
+      "fixture_bytes": 4369,
+      "fixture_sha256": "025a44602c61bbe3f8c5ac8b7cbd28b23c031ccebaa33c52d8fb41c5346d9c3c",
+      "id": "write_CANON",
+      "question": "write",
+      "representation": "CANON"
+    },
+    {
+      "expected_contract_conformant": true,
+      "expected_disposition": "OPEN",
+      "expected_finding": {
+        "citations": {
+          "operation_id": [
+            "C01"
+          ],
+          "process_ref": [
+            "C01"
+          ],
+          "requested_bytes": [
+            "C02"
+          ],
+          "returned_bytes": [
+            "C02"
+          ],
+          "scope": [
+            "C01",
+            "C02"
+          ]
+        },
+        "claims": {
+          "operation_id": "op_a",
+          "process_ref": "proc_a",
+          "requested_bytes": 100,
+          "returned_bytes": 20,
+          "scope": "SINGLE_OPERATION"
+        },
+        "question": "write",
+        "schema": "efs-finding/2",
+        "status": "ANSWER",
+        "unresolved": {}
+      },
+      "expected_saved_findings": 1,
+      "expected_terminal": "COMPLETED",
+      "field_answerability": {
+        "operation_id": "KNOWN",
+        "process_ref": "KNOWN",
+        "requested_bytes": "KNOWN",
+        "returned_bytes": "KNOWN",
+        "scope": "KNOWN"
+      },
+      "fixture": "fixtures/smoke/write_SEM.json",
+      "fixture_bytes": 4367,
+      "fixture_sha256": "c23cbef10936a6bfefc559617d395fcfa897654c2198fa8350a40c1dcb021054",
+      "id": "write_SEM",
+      "question": "write",
+      "representation": "SEM"
+    },
+    {
+      "expected_contract_conformant": true,
+      "expected_disposition": "OPEN",
+      "expected_finding": {
+        "citations": {
+          "assertion_origins": [
+            "SCOPE"
+          ],
+          "collector_write_witnesses": [
+            "C02"
+          ]
+        },
+        "claims": {
+          "assertion_origins": 0,
+          "collector_write_witnesses": 1
+        },
+        "question": "corroboration",
+        "schema": "efs-finding/2",
+        "status": "ANSWER",
+        "unresolved": {}
+      },
+      "expected_saved_findings": 1,
+      "expected_terminal": "COMPLETED",
+      "field_answerability": {
+        "assertion_origins": "KNOWN",
+        "collector_write_witnesses": "KNOWN"
+      },
+      "fixture": "fixtures/smoke/corroboration_RAW.json",
+      "fixture_bytes": 3759,
+      "fixture_sha256": "2ac80de30b807a319cd757519d61038b4522085e7207b55cc47e9f7d75617fb6",
+      "id": "corroboration_RAW",
+      "question": "corroboration",
+      "representation": "RAW"
+    },
+    {
+      "expected_contract_conformant": true,
+      "expected_disposition": "OPEN",
+      "expected_finding": {
+        "citations": {
+          "assertion_origins": [
+            "SCOPE"
+          ],
+          "collector_write_witnesses": [
+            "C02"
+          ]
+        },
+        "claims": {
+          "assertion_origins": 0,
+          "collector_write_witnesses": 1
+        },
+        "question": "corroboration",
+        "schema": "efs-finding/2",
+        "status": "ANSWER",
+        "unresolved": {}
+      },
+      "expected_saved_findings": 1,
+      "expected_terminal": "COMPLETED",
+      "field_answerability": {
+        "assertion_origins": "KNOWN",
+        "collector_write_witnesses": "KNOWN"
+      },
+      "fixture": "fixtures/smoke/corroboration_CANON.json",
+      "fixture_bytes": 3761,
+      "fixture_sha256": "6e423398a606dcd5465dc595ce952fc27dad9768eb38b6dbf1f141c1e6d1ec76",
+      "id": "corroboration_CANON",
+      "question": "corroboration",
+      "representation": "CANON"
+    },
+    {
+      "expected_contract_conformant": true,
+      "expected_disposition": "OPEN",
+      "expected_finding": {
+        "citations": {
+          "assertion_origins": [
+            "SCOPE"
+          ],
+          "collector_write_witnesses": [
+            "C02"
+          ]
+        },
+        "claims": {
+          "assertion_origins": 0,
+          "collector_write_witnesses": 1
+        },
+        "question": "corroboration",
+        "schema": "efs-finding/2",
+        "status": "ANSWER",
+        "unresolved": {}
+      },
+      "expected_saved_findings": 1,
+      "expected_terminal": "COMPLETED",
+      "field_answerability": {
+        "assertion_origins": "KNOWN",
+        "collector_write_witnesses": "KNOWN"
+      },
+      "fixture": "fixtures/smoke/corroboration_SEM.json",
+      "fixture_bytes": 3759,
+      "fixture_sha256": "ae6ac13a165592ff4476e289d94038cc36d8794052eb1497bcdc603852464ce6",
+      "id": "corroboration_SEM",
+      "question": "corroboration",
+      "representation": "SEM"
+    },
+    {
+      "expected_contract_conformant": true,
+      "expected_disposition": "OPEN",
+      "expected_finding": {
+        "citations": {
+          "recorded_user_agent": [
+            "C01"
+          ]
+        },
+        "claims": {
+          "recorded_user_agent": "Client/2"
+        },
+        "question": "carrier_literal",
+        "schema": "efs-finding/2",
+        "status": "ANSWER",
+        "unresolved": {}
+      },
+      "expected_saved_findings": 1,
+      "expected_terminal": "COMPLETED",
+      "field_answerability": {
+        "recorded_user_agent": "KNOWN"
+      },
+      "fixture": "fixtures/smoke/carrier_literal_RAW.json",
+      "fixture_bytes": 3495,
+      "fixture_sha256": "f83f47d8556fe09e2e4b7b481c3ed7ac1f2f64f43bb75eb8fd3431a1868f7398",
+      "id": "carrier_literal_RAW",
+      "question": "carrier_literal",
+      "representation": "RAW"
+    },
+    {
+      "expected_contract_conformant": true,
+      "expected_disposition": "OPEN",
+      "expected_finding": {
+        "citations": {
+          "recorded_user_agent": [
+            "C01"
+          ]
+        },
+        "claims": {
+          "recorded_user_agent": "Client/2"
+        },
+        "question": "carrier_literal",
+        "schema": "efs-finding/2",
+        "status": "ANSWER",
+        "unresolved": {}
+      },
+      "expected_saved_findings": 1,
+      "expected_terminal": "COMPLETED",
+      "field_answerability": {
+        "recorded_user_agent": "KNOWN"
+      },
+      "fixture": "fixtures/smoke/carrier_literal_CANON.json",
+      "fixture_bytes": 3497,
+      "fixture_sha256": "abb0723618838a4cb8e83edc77597c65ceb54f96a7ccb2fb6aa4d97eed969cbc",
+      "id": "carrier_literal_CANON",
+      "question": "carrier_literal",
+      "representation": "CANON"
+    },
+    {
+      "expected_contract_conformant": true,
+      "expected_disposition": "OPEN",
+      "expected_finding": {
+        "citations": {},
+        "claims": {},
+        "question": "carrier_literal",
+        "schema": "efs-finding/2",
+        "status": "UNKNOWN",
+        "unresolved": {
+          "recorded_user_agent": "REMOVED_BY_POLICY"
+        }
+      },
+      "expected_saved_findings": 1,
+      "expected_terminal": "COMPLETED",
+      "field_answerability": {
+        "recorded_user_agent": "REMOVED_BY_POLICY"
+      },
+      "fixture": "fixtures/smoke/carrier_literal_SEM.json",
+      "fixture_bytes": 3385,
+      "fixture_sha256": "f26836156ee7c4f89e0165f37f02935b7f60ed7a5c624b162a52244dbe54fb6c",
+      "id": "carrier_literal_SEM",
+      "question": "carrier_literal",
+      "representation": "SEM"
+    }
+  ],
+  "count_requests": 0,
+  "credential_reader_present": false,
+  "enabled": false,
+  "endpoint": "https://api.openai.com/v1/responses",
+  "fixture_location_prefix": "baseline_009/candidate/",
+  "historical_reservation": "23.28 HELD",
+  "inherited_smoke_manifest_sha256": "a395fc1f181fb77ee1b61cff79a9b0d28668a27b8093cce7ed7c2652a04631b0",
+  "initial_mock_disposition": "OPEN",
+  "live_authorization_path_present": false,
+  "live_readiness": "BLOCKED_PENDING_TARGET_VERIFICATION_ACCOUNT_REVIEW_AND_SEPARATE_AUTHORIZATION",
+  "max_48_attempts_reservation_usd": "10.234368",
+  "model": "gpt-5.4-mini-2026-03-17",
+  "network_transport_enabled": false,
+  "network_transport_present": true,
+  "offline_worker_rehearsal_available": true,
+  "proposed_cap_usd": "11.00",
+  "provider_request_count_this_package": 0,
+  "replacement_calls": 0,
+  "reservation_per_attempt_usd": "0.213216",
+  "reservations_released": false,
+  "retries": 0,
+  "schema": "efs-bridge-disabled-interoperability-proposal/1",
+  "scope": "PROSPECTIVE_INTEROPERABILITY_ONLY_NOT_SECURITY_EFFICACY",
+  "transport_implementation": "ISOLATED_SINGLE_HTTPS_WORKER_DISABLED",
+  "unresolved_historical_usage": [
+    "004"
+  ],
+  "v001_owner_receipt_sha256": "f4390d825ee356183195da49eb60f1febbd4cb3a70b122e5887fff456ea80394",
+  "warmups": 0
+}

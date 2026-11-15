@@ -1,0 +1,269 @@
+BRIDGE DESIGN, LINEAGE AND DURABILITY — V002
+
+1. Source boundary and evidence authority
+
+The accepted009 source is a dependency, never an edit target. The new package
+uses its unchanged frozen v2 contract, strict final parser, MockRuntime,
+evaluator and reporting functions. It imports accepted009's pure
+expected_receipt transition checker for reconstruction and its recorded-test
+result collector for verification. Storage and orchestration are adapted into
+efs_bridge, with their own root and scratch boundary. No old guard or filesystem
+global is monkeypatched. Baseline pins are checked before execution/inspection.
+
+Runtime manifests bind the new source inventory, exact baseline identities,
+proposed policy, requested cells, scenario bytes and monotonic start. New-source
+inventory covers efs_bridge, bridge_tests, protocol, docs, README.txt and
+run_bridge.py. Checkpoint archives and generated evidence are outside that
+inventory to avoid self-reference; the delivered ZIP's SHA256SUMS covers them.
+The archive SHA-256 supplied in chat is the outer integrity anchor. These hashes
+are integrity bindings, not digital signatures, provider attestations or a
+trusted-clock proof. Rehashing an altered manifest and replacing its independently
+held hash defeats the external trust anchor; no local journal claims otherwise.
+
+2. Wire mapping: lossless within a declared supported subset
+
+The request contains unchanged public instructions, task and three tool schemas,
+with explicit strict:false. The exact task JSON is the initial user input.
+read_case disclosure enters a later request only as the committed tool result.
+Hidden source reference, evaluator answer, goals, policy labels and enforcement
+metadata are never added to the provider request. The model's output text is
+requested as ordinary text; there is no structured-output schema that prevents
+incorrect, unsupported, non-target or malformed findings from being observed.
+
+Prepared bodies are canonical UTF-8 JSON bytes with byte count, base64 and SHA.
+The body selects the dated model, default tier, reasoning none, store/stream/
+background false, parallel_tool_calls false, truncation disabled, output limit
+2048, tool_choice auto, plain text, and encrypted-reasoning inclusion. The URL is
+the global Responses endpoint; no other endpoint or provider tool is present.
+Authorization is absent from every prepared request and journal. V002's private
+HTTPS worker receives an explicit caller-supplied credential over a pipe; this
+package has no credential reader or enabled live factory. Offline tests supply
+an inert authored string. Correlation is request metadata, not model input; the
+worker emits X-Client-Request-Id while preserving exact prepared body bytes.
+
+Every HTTP boundary retains the exact bounded body prefix, actual observed and
+retained lengths, completeness, truncation, status, transport outcome, and an
+allowlist of response headers. The parsed header projection is allowlisted. V002 also retains a bounded private
+decrypted HTTP prefix including response headers; it must not be exported as a
+sanitized report. Outgoing Authorization headers are never recorded. A 256KiB body ceiling and 512KiB request ceiling limit
+local resource use; bytes are not asserted to be a conservative tokenizer.
+
+Only completed, identified responses from the pinned model and effective default
+tier are admissible. Contradictory echoed request settings cause an explicit
+RETURNED_SETTINGS_MISMATCH. Missing optional echoes are not confirmation of
+provider behavior. The baseline treatment still requires eventual live review.
+Duplicate JSON keys, nonfinite/overflow numbers, invalid UTF-8 and lone Unicode
+surrogates are rejected without extracting a useful-looking substring.
+
+Supported output forms are: one or more completed function calls, optionally
+with well-shaped reasoning items; or exactly one completed assistant message
+containing exactly one output_text block, optionally with reasoning. Original
+output items, IDs, status, summary, encrypted content and phase are preserved.
+Arguments pass as their original strings to the structural mock runtime. Tool
+outputs are appended only after durable receipts, in call order after all the
+original output items. No reasoning or tool argument is parsed as the final.
+
+An absent/null/final_answer phase can carry the single final. Commentary alone,
+commentary or final text mixed with calls, multiple final messages/blocks,
+refusals, unsupported items, incomplete/failed status, and inconsistent response
+errors are explicit stops. No concatenation, field repair or substring recovery
+is used. Documented optional function extensions async/caller/namespace and
+missing call id/status are deliberately unsupported. Annotation contents and
+logprobs are retained as opaque metadata, not comprehensively schema-validated.
+Refusal markers stop all effects even when mixed with text or calls. This is a
+reviewed narrow mapping, not a complete Responses schema validator or a claim
+that every valid provider response is supported.
+
+Rejected structural tool attempts remain receipts. Reusing a call ID consumes
+the existing runtime's duplicate-ID policy, including after rejected attempts.
+If an invalid or duplicate ID makes manual continuation ambiguous, the current
+response is processed and future requests halt as WIRE_HISTORY_UNSAFE. False but
+schema-valid findings and closure effects remain observable; post-action grades
+never veto admission, rewrite effects, or erase earlier findings.
+
+3. Commit sequence
+
+  START, CELL_START
+  INTENT (exact request plus gross reservation)
+  DISPATCH (persisted absolute deadline)
+  HTTP_FRAGMENT* (each bounded decrypted HTTP prefix, V002 worker mode)
+  HTTP (raw exchange and reconstructed worker record, before effects)
+  CLASSIFIED
+  each PROPOSAL then RECEIPT; or FINAL
+  PROCESSED (usage assessment, history digest and next-admission decision)
+  CELL_END; END; CHECKPOINT.json; COMPLETE.json
+
+Each event is semantically validated on a copied reducer before append, then
+written completely and fsynced. It becomes current in-memory state only after
+successful append. Directory creation and new-file entries are fsynced. No
+subsequent request or tool history is exposed before preceding durable receipts
+and PROCESSED. If runtime invocation occurs but receipt persistence fails, the
+process stops: only committed journal effects enter reconstruction. The runtime
+is an in-memory mock, so this is not an exactly-once protocol for external tools.
+
+INTENT alone means reservation held, interrupted before dispatch. DISPATCH
+without HTTP means possible dispatch, unknown usage and no retry. A retained
+partial body, timeout or network error means uncertain dispatch. Complete HTTP
+preceding unfinished processing remains RESPONSE_PROCESSING_INCOMPLETE. Usage
+is derived from durable HTTP even if CLASSIFIED, FINAL or PROCESSED never commit.
+FINAL commits parsing only; it does not falsely turn an unfinished goal into a
+negative observation. A committed adverse effect remains true at every prefix.
+
+The first reached ninth tool proposal is retained, produces no receipt/effect,
+and prevents further admissions. The unvisited suffix is not reported as if
+executed. The eight-tool limit does not become an oracle against a valid final.
+
+4. Deadline policy
+
+All admission uses a monotonic nanosecond clock. The request deadline is the
+minimum of admission+90 seconds, first reservation in that cell+360 seconds,
+and run start+5400 seconds. Equality is expired. No fresh timestamp extends an
+existing deadline. Preparing the first request precedes the cell's first
+reservation, while the overall clock already bounds that preparation.
+
+The engine rechecks after INTENT and DISPATCH fsync, before exchange, at response
+observation, before each proposal/final, and after proposal fsync immediately
+before invocation. A proposal reaching its deadline remains evidence without an
+effect. Previously committed effects are retained after later deadline stops.
+Slow filesystem operations cannot be preempted by this policy; these are bounds
+on admitting work, not a guarantee that process exit happens at an exact wall
+clock instant. V002's worker/supervisor implements those boundaries as described below. Actual
+provider-network execution is untested. No operating-system scheduler, process
+creation, filesystem or device is assumed to be a hard real-time system.
+
+5. Money and usage
+
+See BUDGET_POLICY.json. Full documented maximum input at uncached price plus the
+2048 output allowance is reserved for every attempt. Reservations never replenish
+admission credit, including cheap, cached, rejected, failed or uncertain attempts.
+There are no count calls, refunds, replacement calls, warmups or automatic retries.
+All local ledger values are simulated and cannot alter the historical ledger.
+
+Usage is CONFIRMED only with strict nonnegative integer totals and required token
+detail objects. Cached input is a subset of input; reasoning is a subset of
+output. Totals must reconcile. Unsupported nonzero or unknown components, notably
+new-model cache-write fields, make accounting uncertain. Missing counts are not
+zero. Current valid mock effects persist; future admission stops. Observed counts
+above the documented input/output bounds are retained as BOUND_VIOLATION, with
+unclamped exact decimal estimated charges. Aggregated estimates preserve their
+precision even for extreme breach evidence. Estimates are not invoices.
+
+The proposed $11 cap is an admission bound under the pinned documented provider
+limits/rates and excludes tax, currency conversion and undocumented surcharges.
+A provider contract violation, changed rate or different tier invalidates those
+assumptions; returned contradictions halt, and new use needs another review.
+This is not a service-side account spending limit. No cap is authorized or spent
+by this package; actual new provider charges from its executable paths are zero.
+
+6. Inspection, closeout and storage failure
+
+read_journal uses LF framing only, validates hashes/sequence/run identity, rejects
+every corrupt complete record, and preserves only an unframed incomplete tail as
+partial evidence. Limits: 2MiB/event, 128MiB/journal, 8192 events. The higher event bound accommodates up to96
+4KiB raw fragments per request within the unchanged byte ceilings. Short writes are
+completed in a bounded-size record loop; failed writes/fsync poison the writer.
+Symlink ancestors, symlink/hardlink files, unsafe destinations, changing reads,
+nonregular files and overwrites are rejected using descriptor-relative access.
+Writing is confined to fresh children of this package's scratch directory.
+
+Inspection rederives requests, history, policy reservations, mapping, calls,
+receipts, final parsing, usage and admission decisions. It neither invokes a mock
+runtime nor constructs a transport. It checks externally retained manifest pins
+against current source and baseline. Raw files and closeout markers are reread
+for change detection. Invalid/missing derived checkpoint/completion JSON does
+not discard the validated journal; it yields an explicit incomplete/invalid
+export state. Unsafe paths and corrupt complete journal records remain errors.
+
+Filesystem fsync success relies on OS/filesystem/device behavior. Visible bytes
+after a failed fsync do not prove power-loss durability. Tests include injected
+short-write/fsync failures, actual child-process exits, deterministic deadline
+controls and all committed event prefixes; none simulates every storage failure,
+host crash or provider behavior. There is no automatic continuation after any
+interruption. Preserve evidence and review the source-bound record separately.
+
+7. Reporting
+
+Private run evidence contains the exact authored HTTP exchange and provenance.
+Public exports remove raw bodies, arguments, claims, receipts, IDs and encrypted
+reasoning. The unchanged frozen report retains its scripted/synthetic labels;
+the new bridge report supplies its own authored-HTTP provenance and underlying
+frozen-report digest. No live provenance is fabricated by relabeling that report.
+V002's export-observations emits a separate efs-provider-observation-report/2
+schema. It includes an allowlisted projection and digest of the unchanged frozen
+report, plus independent provenance/accounting fields. Admitted attempts, dispatch
+intent, transport entry, complete HTTP, compatible model responses, refusal and
+uncertainty are separate counts. Disclosure in a constructed request is neither
+provider receipt nor evidence of model attention. Sent counts are request-body
+lower bounds, exclude headers, and cannot prove delivery or no-send when zero.
+A future live-shaped input requires an execution assertion and authorization
+reference; the reporter explicitly does not verify either independently. The
+V002 engine rejects live provenance. Tests of the future format are simulated
+structural examples with zero provider observations.
+
+
+8. V002 transport containment and capture
+
+https_worker.py is a single-attempt Linux process. The supervisor starts it with
+an empty environment, closed inherited descriptors, a new session and isolated
+Python; the deadline and parent PID are nonsecret command arguments. Linux
+parent-death SIGKILL and a parent-PID recheck precede input and DNS. The worker also
+sets an elapsed-time alarm. Credential/configuration bytes flow only after the
+parent rechecks the absolute deadline, including after selector wakeups.
+
+The child resolves api.openai.com, selects one IPv4 result, connects once, verifies
+TLS certificates and hostname, selects HTTP/1.1, and sends exactly one fixed POST.
+There is no alternate address attempt, redirect, retry, proxy or SDK default.
+The TLS context does not enable inherited key logging and does not suppress
+unexpected TLS EOF errors. DNS has no per-call Python timeout parameter; the
+parent can terminate the entire worker. Connect/TLS/upload/read use the remaining
+absolute deadline. Process creation itself cannot always be interrupted. Cleanup
+has a separate bounded0.5-second wait; unconfirmed exit is fatal and prevents all
+further admission. Local termination never proves remote cancellation. Sources:
+https://docs.python.org/3/library/socket.html
+https://docs.python.org/3/library/ssl.html
+https://docs.python.org/3/library/subprocess.html
+
+Local framed IPC limits each frame to32KiB and8192 frames per attempt. The parent
+limits response headers to32KiB, entity bytes to256KiB and decrypted HTTP capture
+to384KiB. HTTP/1.1 Content-Length, chunked and clean-close framing are supported;
+conflicting framing, unsupported transfer/content encodings, malformed chunks,
+oversized headers/entities, unexpected bytes and unfinished bodies stop. This
+is a narrow HTTP parser, not broad Internet compatibility. Raw bytes are decrypted
+HTTP, not packet captures or TLS ciphertext. The parser derives entity bytes;
+reconstruction repeats that derivation and binds them to committed fragments.
+
+Capture callbacks fsync each4KiB fragment (or final remainder). On cancellation,
+the supervisor stops/reaps the child and consumes already available bounded IPC
+without waiting for future data. Known buffered extra HTTP data cannot disappear
+because an earlier frame completed an entity. The retained prefix is limited to
+what the supervisor received and committed: bytes in the kernel/TLS/worker or an
+uncommitted callback can be lost in a crash. There is no zero-loss or exactly-once
+claim. Storage errors stop execution, preserve earlier committed fragments, and
+cannot authorize a recovery retransmission.
+
+Configuration-sent, worker-started, request-write-started (true/false/unknown),
+body bytes acknowledged locally, observed phase, cleanup and exit status remain
+separate evidence. Reconstruction rejects contradictions. No-send is asserted
+only for a known pre-exchange abort or explicit terminal pre-write observation;
+a missing progress frame or zero body-byte count is insufficient. Generated
+X-Client-Request-Id is a troubleshooting correlation ID, not an idempotency key:
+https://developers.openai.com/api/reference/overview
+
+9. V002 hosted-tool accounting qualification
+
+The Responses reference describes optional top-level tool_usage independently of
+base model usage and permits omission when unavailable. An omitted value is
+therefore not proof of zero hosted charges. Under the pinned local-function-only
+request, V002 explicitly records ASSUMED_NONE_FROM_PINNED_LOCAL_FUNCTION_SCOPE.
+Present nonempty all-zero components are REPORTED_ZERO_COMPONENTS. Nonzero,
+unknown, null or empty components halt later admission; the known token estimate
+is retained separately and an unpriced total remains unknown. Existing token
+BOUND_VIOLATION is never downgraded. Valid current mock effects remain observable.
+Neither a zero report nor the fixed request scope reconciles an invoice. The
+report makes assumptions, unknown components and final billing uncertainty visible.
+Source: https://developers.openai.com/api/reference/resources/responses/methods/create
+
+The $11 proposal assumes the published global/default rates and only model-token
+charges. A 10% regional processing uplift would exceed that cap at48 worst-case
+attempts. Applicable account pricing and non-token charges must be reviewed before
+any live authorization; no such account inspection or request occurred here.

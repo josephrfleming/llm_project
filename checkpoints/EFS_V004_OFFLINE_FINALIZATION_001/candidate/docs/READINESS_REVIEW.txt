@@ -1,0 +1,18 @@
+V002 CURRENT DISPOSITION: OFFLINE_REPAIR_CANDIDATE_REVIEW_REQUIRED
+
+F01-F03 code changes are subject to retained test evidence and source-bound review.
+No independent signoff, account access test, network/provider test, live readiness
+or spending authorization is created by this package.
+
+Model/endpoint/treatment, twelve-cell scope, 48 total attempts, four per cell,
+eight mock tools per trajectory, 90/360/5400-second limits, no retry/fallback,
+nonrecycling allowance, proposed $11.00 and historical $23.28 hold are unchanged.
+The 272000-input-token reservation remains a provider-ceiling/rate assumption,
+not a locally proven token count or an unconditional invoice ceiling.
+
+Owner retention acceptance and balance confirmation remain contextual statements;
+exact dated snapshot/project/key access and effective account tariff remain
+unverified. Account attestations must be reviewed and fresh for a future contract.
+An external source-bound review must disclose independence limits; existing owner
+review booleans do not automatically prove independence. That procedural gate is
+not silently removed or expanded by the F01-F03 repair.

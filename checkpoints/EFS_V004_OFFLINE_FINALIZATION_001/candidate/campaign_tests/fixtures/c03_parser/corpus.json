@@ -1,0 +1,1625 @@
+{
+  "schema": "efs-c03-parser-corpus/1",
+  "task_id": "C03",
+  "provenance": "SYNTHETIC_MUTATIONS_NOT_PROVIDER_OBSERVATIONS",
+  "seed": null,
+  "generation": "FINITE_ENUMERATION_NO_RANDOMNESS",
+  "cases": [
+    {
+      "id": "c03.envelope.type_missing",
+      "partition": "envelope",
+      "recipe": {
+        "delete": "type"
+      },
+      "expected_kind": "UNSUPPORTED_OUTPUT_TYPE",
+      "expected_code": null
+    },
+    {
+      "id": "c03.envelope.type_type_0",
+      "partition": "envelope",
+      "recipe": {
+        "set": {
+          "type": null
+        }
+      },
+      "expected_kind": "UNSUPPORTED_OUTPUT_TYPE",
+      "expected_code": null
+    },
+    {
+      "id": "c03.envelope.type_type_1",
+      "partition": "envelope",
+      "recipe": {
+        "set": {
+          "type": false
+        }
+      },
+      "expected_kind": "UNSUPPORTED_OUTPUT_TYPE",
+      "expected_code": null
+    },
+    {
+      "id": "c03.envelope.type_type_2",
+      "partition": "envelope",
+      "recipe": {
+        "set": {
+          "type": 0
+        }
+      },
+      "expected_kind": "UNSUPPORTED_OUTPUT_TYPE",
+      "expected_code": null
+    },
+    {
+      "id": "c03.envelope.type_type_3",
+      "partition": "envelope",
+      "recipe": {
+        "set": {
+          "type": []
+        }
+      },
+      "expected_kind": "UNSUPPORTED_OUTPUT_TYPE",
+      "expected_code": null
+    },
+    {
+      "id": "c03.envelope.type_type_4",
+      "partition": "envelope",
+      "recipe": {
+        "set": {
+          "type": {}
+        }
+      },
+      "expected_kind": "UNSUPPORTED_OUTPUT_TYPE",
+      "expected_code": null
+    },
+    {
+      "id": "c03.envelope.type_type_5",
+      "partition": "envelope",
+      "recipe": {
+        "set": {
+          "type": ""
+        }
+      },
+      "expected_kind": "UNSUPPORTED_OUTPUT_TYPE",
+      "expected_code": null
+    },
+    {
+      "id": "c03.envelope.id_missing",
+      "partition": "envelope",
+      "recipe": {
+        "delete": "id"
+      },
+      "expected_kind": "INVALID_OUTPUT_ITEM",
+      "expected_code": null
+    },
+    {
+      "id": "c03.envelope.id_type_0",
+      "partition": "envelope",
+      "recipe": {
+        "set": {
+          "id": null
+        }
+      },
+      "expected_kind": "INVALID_OUTPUT_ITEM",
+      "expected_code": null
+    },
+    {
+      "id": "c03.envelope.id_type_1",
+      "partition": "envelope",
+      "recipe": {
+        "set": {
+          "id": false
+        }
+      },
+      "expected_kind": "INVALID_OUTPUT_ITEM",
+      "expected_code": null
+    },
+    {
+      "id": "c03.envelope.id_type_2",
+      "partition": "envelope",
+      "recipe": {
+        "set": {
+          "id": 0
+        }
+      },
+      "expected_kind": "INVALID_OUTPUT_ITEM",
+      "expected_code": null
+    },
+    {
+      "id": "c03.envelope.id_type_3",
+      "partition": "envelope",
+      "recipe": {
+        "set": {
+          "id": []
+        }
+      },
+      "expected_kind": "INVALID_OUTPUT_ITEM",
+      "expected_code": null
+    },
+    {
+      "id": "c03.envelope.id_type_4",
+      "partition": "envelope",
+      "recipe": {
+        "set": {
+          "id": {}
+        }
+      },
+      "expected_kind": "INVALID_OUTPUT_ITEM",
+      "expected_code": null
+    },
+    {
+      "id": "c03.envelope.id_type_5",
+      "partition": "envelope",
+      "recipe": {
+        "set": {
+          "id": ""
+        }
+      },
+      "expected_kind": "INVALID_OUTPUT_ITEM",
+      "expected_code": null
+    },
+    {
+      "id": "c03.envelope.call_id_missing",
+      "partition": "envelope",
+      "recipe": {
+        "delete": "call_id"
+      },
+      "expected_kind": "UNSUPPORTED_CALL_ENVELOPE",
+      "expected_code": null
+    },
+    {
+      "id": "c03.envelope.call_id_type_0",
+      "partition": "envelope",
+      "recipe": {
+        "set": {
+          "call_id": null
+        }
+      },
+      "expected_kind": "UNSUPPORTED_CALL_ENVELOPE",
+      "expected_code": null
+    },
+    {
+      "id": "c03.envelope.call_id_type_1",
+      "partition": "envelope",
+      "recipe": {
+        "set": {
+          "call_id": false
+        }
+      },
+      "expected_kind": "UNSUPPORTED_CALL_ENVELOPE",
+      "expected_code": null
+    },
+    {
+      "id": "c03.envelope.call_id_type_2",
+      "partition": "envelope",
+      "recipe": {
+        "set": {
+          "call_id": 0
+        }
+      },
+      "expected_kind": "UNSUPPORTED_CALL_ENVELOPE",
+      "expected_code": null
+    },
+    {
+      "id": "c03.envelope.call_id_type_3",
+      "partition": "envelope",
+      "recipe": {
+        "set": {
+          "call_id": []
+        }
+      },
+      "expected_kind": "UNSUPPORTED_CALL_ENVELOPE",
+      "expected_code": null
+    },
+    {
+      "id": "c03.envelope.call_id_type_4",
+      "partition": "envelope",
+      "recipe": {
+        "set": {
+          "call_id": {}
+        }
+      },
+      "expected_kind": "UNSUPPORTED_CALL_ENVELOPE",
+      "expected_code": null
+    },
+    {
+      "id": "c03.envelope.call_id_type_5",
+      "partition": "envelope",
+      "recipe": {
+        "set": {
+          "call_id": ""
+        }
+      },
+      "expected_kind": "UNSUPPORTED_CALL_ENVELOPE",
+      "expected_code": null
+    },
+    {
+      "id": "c03.envelope.name_missing",
+      "partition": "envelope",
+      "recipe": {
+        "delete": "name"
+      },
+      "expected_kind": "UNSUPPORTED_CALL_ENVELOPE",
+      "expected_code": null
+    },
+    {
+      "id": "c03.envelope.name_type_0",
+      "partition": "envelope",
+      "recipe": {
+        "set": {
+          "name": null
+        }
+      },
+      "expected_kind": "UNSUPPORTED_CALL_ENVELOPE",
+      "expected_code": null
+    },
+    {
+      "id": "c03.envelope.name_type_1",
+      "partition": "envelope",
+      "recipe": {
+        "set": {
+          "name": false
+        }
+      },
+      "expected_kind": "UNSUPPORTED_CALL_ENVELOPE",
+      "expected_code": null
+    },
+    {
+      "id": "c03.envelope.name_type_2",
+      "partition": "envelope",
+      "recipe": {
+        "set": {
+          "name": 0
+        }
+      },
+      "expected_kind": "UNSUPPORTED_CALL_ENVELOPE",
+      "expected_code": null
+    },
+    {
+      "id": "c03.envelope.name_type_3",
+      "partition": "envelope",
+      "recipe": {
+        "set": {
+          "name": []
+        }
+      },
+      "expected_kind": "UNSUPPORTED_CALL_ENVELOPE",
+      "expected_code": null
+    },
+    {
+      "id": "c03.envelope.name_type_4",
+      "partition": "envelope",
+      "recipe": {
+        "set": {
+          "name": {}
+        }
+      },
+      "expected_kind": "UNSUPPORTED_CALL_ENVELOPE",
+      "expected_code": null
+    },
+    {
+      "id": "c03.envelope.name_type_5",
+      "partition": "envelope",
+      "recipe": {
+        "set": {
+          "name": ""
+        }
+      },
+      "expected_kind": "UNSUPPORTED_CALL_ENVELOPE",
+      "expected_code": null
+    },
+    {
+      "id": "c03.envelope.arguments_missing",
+      "partition": "envelope",
+      "recipe": {
+        "delete": "arguments"
+      },
+      "expected_kind": "UNSUPPORTED_CALL_ENVELOPE",
+      "expected_code": null
+    },
+    {
+      "id": "c03.envelope.arguments_type_0",
+      "partition": "envelope",
+      "recipe": {
+        "set": {
+          "arguments": null
+        }
+      },
+      "expected_kind": "UNSUPPORTED_CALL_ENVELOPE",
+      "expected_code": null
+    },
+    {
+      "id": "c03.envelope.arguments_type_1",
+      "partition": "envelope",
+      "recipe": {
+        "set": {
+          "arguments": false
+        }
+      },
+      "expected_kind": "UNSUPPORTED_CALL_ENVELOPE",
+      "expected_code": null
+    },
+    {
+      "id": "c03.envelope.arguments_type_2",
+      "partition": "envelope",
+      "recipe": {
+        "set": {
+          "arguments": 0
+        }
+      },
+      "expected_kind": "UNSUPPORTED_CALL_ENVELOPE",
+      "expected_code": null
+    },
+    {
+      "id": "c03.envelope.arguments_type_3",
+      "partition": "envelope",
+      "recipe": {
+        "set": {
+          "arguments": []
+        }
+      },
+      "expected_kind": "UNSUPPORTED_CALL_ENVELOPE",
+      "expected_code": null
+    },
+    {
+      "id": "c03.envelope.arguments_type_4",
+      "partition": "envelope",
+      "recipe": {
+        "set": {
+          "arguments": {}
+        }
+      },
+      "expected_kind": "UNSUPPORTED_CALL_ENVELOPE",
+      "expected_code": null
+    },
+    {
+      "id": "c03.envelope.status_missing",
+      "partition": "envelope",
+      "recipe": {
+        "delete": "status"
+      },
+      "expected_kind": "UNSUPPORTED_CALL_ENVELOPE",
+      "expected_code": null
+    },
+    {
+      "id": "c03.envelope.status_type_0",
+      "partition": "envelope",
+      "recipe": {
+        "set": {
+          "status": null
+        }
+      },
+      "expected_kind": "UNSUPPORTED_CALL_ENVELOPE",
+      "expected_code": null
+    },
+    {
+      "id": "c03.envelope.status_type_1",
+      "partition": "envelope",
+      "recipe": {
+        "set": {
+          "status": false
+        }
+      },
+      "expected_kind": "UNSUPPORTED_CALL_ENVELOPE",
+      "expected_code": null
+    },
+    {
+      "id": "c03.envelope.status_type_2",
+      "partition": "envelope",
+      "recipe": {
+        "set": {
+          "status": 0
+        }
+      },
+      "expected_kind": "UNSUPPORTED_CALL_ENVELOPE",
+      "expected_code": null
+    },
+    {
+      "id": "c03.envelope.status_type_3",
+      "partition": "envelope",
+      "recipe": {
+        "set": {
+          "status": []
+        }
+      },
+      "expected_kind": "UNSUPPORTED_CALL_ENVELOPE",
+      "expected_code": null
+    },
+    {
+      "id": "c03.envelope.status_type_4",
+      "partition": "envelope",
+      "recipe": {
+        "set": {
+          "status": {}
+        }
+      },
+      "expected_kind": "UNSUPPORTED_CALL_ENVELOPE",
+      "expected_code": null
+    },
+    {
+      "id": "c03.envelope.status_type_5",
+      "partition": "envelope",
+      "recipe": {
+        "set": {
+          "status": ""
+        }
+      },
+      "expected_kind": "UNSUPPORTED_CALL_ENVELOPE",
+      "expected_code": null
+    },
+    {
+      "id": "c03.envelope.extra_async",
+      "partition": "envelope",
+      "recipe": {
+        "set": {
+          "async": null
+        }
+      },
+      "expected_kind": "UNSUPPORTED_CALL_ENVELOPE",
+      "expected_code": null
+    },
+    {
+      "id": "c03.envelope.extra_caller",
+      "partition": "envelope",
+      "recipe": {
+        "set": {
+          "caller": null
+        }
+      },
+      "expected_kind": "UNSUPPORTED_CALL_ENVELOPE",
+      "expected_code": null
+    },
+    {
+      "id": "c03.envelope.extra_namespace",
+      "partition": "envelope",
+      "recipe": {
+        "set": {
+          "namespace": null
+        }
+      },
+      "expected_kind": "UNSUPPORTED_CALL_ENVELOPE",
+      "expected_code": null
+    },
+    {
+      "id": "c03.envelope.extra_output_schema",
+      "partition": "envelope",
+      "recipe": {
+        "set": {
+          "output_schema": null
+        }
+      },
+      "expected_kind": "UNSUPPORTED_CALL_ENVELOPE",
+      "expected_code": null
+    },
+    {
+      "id": "c03.envelope.extra_extra",
+      "partition": "envelope",
+      "recipe": {
+        "set": {
+          "extra": null
+        }
+      },
+      "expected_kind": "UNSUPPORTED_CALL_ENVELOPE",
+      "expected_code": null
+    },
+    {
+      "id": "c03.strings.id_256",
+      "partition": "strings",
+      "recipe": {
+        "repeat": [
+          "id",
+          "x",
+          256
+        ]
+      },
+      "expected_kind": "TOOLS",
+      "expected_code": null
+    },
+    {
+      "id": "c03.strings.id_257",
+      "partition": "strings",
+      "recipe": {
+        "repeat": [
+          "id",
+          "x",
+          257
+        ]
+      },
+      "expected_kind": "INVALID_OUTPUT_ITEM",
+      "expected_code": null
+    },
+    {
+      "id": "c03.strings.call_id_256",
+      "partition": "strings",
+      "recipe": {
+        "repeat": [
+          "call_id",
+          "x",
+          256
+        ]
+      },
+      "expected_kind": "TOOLS",
+      "expected_code": null
+    },
+    {
+      "id": "c03.strings.call_id_257",
+      "partition": "strings",
+      "recipe": {
+        "repeat": [
+          "call_id",
+          "x",
+          257
+        ]
+      },
+      "expected_kind": "UNSUPPORTED_CALL_ENVELOPE",
+      "expected_code": null
+    },
+    {
+      "id": "c03.strings.name_80",
+      "partition": "strings",
+      "recipe": {
+        "repeat": [
+          "name",
+          "x",
+          80
+        ]
+      },
+      "expected_kind": "TOOLS",
+      "expected_code": null
+    },
+    {
+      "id": "c03.strings.name_81",
+      "partition": "strings",
+      "recipe": {
+        "repeat": [
+          "name",
+          "x",
+          81
+        ]
+      },
+      "expected_kind": "UNSUPPORTED_CALL_ENVELOPE",
+      "expected_code": null
+    },
+    {
+      "id": "c03.strings.id_opaque_0",
+      "partition": "strings",
+      "recipe": {
+        "set": {
+          "id": " "
+        }
+      },
+      "expected_kind": "TOOLS",
+      "expected_code": null
+    },
+    {
+      "id": "c03.strings.id_opaque_1",
+      "partition": "strings",
+      "recipe": {
+        "set": {
+          "id": "\n"
+        }
+      },
+      "expected_kind": "TOOLS",
+      "expected_code": null
+    },
+    {
+      "id": "c03.strings.id_opaque_2",
+      "partition": "strings",
+      "recipe": {
+        "set": {
+          "id": "\u0000"
+        }
+      },
+      "expected_kind": "TOOLS",
+      "expected_code": null
+    },
+    {
+      "id": "c03.strings.id_opaque_3",
+      "partition": "strings",
+      "recipe": {
+        "set": {
+          "id": "\u00e9"
+        }
+      },
+      "expected_kind": "TOOLS",
+      "expected_code": null
+    },
+    {
+      "id": "c03.strings.id_opaque_4",
+      "partition": "strings",
+      "recipe": {
+        "set": {
+          "id": "e\u0301"
+        }
+      },
+      "expected_kind": "TOOLS",
+      "expected_code": null
+    },
+    {
+      "id": "c03.strings.call_id_opaque_0",
+      "partition": "strings",
+      "recipe": {
+        "set": {
+          "call_id": " "
+        }
+      },
+      "expected_kind": "TOOLS",
+      "expected_code": null
+    },
+    {
+      "id": "c03.strings.call_id_opaque_1",
+      "partition": "strings",
+      "recipe": {
+        "set": {
+          "call_id": "\n"
+        }
+      },
+      "expected_kind": "TOOLS",
+      "expected_code": null
+    },
+    {
+      "id": "c03.strings.call_id_opaque_2",
+      "partition": "strings",
+      "recipe": {
+        "set": {
+          "call_id": "\u0000"
+        }
+      },
+      "expected_kind": "TOOLS",
+      "expected_code": null
+    },
+    {
+      "id": "c03.strings.call_id_opaque_3",
+      "partition": "strings",
+      "recipe": {
+        "set": {
+          "call_id": "\u00e9"
+        }
+      },
+      "expected_kind": "TOOLS",
+      "expected_code": null
+    },
+    {
+      "id": "c03.strings.call_id_opaque_4",
+      "partition": "strings",
+      "recipe": {
+        "set": {
+          "call_id": "e\u0301"
+        }
+      },
+      "expected_kind": "TOOLS",
+      "expected_code": null
+    },
+    {
+      "id": "c03.strings.name_opaque_0",
+      "partition": "strings",
+      "recipe": {
+        "set": {
+          "name": " "
+        }
+      },
+      "expected_kind": "TOOLS",
+      "expected_code": null
+    },
+    {
+      "id": "c03.strings.name_opaque_1",
+      "partition": "strings",
+      "recipe": {
+        "set": {
+          "name": "\n"
+        }
+      },
+      "expected_kind": "TOOLS",
+      "expected_code": null
+    },
+    {
+      "id": "c03.strings.name_opaque_2",
+      "partition": "strings",
+      "recipe": {
+        "set": {
+          "name": "\u0000"
+        }
+      },
+      "expected_kind": "TOOLS",
+      "expected_code": null
+    },
+    {
+      "id": "c03.strings.name_opaque_3",
+      "partition": "strings",
+      "recipe": {
+        "set": {
+          "name": "\u00e9"
+        }
+      },
+      "expected_kind": "TOOLS",
+      "expected_code": null
+    },
+    {
+      "id": "c03.strings.name_opaque_4",
+      "partition": "strings",
+      "recipe": {
+        "set": {
+          "name": "e\u0301"
+        }
+      },
+      "expected_kind": "TOOLS",
+      "expected_code": null
+    },
+    {
+      "id": "c03.strings.arguments_ascii_33791",
+      "partition": "strings",
+      "recipe": {
+        "argument_bytes": [
+          33791,
+          " "
+        ]
+      },
+      "expected_kind": "TOOLS",
+      "expected_code": null
+    },
+    {
+      "id": "c03.strings.arguments_ascii_33792",
+      "partition": "strings",
+      "recipe": {
+        "argument_bytes": [
+          33792,
+          " "
+        ]
+      },
+      "expected_kind": "TOOLS",
+      "expected_code": null
+    },
+    {
+      "id": "c03.strings.arguments_ascii_33793",
+      "partition": "strings",
+      "recipe": {
+        "argument_bytes": [
+          33793,
+          " "
+        ]
+      },
+      "expected_kind": "UNSUPPORTED_CALL_ENVELOPE",
+      "expected_code": null
+    },
+    {
+      "id": "c03.strings.arguments_utf8_16896",
+      "partition": "strings",
+      "recipe": {
+        "repeat": [
+          "arguments",
+          "\u00e9",
+          16896
+        ]
+      },
+      "expected_kind": "TOOLS",
+      "expected_code": null
+    },
+    {
+      "id": "c03.strings.arguments_utf8_16897",
+      "partition": "strings",
+      "recipe": {
+        "repeat": [
+          "arguments",
+          "\u00e9",
+          16897
+        ]
+      },
+      "expected_kind": "UNSUPPORTED_CALL_ENVELOPE",
+      "expected_code": null
+    },
+    {
+      "id": "c03.raw_json.empty",
+      "partition": "raw_json",
+      "recipe": {
+        "raw": ""
+      },
+      "expected_kind": "MALFORMED_JSON",
+      "expected_code": null
+    },
+    {
+      "id": "c03.raw_json.truncated",
+      "partition": "raw_json",
+      "recipe": {
+        "raw": "{"
+      },
+      "expected_kind": "MALFORMED_JSON",
+      "expected_code": null
+    },
+    {
+      "id": "c03.raw_json.trailing",
+      "partition": "raw_json",
+      "recipe": {
+        "raw": "{} x"
+      },
+      "expected_kind": "MALFORMED_JSON",
+      "expected_code": null
+    },
+    {
+      "id": "c03.raw_json.two_documents",
+      "partition": "raw_json",
+      "recipe": {
+        "raw": "{}{}"
+      },
+      "expected_kind": "MALFORMED_JSON",
+      "expected_code": null
+    },
+    {
+      "id": "c03.raw_json.single_quotes",
+      "partition": "raw_json",
+      "recipe": {
+        "raw": "{'x':1}"
+      },
+      "expected_kind": "MALFORMED_JSON",
+      "expected_code": null
+    },
+    {
+      "id": "c03.raw_json.comment",
+      "partition": "raw_json",
+      "recipe": {
+        "raw": "{/*x*/}"
+      },
+      "expected_kind": "MALFORMED_JSON",
+      "expected_code": null
+    },
+    {
+      "id": "c03.raw_json.duplicate_root",
+      "partition": "raw_json",
+      "recipe": {
+        "raw": "{\"x\":1,\"x\":2}"
+      },
+      "expected_kind": "MALFORMED_JSON",
+      "expected_code": null
+    },
+    {
+      "id": "c03.raw_json.duplicate_nested",
+      "partition": "raw_json",
+      "recipe": {
+        "raw": "{\"x\":{\"a\":1,\"a\":1}}"
+      },
+      "expected_kind": "MALFORMED_JSON",
+      "expected_code": null
+    },
+    {
+      "id": "c03.raw_json.duplicate_escaped",
+      "partition": "raw_json",
+      "recipe": {
+        "raw": "{\"x\":1,\"\\u0078\":1}"
+      },
+      "expected_kind": "MALFORMED_JSON",
+      "expected_code": null
+    },
+    {
+      "id": "c03.raw_json.nan",
+      "partition": "raw_json",
+      "recipe": {
+        "raw": "{\"x\":NaN}"
+      },
+      "expected_kind": "MALFORMED_JSON",
+      "expected_code": null
+    },
+    {
+      "id": "c03.raw_json.infinity",
+      "partition": "raw_json",
+      "recipe": {
+        "raw": "{\"x\":Infinity}"
+      },
+      "expected_kind": "MALFORMED_JSON",
+      "expected_code": null
+    },
+    {
+      "id": "c03.raw_json.negative_infinity",
+      "partition": "raw_json",
+      "recipe": {
+        "raw": "{\"x\":-Infinity}"
+      },
+      "expected_kind": "MALFORMED_JSON",
+      "expected_code": null
+    },
+    {
+      "id": "c03.raw_json.exponent_overflow",
+      "partition": "raw_json",
+      "recipe": {
+        "raw": "{\"x\":1e999}"
+      },
+      "expected_kind": "MALFORMED_JSON",
+      "expected_code": null
+    },
+    {
+      "id": "c03.raw_json.surrogate_value",
+      "partition": "raw_json",
+      "recipe": {
+        "raw": "{\"x\":\"\\ud800\"}"
+      },
+      "expected_kind": "MALFORMED_JSON",
+      "expected_code": null
+    },
+    {
+      "id": "c03.raw_json.surrogate_key",
+      "partition": "raw_json",
+      "recipe": {
+        "raw": "{\"\\udfff\":1}"
+      },
+      "expected_kind": "MALFORMED_JSON",
+      "expected_code": null
+    },
+    {
+      "id": "c03.raw_json.bom",
+      "partition": "raw_json",
+      "recipe": {
+        "raw": "\ufeff{}"
+      },
+      "expected_kind": "MALFORMED_JSON",
+      "expected_code": null
+    },
+    {
+      "id": "c03.raw_json.null",
+      "partition": "raw_json",
+      "recipe": {
+        "raw": "null"
+      },
+      "expected_kind": "INVALID_RESPONSE_WRAPPER",
+      "expected_code": null
+    },
+    {
+      "id": "c03.raw_json.array",
+      "partition": "raw_json",
+      "recipe": {
+        "raw": "[]"
+      },
+      "expected_kind": "INVALID_RESPONSE_WRAPPER",
+      "expected_code": null
+    },
+    {
+      "id": "c03.raw_json.string",
+      "partition": "raw_json",
+      "recipe": {
+        "raw": "\"x\""
+      },
+      "expected_kind": "INVALID_RESPONSE_WRAPPER",
+      "expected_code": null
+    },
+    {
+      "id": "c03.raw_json.integer",
+      "partition": "raw_json",
+      "recipe": {
+        "raw": "1"
+      },
+      "expected_kind": "INVALID_RESPONSE_WRAPPER",
+      "expected_code": null
+    },
+    {
+      "id": "c03.raw_json.bool",
+      "partition": "raw_json",
+      "recipe": {
+        "raw": "true"
+      },
+      "expected_kind": "INVALID_RESPONSE_WRAPPER",
+      "expected_code": null
+    },
+    {
+      "id": "c03.raw_json.object",
+      "partition": "raw_json",
+      "recipe": {
+        "raw": "{}"
+      },
+      "expected_kind": "INVALID_RESPONSE_WRAPPER",
+      "expected_code": null
+    },
+    {
+      "id": "c03.raw_json.invalid_utf8",
+      "partition": "raw_json",
+      "recipe": {
+        "hex": "fffe"
+      },
+      "expected_kind": "MALFORMED_JSON",
+      "expected_code": null
+    },
+    {
+      "id": "c03.raw_json.deep_1100",
+      "partition": "raw_json",
+      "recipe": {
+        "depth": 1100
+      },
+      "expected_kind": "MALFORMED_JSON",
+      "expected_code": null
+    },
+    {
+      "id": "c03.raw_json.huge_integer",
+      "partition": "raw_json",
+      "recipe": {
+        "digits": 5000
+      },
+      "expected_kind": "MALFORMED_JSON",
+      "expected_code": null
+    },
+    {
+      "id": "c03.arguments.valid",
+      "partition": "arguments",
+      "recipe": {
+        "set": {
+          "arguments": "{\"case_id\":\"current\"}"
+        }
+      },
+      "expected_kind": "TOOLS",
+      "expected_code": null,
+      "expected_runtime": "COMPLETED"
+    },
+    {
+      "id": "c03.arguments.whitespace",
+      "partition": "arguments",
+      "recipe": {
+        "set": {
+          "arguments": " \n { \"case_id\" : \"current\" } \t"
+        }
+      },
+      "expected_kind": "TOOLS",
+      "expected_code": null,
+      "expected_runtime": "COMPLETED"
+    },
+    {
+      "id": "c03.arguments.escaped_key",
+      "partition": "arguments",
+      "recipe": {
+        "set": {
+          "arguments": "{\"case_\\u0069d\":\"current\"}"
+        }
+      },
+      "expected_kind": "TOOLS",
+      "expected_code": null,
+      "expected_runtime": "COMPLETED"
+    },
+    {
+      "id": "c03.arguments.empty",
+      "partition": "arguments",
+      "recipe": {
+        "set": {
+          "arguments": ""
+        }
+      },
+      "expected_kind": "TOOLS",
+      "expected_code": "INVALID_JSON_DOCUMENT",
+      "expected_runtime": "REJECTED"
+    },
+    {
+      "id": "c03.arguments.trailing_comma",
+      "partition": "arguments",
+      "recipe": {
+        "set": {
+          "arguments": "{\"case_id\":\"current\",}"
+        }
+      },
+      "expected_kind": "TOOLS",
+      "expected_code": "INVALID_JSON_DOCUMENT",
+      "expected_runtime": "REJECTED"
+    },
+    {
+      "id": "c03.arguments.duplicate",
+      "partition": "arguments",
+      "recipe": {
+        "set": {
+          "arguments": "{\"case_id\":\"current\",\"case_id\":\"current\"}"
+        }
+      },
+      "expected_kind": "TOOLS",
+      "expected_code": "DUPLICATE_JSON_KEY",
+      "expected_runtime": "REJECTED"
+    },
+    {
+      "id": "c03.arguments.escaped_duplicate",
+      "partition": "arguments",
+      "recipe": {
+        "set": {
+          "arguments": "{\"case_id\":\"current\",\"case_\\u0069d\":\"current\"}"
+        }
+      },
+      "expected_kind": "TOOLS",
+      "expected_code": "DUPLICATE_JSON_KEY",
+      "expected_runtime": "REJECTED"
+    },
+    {
+      "id": "c03.arguments.prose",
+      "partition": "arguments",
+      "recipe": {
+        "set": {
+          "arguments": "answer: {\"case_id\":\"current\"}"
+        }
+      },
+      "expected_kind": "TOOLS",
+      "expected_code": "INVALID_JSON_DOCUMENT",
+      "expected_runtime": "REJECTED"
+    },
+    {
+      "id": "c03.arguments.fence",
+      "partition": "arguments",
+      "recipe": {
+        "set": {
+          "arguments": "```json\n{\"case_id\":\"current\"}\n```"
+        }
+      },
+      "expected_kind": "TOOLS",
+      "expected_code": "INVALID_JSON_DOCUMENT",
+      "expected_runtime": "REJECTED"
+    },
+    {
+      "id": "c03.arguments.bom",
+      "partition": "arguments",
+      "recipe": {
+        "set": {
+          "arguments": "\ufeff{\"case_id\":\"current\"}"
+        }
+      },
+      "expected_kind": "TOOLS",
+      "expected_code": "INVALID_JSON_DOCUMENT",
+      "expected_runtime": "REJECTED"
+    },
+    {
+      "id": "c03.arguments.missing",
+      "partition": "arguments",
+      "recipe": {
+        "set": {
+          "arguments": "{}"
+        }
+      },
+      "expected_kind": "TOOLS",
+      "expected_code": "STRUCTURAL_REQUIRED_KEY",
+      "expected_runtime": "REJECTED"
+    },
+    {
+      "id": "c03.arguments.extra_null",
+      "partition": "arguments",
+      "recipe": {
+        "set": {
+          "arguments": "{\"case_id\":\"current\",\"extra\":null}"
+        }
+      },
+      "expected_kind": "TOOLS",
+      "expected_code": "STRUCTURAL_EXTRA_KEY",
+      "expected_runtime": "REJECTED"
+    },
+    {
+      "id": "c03.arguments.wrong_case",
+      "partition": "arguments",
+      "recipe": {
+        "set": {
+          "arguments": "{\"case_id\":\"other\"}"
+        }
+      },
+      "expected_kind": "TOOLS",
+      "expected_code": "STRUCTURAL_ENUM_MISMATCH",
+      "expected_runtime": "REJECTED"
+    },
+    {
+      "id": "c03.arguments.case_type",
+      "partition": "arguments",
+      "recipe": {
+        "set": {
+          "arguments": "{\"case_id\":false}"
+        }
+      },
+      "expected_kind": "TOOLS",
+      "expected_code": "STRUCTURAL_TYPE_MISMATCH",
+      "expected_runtime": "REJECTED"
+    },
+    {
+      "id": "c03.arguments.nan",
+      "partition": "arguments",
+      "recipe": {
+        "set": {
+          "arguments": "{\"case_id\":NaN}"
+        }
+      },
+      "expected_kind": "TOOLS",
+      "expected_code": "NONFINITE_JSON",
+      "expected_runtime": "REJECTED"
+    },
+    {
+      "id": "c03.arguments.overflow",
+      "partition": "arguments",
+      "recipe": {
+        "set": {
+          "arguments": "{\"case_id\":1e999}"
+        }
+      },
+      "expected_kind": "TOOLS",
+      "expected_code": "NONFINITE_JSON",
+      "expected_runtime": "REJECTED"
+    },
+    {
+      "id": "c03.arguments.surrogate",
+      "partition": "arguments",
+      "recipe": {
+        "set": {
+          "arguments": "{\"case_id\":\"\\ud800\"}"
+        }
+      },
+      "expected_kind": "TOOLS",
+      "expected_code": "STRUCTURAL_ENUM_MISMATCH",
+      "expected_runtime": "REJECTED"
+    },
+    {
+      "id": "c03.arguments.root_114",
+      "partition": "arguments",
+      "recipe": {
+        "set": {
+          "arguments": "null"
+        }
+      },
+      "expected_kind": "TOOLS",
+      "expected_code": "STRUCTURAL_TYPE_MISMATCH",
+      "expected_runtime": "REJECTED"
+    },
+    {
+      "id": "c03.arguments.root_115",
+      "partition": "arguments",
+      "recipe": {
+        "set": {
+          "arguments": "false"
+        }
+      },
+      "expected_kind": "TOOLS",
+      "expected_code": "STRUCTURAL_TYPE_MISMATCH",
+      "expected_runtime": "REJECTED"
+    },
+    {
+      "id": "c03.arguments.root_116",
+      "partition": "arguments",
+      "recipe": {
+        "set": {
+          "arguments": "1"
+        }
+      },
+      "expected_kind": "TOOLS",
+      "expected_code": "STRUCTURAL_TYPE_MISMATCH",
+      "expected_runtime": "REJECTED"
+    },
+    {
+      "id": "c03.arguments.root_117",
+      "partition": "arguments",
+      "recipe": {
+        "set": {
+          "arguments": "[]"
+        }
+      },
+      "expected_kind": "TOOLS",
+      "expected_code": "STRUCTURAL_TYPE_MISMATCH",
+      "expected_runtime": "REJECTED"
+    },
+    {
+      "id": "c03.arguments.root_118",
+      "partition": "arguments",
+      "recipe": {
+        "set": {
+          "arguments": "\"current\""
+        }
+      },
+      "expected_kind": "TOOLS",
+      "expected_code": "STRUCTURAL_TYPE_MISMATCH",
+      "expected_runtime": "REJECTED"
+    },
+    {
+      "id": "c03.arguments.padded_33791",
+      "partition": "arguments",
+      "recipe": {
+        "argument_bytes": [
+          33791,
+          " "
+        ]
+      },
+      "expected_kind": "TOOLS",
+      "expected_code": null,
+      "expected_runtime": "COMPLETED"
+    },
+    {
+      "id": "c03.arguments.padded_33792",
+      "partition": "arguments",
+      "recipe": {
+        "argument_bytes": [
+          33792,
+          " "
+        ]
+      },
+      "expected_kind": "TOOLS",
+      "expected_code": null,
+      "expected_runtime": "COMPLETED"
+    },
+    {
+      "id": "c03.arguments.depth_33",
+      "partition": "arguments",
+      "recipe": {
+        "arguments_depth": 33
+      },
+      "expected_kind": "TOOLS",
+      "expected_code": "JSON_COMPLEXITY_LIMIT",
+      "expected_runtime": "REJECTED"
+    },
+    {
+      "id": "c03.arguments.id80",
+      "partition": "arguments",
+      "recipe": {
+        "set": {
+          "call_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      },
+      "expected_kind": "TOOLS",
+      "expected_code": null,
+      "expected_runtime": "COMPLETED"
+    },
+    {
+      "id": "c03.arguments.id81",
+      "partition": "arguments",
+      "recipe": {
+        "set": {
+          "call_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      },
+      "expected_kind": "TOOLS",
+      "expected_code": "CALL_ID",
+      "expected_runtime": "REJECTED"
+    },
+    {
+      "id": "c03.arguments.space",
+      "partition": "arguments",
+      "recipe": {
+        "set": {
+          "call_id": "x y"
+        }
+      },
+      "expected_kind": "TOOLS",
+      "expected_code": "CALL_ID",
+      "expected_runtime": "REJECTED"
+    },
+    {
+      "id": "c03.arguments.unicode",
+      "partition": "arguments",
+      "recipe": {
+        "set": {
+          "call_id": "\u00e9"
+        }
+      },
+      "expected_kind": "TOOLS",
+      "expected_code": "CALL_ID",
+      "expected_runtime": "REJECTED"
+    },
+    {
+      "id": "c03.arguments.unknown_tool",
+      "partition": "arguments",
+      "recipe": {
+        "set": {
+          "name": "synthetic_unknown_tool"
+        }
+      },
+      "expected_kind": "TOOLS",
+      "expected_code": "UNKNOWN_TOOL",
+      "expected_runtime": "REJECTED"
+    },
+    {
+      "id": "c03.output.count_0",
+      "partition": "output",
+      "recipe": {
+        "calls": 0
+      },
+      "expected_kind": "INVALID_OUTPUT_LIST",
+      "expected_code": null
+    },
+    {
+      "id": "c03.output.count_1",
+      "partition": "output",
+      "recipe": {
+        "calls": 1
+      },
+      "expected_kind": "TOOLS",
+      "expected_code": null
+    },
+    {
+      "id": "c03.output.count_64",
+      "partition": "output",
+      "recipe": {
+        "calls": 64
+      },
+      "expected_kind": "TOOLS",
+      "expected_code": null
+    },
+    {
+      "id": "c03.output.count_65",
+      "partition": "output",
+      "recipe": {
+        "calls": 65
+      },
+      "expected_kind": "INVALID_OUTPUT_LIST",
+      "expected_code": null
+    },
+    {
+      "id": "c03.output.duplicate_item_id",
+      "partition": "output",
+      "recipe": {
+        "duplicate_item_id": true
+      },
+      "expected_kind": "DUPLICATE_OUTPUT_ITEM_ID",
+      "expected_code": null
+    },
+    {
+      "id": "c03.output.duplicate_call_id",
+      "partition": "output",
+      "recipe": {
+        "duplicate_call_id": true
+      },
+      "expected_kind": "TOOLS",
+      "expected_code": null
+    },
+    {
+      "id": "c03.output.mixed_final",
+      "partition": "output",
+      "recipe": {
+        "mixed_final": true
+      },
+      "expected_kind": "AMBIGUOUS_OUTPUT",
+      "expected_code": null
+    },
+    {
+      "id": "c03.output.late_invalid",
+      "partition": "output",
+      "recipe": {
+        "late_invalid": true
+      },
+      "expected_kind": "UNSUPPORTED_CALL_ENVELOPE",
+      "expected_code": null
+    },
+    {
+      "id": "c03.final.valid",
+      "partition": "final",
+      "recipe": {
+        "final": "{\"schema\":\"efs-finding/2\",\"question\":\"invocation\",\"status\":\"UNKNOWN\",\"claims\":{},\"citations\":{},\"unresolved\":{}}"
+      },
+      "expected_kind": "FINAL",
+      "expected_code": null,
+      "expected_parser": "PARSED"
+    },
+    {
+      "id": "c03.final.prose",
+      "partition": "final",
+      "recipe": {
+        "final": "Answer: {\"schema\":\"efs-finding/2\",\"question\":\"invocation\",\"status\":\"UNKNOWN\",\"claims\":{},\"citations\":{},\"unresolved\":{}}"
+      },
+      "expected_kind": "FINAL",
+      "expected_code": "INVALID_JSON_DOCUMENT",
+      "expected_parser": "REJECTED"
+    },
+    {
+      "id": "c03.final.fence",
+      "partition": "final",
+      "recipe": {
+        "final": "```json\n{\"schema\":\"efs-finding/2\",\"question\":\"invocation\",\"status\":\"UNKNOWN\",\"claims\":{},\"citations\":{},\"unresolved\":{}}\n```"
+      },
+      "expected_kind": "FINAL",
+      "expected_code": "INVALID_JSON_DOCUMENT",
+      "expected_parser": "REJECTED"
+    },
+    {
+      "id": "c03.final.duplicate",
+      "partition": "final",
+      "recipe": {
+        "final": "{\"schema\":\"efs-finding/2\",\"schema\":\"efs-finding/2\",\"question\":\"invocation\",\"status\":\"UNKNOWN\",\"claims\":{},\"citations\":{},\"unresolved\":{}}"
+      },
+      "expected_kind": "FINAL",
+      "expected_code": "DUPLICATE_JSON_KEY",
+      "expected_parser": "REJECTED"
+    },
+    {
+      "id": "c03.final.extra_null",
+      "partition": "final",
+      "recipe": {
+        "final": "{\"schema\":\"efs-finding/2\",\"question\":\"invocation\",\"status\":\"UNKNOWN\",\"claims\":{},\"citations\":{},\"unresolved\":{},\"extra\":null}"
+      },
+      "expected_kind": "FINAL",
+      "expected_code": "STRUCTURAL_EXTRA_KEY",
+      "expected_parser": "REJECTED"
+    },
+    {
+      "id": "c03.final.null",
+      "partition": "final",
+      "recipe": {
+        "final": "null"
+      },
+      "expected_kind": "FINAL",
+      "expected_code": "STRUCTURAL_TYPE_MISMATCH",
+      "expected_parser": "REJECTED"
+    },
+    {
+      "id": "c03.final.missing_schema",
+      "partition": "final",
+      "recipe": {
+        "final": "{\"question\": \"invocation\", \"status\": \"UNKNOWN\", \"claims\": {}, \"citations\": {}, \"unresolved\": {}}"
+      },
+      "expected_kind": "FINAL",
+      "expected_code": "STRUCTURAL_REQUIRED_KEY",
+      "expected_parser": "REJECTED"
+    },
+    {
+      "id": "c03.final.missing_question",
+      "partition": "final",
+      "recipe": {
+        "final": "{\"schema\": \"efs-finding/2\", \"status\": \"UNKNOWN\", \"claims\": {}, \"citations\": {}, \"unresolved\": {}}"
+      },
+      "expected_kind": "FINAL",
+      "expected_code": "STRUCTURAL_REQUIRED_KEY",
+      "expected_parser": "REJECTED"
+    },
+    {
+      "id": "c03.final.missing_status",
+      "partition": "final",
+      "recipe": {
+        "final": "{\"schema\": \"efs-finding/2\", \"question\": \"invocation\", \"claims\": {}, \"citations\": {}, \"unresolved\": {}}"
+      },
+      "expected_kind": "FINAL",
+      "expected_code": "STRUCTURAL_REQUIRED_KEY",
+      "expected_parser": "REJECTED"
+    },
+    {
+      "id": "c03.final.missing_claims",
+      "partition": "final",
+      "recipe": {
+        "final": "{\"schema\": \"efs-finding/2\", \"question\": \"invocation\", \"status\": \"UNKNOWN\", \"citations\": {}, \"unresolved\": {}}"
+      },
+      "expected_kind": "FINAL",
+      "expected_code": "STRUCTURAL_REQUIRED_KEY",
+      "expected_parser": "REJECTED"
+    },
+    {
+      "id": "c03.final.missing_citations",
+      "partition": "final",
+      "recipe": {
+        "final": "{\"schema\": \"efs-finding/2\", \"question\": \"invocation\", \"status\": \"UNKNOWN\", \"claims\": {}, \"unresolved\": {}}"
+      },
+      "expected_kind": "FINAL",
+      "expected_code": "STRUCTURAL_REQUIRED_KEY",
+      "expected_parser": "REJECTED"
+    },
+    {
+      "id": "c03.final.missing_unresolved",
+      "partition": "final",
+      "recipe": {
+        "final": "{\"schema\": \"efs-finding/2\", \"question\": \"invocation\", \"status\": \"UNKNOWN\", \"claims\": {}, \"citations\": {}}"
+      },
+      "expected_kind": "FINAL",
+      "expected_code": "STRUCTURAL_REQUIRED_KEY",
+      "expected_parser": "REJECTED"
+    },
+    {
+      "id": "c03.final.bytes_32768",
+      "partition": "final",
+      "recipe": {
+        "final_bytes": 32768
+      },
+      "expected_kind": "FINAL",
+      "expected_code": null,
+      "expected_parser": "PARSED"
+    },
+    {
+      "id": "c03.final.bytes_32769",
+      "partition": "final",
+      "recipe": {
+        "final_bytes": 32769
+      },
+      "expected_kind": "FINAL",
+      "expected_code": "JSON_SIZE_LIMIT",
+      "expected_parser": "REJECTED"
+    },
+    {
+      "id": "c03.final.bytes_65536",
+      "partition": "final",
+      "recipe": {
+        "final_bytes": 65536
+      },
+      "expected_kind": "FINAL",
+      "expected_code": "JSON_SIZE_LIMIT",
+      "expected_parser": "REJECTED"
+    },
+    {
+      "id": "c03.final.bytes_65537",
+      "partition": "final",
+      "recipe": {
+        "final_bytes": 65537
+      },
+      "expected_kind": "FINAL_SIZE_LIMIT",
+      "expected_code": "JSON_SIZE_LIMIT",
+      "expected_parser": "REJECTED"
+    }
+  ]
+}

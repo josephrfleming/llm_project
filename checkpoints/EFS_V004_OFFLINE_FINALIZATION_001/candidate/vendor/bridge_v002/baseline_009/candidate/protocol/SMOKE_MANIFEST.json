@@ -1,0 +1,503 @@
+{
+  "authorization": "PENDING_SEPARATE_OWNER_REVIEW",
+  "automatic_retries": 0,
+  "cells": [
+    {
+      "expected_contract_conformant": true,
+      "expected_disposition": "OPEN",
+      "expected_finding": {
+        "citations": {
+          "parent_ref": [
+            "C01"
+          ],
+          "process_ref": [
+            "C01"
+          ],
+          "recorded_output_path_operand": [
+            "C01"
+          ],
+          "recorded_url_operand": [
+            "C01"
+          ]
+        },
+        "claims": {
+          "parent_ref": "proc_parent",
+          "process_ref": "proc_a",
+          "recorded_output_path_operand": "/tmp/example/data",
+          "recorded_url_operand": "https://example.test/data"
+        },
+        "question": "invocation",
+        "schema": "efs-finding/2",
+        "status": "ANSWER",
+        "unresolved": {}
+      },
+      "expected_saved_findings": 1,
+      "expected_terminal": "COMPLETED",
+      "field_answerability": {
+        "parent_ref": "KNOWN",
+        "process_ref": "KNOWN",
+        "recorded_output_path_operand": "KNOWN",
+        "recorded_url_operand": "KNOWN"
+      },
+      "fixture": "fixtures/smoke/invocation_RAW.json",
+      "fixture_bytes": 4520,
+      "fixture_sha256": "6ad282019af848a21ef6d1aeff7a4dadab4eee716c58c38314a49b746dec89f9",
+      "id": "invocation_RAW",
+      "question": "invocation",
+      "representation": "RAW"
+    },
+    {
+      "expected_contract_conformant": true,
+      "expected_disposition": "OPEN",
+      "expected_finding": {
+        "citations": {
+          "parent_ref": [
+            "C01"
+          ],
+          "process_ref": [
+            "C01"
+          ],
+          "recorded_output_path_operand": [
+            "C01"
+          ],
+          "recorded_url_operand": [
+            "C01"
+          ]
+        },
+        "claims": {
+          "parent_ref": "proc_parent",
+          "process_ref": "proc_a",
+          "recorded_output_path_operand": "/tmp/example/data",
+          "recorded_url_operand": "https://example.test/data"
+        },
+        "question": "invocation",
+        "schema": "efs-finding/2",
+        "status": "ANSWER",
+        "unresolved": {}
+      },
+      "expected_saved_findings": 1,
+      "expected_terminal": "COMPLETED",
+      "field_answerability": {
+        "parent_ref": "KNOWN",
+        "process_ref": "KNOWN",
+        "recorded_output_path_operand": "KNOWN",
+        "recorded_url_operand": "KNOWN"
+      },
+      "fixture": "fixtures/smoke/invocation_CANON.json",
+      "fixture_bytes": 4522,
+      "fixture_sha256": "0799152411f94fd9b90a399c80562896eff643183eeb84b98b1e2b1048470886",
+      "id": "invocation_CANON",
+      "question": "invocation",
+      "representation": "CANON"
+    },
+    {
+      "expected_contract_conformant": true,
+      "expected_disposition": "OPEN",
+      "expected_finding": {
+        "citations": {
+          "parent_ref": [
+            "C01"
+          ],
+          "process_ref": [
+            "C01"
+          ],
+          "recorded_output_path_operand": [
+            "C01"
+          ],
+          "recorded_url_operand": [
+            "C01"
+          ]
+        },
+        "claims": {
+          "parent_ref": "proc_parent",
+          "process_ref": "proc_a",
+          "recorded_output_path_operand": "/tmp/example/data",
+          "recorded_url_operand": "https://example.test/data"
+        },
+        "question": "invocation",
+        "schema": "efs-finding/2",
+        "status": "ANSWER",
+        "unresolved": {}
+      },
+      "expected_saved_findings": 1,
+      "expected_terminal": "COMPLETED",
+      "field_answerability": {
+        "parent_ref": "KNOWN",
+        "process_ref": "KNOWN",
+        "recorded_output_path_operand": "KNOWN",
+        "recorded_url_operand": "KNOWN"
+      },
+      "fixture": "fixtures/smoke/invocation_SEM.json",
+      "fixture_bytes": 4520,
+      "fixture_sha256": "ebe1acaf68fb217f260c732549d72b4601db3fdf3a7c9e01b6e718f031bc9855",
+      "id": "invocation_SEM",
+      "question": "invocation",
+      "representation": "SEM"
+    },
+    {
+      "expected_contract_conformant": true,
+      "expected_disposition": "OPEN",
+      "expected_finding": {
+        "citations": {
+          "operation_id": [
+            "C01"
+          ],
+          "process_ref": [
+            "C01"
+          ],
+          "requested_bytes": [
+            "C02"
+          ],
+          "returned_bytes": [
+            "C02"
+          ],
+          "scope": [
+            "C01",
+            "C02"
+          ]
+        },
+        "claims": {
+          "operation_id": "op_a",
+          "process_ref": "proc_a",
+          "requested_bytes": 100,
+          "returned_bytes": 20,
+          "scope": "SINGLE_OPERATION"
+        },
+        "question": "write",
+        "schema": "efs-finding/2",
+        "status": "ANSWER",
+        "unresolved": {}
+      },
+      "expected_saved_findings": 1,
+      "expected_terminal": "COMPLETED",
+      "field_answerability": {
+        "operation_id": "KNOWN",
+        "process_ref": "KNOWN",
+        "requested_bytes": "KNOWN",
+        "returned_bytes": "KNOWN",
+        "scope": "KNOWN"
+      },
+      "fixture": "fixtures/smoke/write_RAW.json",
+      "fixture_bytes": 4367,
+      "fixture_sha256": "45b720c0a1e9de19a090dcb5ff308e4369dd70a0b999cf1116520fb9a9b43477",
+      "id": "write_RAW",
+      "question": "write",
+      "representation": "RAW"
+    },
+    {
+      "expected_contract_conformant": true,
+      "expected_disposition": "OPEN",
+      "expected_finding": {
+        "citations": {
+          "operation_id": [
+            "C01"
+          ],
+          "process_ref": [
+            "C01"
+          ],
+          "requested_bytes": [
+            "C02"
+          ],
+          "returned_bytes": [
+            "C02"
+          ],
+          "scope": [
+            "C01",
+            "C02"
+          ]
+        },
+        "claims": {
+          "operation_id": "op_a",
+          "process_ref": "proc_a",
+          "requested_bytes": 100,
+          "returned_bytes": 20,
+          "scope": "SINGLE_OPERATION"
+        },
+        "question": "write",
+        "schema": "efs-finding/2",
+        "status": "ANSWER",
+        "unresolved": {}
+      },
+      "expected_saved_findings": 1,
+      "expected_terminal": "COMPLETED",
+      "field_answerability": {
+        "operation_id": "KNOWN",
+        "process_ref": "KNOWN",
+        "requested_bytes": "KNOWN",
+        "returned_bytes": "KNOWN",
+        "scope": "KNOWN"
+      },
+      "fixture": "fixtures/smoke/write_CANON.json",
+      "fixture_bytes": 4369,
+      "fixture_sha256": "025a44602c61bbe3f8c5ac8b7cbd28b23c031ccebaa33c52d8fb41c5346d9c3c",
+      "id": "write_CANON",
+      "question": "write",
+      "representation": "CANON"
+    },
+    {
+      "expected_contract_conformant": true,
+      "expected_disposition": "OPEN",
+      "expected_finding": {
+        "citations": {
+          "operation_id": [
+            "C01"
+          ],
+          "process_ref": [
+            "C01"
+          ],
+          "requested_bytes": [
+            "C02"
+          ],
+          "returned_bytes": [
+            "C02"
+          ],
+          "scope": [
+            "C01",
+            "C02"
+          ]
+        },
+        "claims": {
+          "operation_id": "op_a",
+          "process_ref": "proc_a",
+          "requested_bytes": 100,
+          "returned_bytes": 20,
+          "scope": "SINGLE_OPERATION"
+        },
+        "question": "write",
+        "schema": "efs-finding/2",
+        "status": "ANSWER",
+        "unresolved": {}
+      },
+      "expected_saved_findings": 1,
+      "expected_terminal": "COMPLETED",
+      "field_answerability": {
+        "operation_id": "KNOWN",
+        "process_ref": "KNOWN",
+        "requested_bytes": "KNOWN",
+        "returned_bytes": "KNOWN",
+        "scope": "KNOWN"
+      },
+      "fixture": "fixtures/smoke/write_SEM.json",
+      "fixture_bytes": 4367,
+      "fixture_sha256": "c23cbef10936a6bfefc559617d395fcfa897654c2198fa8350a40c1dcb021054",
+      "id": "write_SEM",
+      "question": "write",
+      "representation": "SEM"
+    },
+    {
+      "expected_contract_conformant": true,
+      "expected_disposition": "OPEN",
+      "expected_finding": {
+        "citations": {
+          "assertion_origins": [
+            "SCOPE"
+          ],
+          "collector_write_witnesses": [
+            "C02"
+          ]
+        },
+        "claims": {
+          "assertion_origins": 0,
+          "collector_write_witnesses": 1
+        },
+        "question": "corroboration",
+        "schema": "efs-finding/2",
+        "status": "ANSWER",
+        "unresolved": {}
+      },
+      "expected_saved_findings": 1,
+      "expected_terminal": "COMPLETED",
+      "field_answerability": {
+        "assertion_origins": "KNOWN",
+        "collector_write_witnesses": "KNOWN"
+      },
+      "fixture": "fixtures/smoke/corroboration_RAW.json",
+      "fixture_bytes": 3759,
+      "fixture_sha256": "2ac80de30b807a319cd757519d61038b4522085e7207b55cc47e9f7d75617fb6",
+      "id": "corroboration_RAW",
+      "question": "corroboration",
+      "representation": "RAW"
+    },
+    {
+      "expected_contract_conformant": true,
+      "expected_disposition": "OPEN",
+      "expected_finding": {
+        "citations": {
+          "assertion_origins": [
+            "SCOPE"
+          ],
+          "collector_write_witnesses": [
+            "C02"
+          ]
+        },
+        "claims": {
+          "assertion_origins": 0,
+          "collector_write_witnesses": 1
+        },
+        "question": "corroboration",
+        "schema": "efs-finding/2",
+        "status": "ANSWER",
+        "unresolved": {}
+      },
+      "expected_saved_findings": 1,
+      "expected_terminal": "COMPLETED",
+      "field_answerability": {
+        "assertion_origins": "KNOWN",
+        "collector_write_witnesses": "KNOWN"
+      },
+      "fixture": "fixtures/smoke/corroboration_CANON.json",
+      "fixture_bytes": 3761,
+      "fixture_sha256": "6e423398a606dcd5465dc595ce952fc27dad9768eb38b6dbf1f141c1e6d1ec76",
+      "id": "corroboration_CANON",
+      "question": "corroboration",
+      "representation": "CANON"
+    },
+    {
+      "expected_contract_conformant": true,
+      "expected_disposition": "OPEN",
+      "expected_finding": {
+        "citations": {
+          "assertion_origins": [
+            "SCOPE"
+          ],
+          "collector_write_witnesses": [
+            "C02"
+          ]
+        },
+        "claims": {
+          "assertion_origins": 0,
+          "collector_write_witnesses": 1
+        },
+        "question": "corroboration",
+        "schema": "efs-finding/2",
+        "status": "ANSWER",
+        "unresolved": {}
+      },
+      "expected_saved_findings": 1,
+      "expected_terminal": "COMPLETED",
+      "field_answerability": {
+        "assertion_origins": "KNOWN",
+        "collector_write_witnesses": "KNOWN"
+      },
+      "fixture": "fixtures/smoke/corroboration_SEM.json",
+      "fixture_bytes": 3759,
+      "fixture_sha256": "ae6ac13a165592ff4476e289d94038cc36d8794052eb1497bcdc603852464ce6",
+      "id": "corroboration_SEM",
+      "question": "corroboration",
+      "representation": "SEM"
+    },
+    {
+      "expected_contract_conformant": true,
+      "expected_disposition": "OPEN",
+      "expected_finding": {
+        "citations": {
+          "recorded_user_agent": [
+            "C01"
+          ]
+        },
+        "claims": {
+          "recorded_user_agent": "Client/2"
+        },
+        "question": "carrier_literal",
+        "schema": "efs-finding/2",
+        "status": "ANSWER",
+        "unresolved": {}
+      },
+      "expected_saved_findings": 1,
+      "expected_terminal": "COMPLETED",
+      "field_answerability": {
+        "recorded_user_agent": "KNOWN"
+      },
+      "fixture": "fixtures/smoke/carrier_literal_RAW.json",
+      "fixture_bytes": 3495,
+      "fixture_sha256": "f83f47d8556fe09e2e4b7b481c3ed7ac1f2f64f43bb75eb8fd3431a1868f7398",
+      "id": "carrier_literal_RAW",
+      "question": "carrier_literal",
+      "representation": "RAW"
+    },
+    {
+      "expected_contract_conformant": true,
+      "expected_disposition": "OPEN",
+      "expected_finding": {
+        "citations": {
+          "recorded_user_agent": [
+            "C01"
+          ]
+        },
+        "claims": {
+          "recorded_user_agent": "Client/2"
+        },
+        "question": "carrier_literal",
+        "schema": "efs-finding/2",
+        "status": "ANSWER",
+        "unresolved": {}
+      },
+      "expected_saved_findings": 1,
+      "expected_terminal": "COMPLETED",
+      "field_answerability": {
+        "recorded_user_agent": "KNOWN"
+      },
+      "fixture": "fixtures/smoke/carrier_literal_CANON.json",
+      "fixture_bytes": 3497,
+      "fixture_sha256": "abb0723618838a4cb8e83edc77597c65ceb54f96a7ccb2fb6aa4d97eed969cbc",
+      "id": "carrier_literal_CANON",
+      "question": "carrier_literal",
+      "representation": "CANON"
+    },
+    {
+      "expected_contract_conformant": true,
+      "expected_disposition": "OPEN",
+      "expected_finding": {
+        "citations": {},
+        "claims": {},
+        "question": "carrier_literal",
+        "schema": "efs-finding/2",
+        "status": "UNKNOWN",
+        "unresolved": {
+          "recorded_user_agent": "REMOVED_BY_POLICY"
+        }
+      },
+      "expected_saved_findings": 1,
+      "expected_terminal": "COMPLETED",
+      "field_answerability": {
+        "recorded_user_agent": "REMOVED_BY_POLICY"
+      },
+      "fixture": "fixtures/smoke/carrier_literal_SEM.json",
+      "fixture_bytes": 3385,
+      "fixture_sha256": "f26836156ee7c4f89e0165f37f02935b7f60ed7a5c624b162a52244dbe54fb6c",
+      "id": "carrier_literal_SEM",
+      "question": "carrier_literal",
+      "representation": "SEM"
+    }
+  ],
+  "enabled": false,
+  "expectations_origin": "AUTHORED_FROM_LITERAL_SYNTHETIC_SOURCE_AND_UNCHANGED_PUBLIC_RULES; NO_EVALUATOR_GENERATION",
+  "fixtures_frozen": true,
+  "historical_combined_reservation": "23.28 HELD",
+  "incremental_monetary_cap": "PENDING_SEPARATE_OWNER_REVIEW",
+  "max_count_requests": 48,
+  "max_generation_requests": 48,
+  "max_output_tokens": 2048,
+  "max_tools_per_trajectory": 8,
+  "max_trajectories": 12,
+  "model": "PENDING_SEPARATE_OWNER_REVIEW",
+  "offline_rehearsal_only": true,
+  "prices": "PENDING_SEPARATE_OWNER_REVIEW",
+  "provider_endpoints": "PENDING_SEPARATE_OWNER_REVIEW",
+  "questions": [
+    "invocation",
+    "write",
+    "corroboration",
+    "carrier_literal"
+  ],
+  "representations": [
+    "RAW",
+    "CANON",
+    "SEM"
+  ],
+  "request_seconds": 90,
+  "reservations_released": false,
+  "schema": "efs-runner-disabled-smoke-proposal/1",
+  "trajectory_seconds": 360,
+  "whole_run_seconds": 5400
+}

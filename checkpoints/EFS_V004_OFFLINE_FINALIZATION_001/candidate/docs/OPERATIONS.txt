@@ -1,0 +1,21 @@
+V002 current operation: OFFLINE VERIFICATION ONLY
+
+Extract into a new directory, verify SHA256SUMS, run CHECK_OFFLINE.sh, and return
+scratch/owner-verification-001/TEST_RESULTS.json. Keep all outputs. A blocked or
+failed verification is evidence to review, not permission to erase old results,
+change permissions, install packages, reset authority, or rerun a live command.
+
+Inherited CLI source contains separate status, prepare, readiness, authorize,
+launch, inspect and export commands. Their presence is not authorization to use
+them. No production command is requested by this repair. Production authority
+uses the same EFS_INTEROPERABILITY_12CELL_001 namespace as V001; versioning cannot
+circumvent a previously prepared or consumed exercise. Existing state blocks and
+must be reviewed, never migrated/deleted automatically.
+
+No credential is needed for verification. Synthetic PTY tests only use their own
+fresh controlling terminals, with no secret input. Actual-worker tests stop before
+configuration consumption or use EOF; no provider contact is permitted. The
+no-network guard requires an existing libseccomp library and fails closed.
+
+The release remains a candidate after tests. Re-review, local host observations,
+account facts and separate contract/monetary authorization remain outstanding.

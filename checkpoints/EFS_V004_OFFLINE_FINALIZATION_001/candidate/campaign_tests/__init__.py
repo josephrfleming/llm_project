@@ -1,0 +1,1 @@
+"""New offline candidate tests."""

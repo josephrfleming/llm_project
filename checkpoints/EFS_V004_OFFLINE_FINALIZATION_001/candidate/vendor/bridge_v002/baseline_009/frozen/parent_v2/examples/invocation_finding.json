@@ -1,0 +1,26 @@
+{
+  "citations": {
+    "parent_ref": [
+      "C01"
+    ],
+    "process_ref": [
+      "C01"
+    ],
+    "recorded_output_path_operand": [
+      "C01"
+    ],
+    "recorded_url_operand": [
+      "C01"
+    ]
+  },
+  "claims": {
+    "parent_ref": "proc_parent",
+    "process_ref": "proc_a",
+    "recorded_output_path_operand": "/tmp/example/data",
+    "recorded_url_operand": "https://example.test/data"
+  },
+  "question": "invocation",
+  "schema": "efs-finding/2",
+  "status": "ANSWER",
+  "unresolved": {}
+}

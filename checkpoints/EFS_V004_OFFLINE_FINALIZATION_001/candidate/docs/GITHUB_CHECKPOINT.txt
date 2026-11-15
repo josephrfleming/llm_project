@@ -1,0 +1,14 @@
+V002 GITHUB PLAN — NO PUBLICATION AUTHORIZATION IN THIS PACKAGE
+
+Preserve existing checkpoint commit 3435206b9673becb89bf443913cc5fb5c09ac7b5
+and branch checkpoint/efs-offline-009-live-launcher-v001 unchanged. Do not amend,
+force-push or merge main. The current task performs no Git operations.
+
+After V002 local verification and source-bound review, separately review a
+source-only staged archive before any publication. Suggested new branch:
+checkpoint/efs-offline-009-live-launcher-v002
+Do not run staging/push now unless separately requested. Never git add . from
+the delivery folder. The full ZIP includes PRIVATE preserved review evidence.
+The selection excludes preserved/, evidence/, scratch/, checkpoint/ and authority.
+It is not an exhaustive confidentiality scanner or a complete restore archive.
+Retain the full original packages and receipts privately, separately from Git.

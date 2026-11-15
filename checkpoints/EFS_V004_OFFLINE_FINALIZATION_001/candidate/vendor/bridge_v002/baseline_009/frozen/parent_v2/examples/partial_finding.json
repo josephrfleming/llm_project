@@ -1,0 +1,22 @@
+{
+  "citations": {
+    "operation_id": [
+      "C01"
+    ],
+    "process_ref": [
+      "C01"
+    ]
+  },
+  "claims": {
+    "operation_id": "op_a",
+    "process_ref": "proc_a"
+  },
+  "question": "write",
+  "schema": "efs-finding/2",
+  "status": "PARTIAL",
+  "unresolved": {
+    "requested_bytes": "MISSING_WITNESS",
+    "returned_bytes": "MISSING_WITNESS",
+    "scope": "MISSING_WITNESS"
+  }
+}

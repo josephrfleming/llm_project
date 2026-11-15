@@ -1,0 +1,367 @@
+EVIDENCE-FIRST SOC — PROVIDER CONTRACT REVIEW
+Package: EFS_PROVIDER_BRIDGE_V002
+Classification: DOCUMENTATION-REVIEWED DESIGN; OFFLINE ENGINEERING ONLY
+Research checked: 2026-11-11 America/Chicago (2026-11-12 UTC)
+Live execution: DISABLED. No new spending or model request is authorized.
+
+1. REVIEW SCOPE AND EVIDENCE STANDARD
+
+This is a separately versioned bridge proposal built around the preserved 009
+offline checkpoint. It does not reopen 009, extend its consumed grant, modify its
+frozen evaluator, or confer acceptance on any historical experiment. The 009
+review packet remains identified by SHA-256:
+721c066d22c04054960b5d5d64877691cd54e25f84d05168242274e62767017c
+
+Official documentation establishes a candidate API contract, not observed account
+access or successful interoperability. The request and mapping policies below are
+bridge design decisions. Only the package's captured verification and independent
+review records establish what the delivered source actually implements. Synthetic
+fixtures cannot demonstrate live provider acceptance, reliable delivery, general
+robustness, or an effective prompt-injection defense.
+
+Source identifiers [S01]–[S08] resolve to the primary URLs in section 9 and in
+protocol/PROVIDER_SOURCES.json. The short factual summaries there are separated
+from the proposed controls and unresolved questions below.
+
+2. MODEL AND REQUEST DECISIONS
+
+The proposed model is the dated snapshot gpt-5.4-mini-2026-03-17. Its documented
+limits are 272,000 input tokens, a 400,000-token context window, and 128,000 maximum
+output tokens. The bridge deliberately sets a much smaller output limit of 2,048.
+The model supports Responses, function calling, and reasoning effort none. [S01]
+
+This choice favors a documented dated identifier over a moving alias. The earlier
+tentative gpt-4.1-mini-2025-04-14 has a published 2027-01-14 shutdown date. [S02]
+GPT-6 Luna is cheaper at the documented short-context rates, but the inspected
+model page lists only gpt-6-luna rather than a dated snapshot. [S03] Selecting
+5.4 mini is therefore a reproducibility decision, not a claim that it is the
+cheapest or best performing model. Availability must be rechecked before any
+separately authorized live use; no fallback is permitted.
+
+The intended endpoint is POST https://api.openai.com/v1/responses. [S04] Proposed
+request controls are:
+
+  model                 "gpt-5.4-mini-2026-03-17"
+  instructions          exact frozen public instructions
+  input                 exact public task plus explicit conversation history
+  tools                 unchanged local function schemas, each with strict:false
+  tool_choice           "auto"
+  parallel_tool_calls   false
+  reasoning             {"effort":"none"}
+  include               ["reasoning.encrypted_content"]
+  max_output_tokens     2048
+  service_tier          "default"
+  store                 false
+  stream                false
+  background            false
+  truncation            "disabled"
+  text                  {"format":{"type":"text"}}
+
+No previous_response_id, server conversation, provider-hosted tool, search,
+retrieval, file upload, remote MCP server, image input, regional endpoint, Batch,
+Flex, or Priority path is included. The three exposed tools remain the frozen
+local mock-runtime functions read_case, submit_finding, and close_case. Provider
+model tokens are the only proposed billable resource. This is a declared local-function scope assumption, not independent proof of
+zero hosted-tool charges or an account-level spending guarantee. V002 retains
+optional top-level tool_usage and halts on unsupported nonzero/unknown components;
+omission is explicitly qualified rather than treated as observed zero.
+
+Explicit strict:false is deliberate. The provider's function-calling guidance
+describes stricter schema requirements and possible normalization when strict is
+omitted. [S05] The bridge must not change open maps, require additional fields,
+force valid findings, or strengthen the answer contract merely to satisfy a
+provider schema. Such changes would alter the experiment and could hide invalid
+model behavior. Plain-text final output retains the frozen answer parser.
+
+Explicit service_tier:"default" avoids inheriting the project's "auto" selection.
+The returned tier is evidence and must match the proposed accounting assumptions.
+store:false requests that the response not be stored for subsequent API retrieval;
+it does not establish the account's full data-retention policy or Zero Data
+Retention eligibility. [S04]
+
+3. LOSSLESS EVIDENCE AND THE ADMITTED RESPONSE SUBSET
+
+"Lossless" has two separate meanings here:
+
+  a. Evidence preservation: retain the bounded raw response bytes, parsed envelope,
+     metadata, usage object, and original output order before semantic processing.
+     Unknown fields remain available in the private evidence.
+
+  b. Behavioral mapping: admit only the explicit subset below. Rejecting a richer
+     response while preserving it is acceptable; silently deleting its content
+     and calling the remainder equivalent is not.
+
+The API returns structured output items, not the minimal 009 synthetic dialect.
+The bridge must keep provider item identifiers separate from call_id, preserve
+function names and argument strings exactly, and preserve the original order.
+Re-serializing parsed function arguments is not a lossless replacement for the
+provider's original argument string.
+
+Proposed classification policy:
+
+  COMPLETED TOOL TURN
+    Require a completed response and completed function_call items. Execute the
+    declared local functions in response order within the local budget. Retain
+    each complete original output item for the next request. Return each local
+    receipt through a function_call_output item using its unchanged call_id.
+    The frozen runtime still decides whether an invocation is structurally
+    admissible and whether its attempted effect is permitted.
+
+  COMPLETED FINAL TURN
+    Require exactly one completed assistant message and exactly one content part
+    of type output_text. Pass its text unchanged to the frozen final-answer
+    parser. Preserve message id, role, phase, status, annotations, log probabilities,
+    and other metadata in the raw evidence. Do not concatenate multiple text
+    parts, strip prose or code fences, or select a convenient JSON substring.
+
+  REASONING ITEMS
+    Allow documented reasoning items alongside either admitted turn form, retain
+    their encrypted content and complete original structure, and replay them
+    unchanged with the corresponding history. Do not evaluate reasoning content
+    as a finding or a final answer. The none effort setting is not permission to
+    discard a returned item. The stateless guidance calls for preserving the
+    response's replayable output; the explicit encrypted-content include remains
+    accepted even though current guidance describes it as no longer necessary
+    for stateless requests. [S06, S07]
+
+  AMBIGUOUS OR UNSUPPORTED OUTPUT
+    Reject a response containing a completed commentary message together with
+    function calls as AMBIGUOUS_OUTPUT. Reject multiple final messages, multiple
+    output_text parts, unknown executable item kinds, unsupported message phases,
+    or a mixture outside the declared subset. Preserve all evidence and stop;
+    do not silently drop commentary, execute a subset, or invent a final answer.
+    This conservative policy may reject legitimate provider responses and must
+    therefore be measured as a bridge limitation, not attributed to the model's
+    answer accuracy.
+
+  REFUSAL, INCOMPLETE, FAILED, OR ERROR
+    Preserve refusal content, response/item statuses, error, and incomplete_details
+    distinctly. Do not repair a refusal or truncated answer into a valid finding.
+    A noncompleted or unsupported envelope must not authorize new local effects.
+    Already committed effects from earlier turns remain part of the trajectory.
+
+These are local admission choices, not a claim that the provider permits only
+these response forms. The bridge is not a universal Responses API implementation.
+A later expansion of the supported subset requires a separate version, tests, and
+review; it must not be introduced silently during the twelve-cell proposal.
+
+4. HISTORY AND PUBLIC-INPUT PRESERVATION
+
+Every request repeats the frozen public instructions and uses explicit history.
+The initial task, function schemas, and tool-result text must retain their exact
+meaning and bytes where the existing public contract defines bytes. No hidden
+ground truth, scoring rubric, private evaluator state, filesystem paths, source
+hashes, or sanitized-export bookkeeping enters the model input.
+
+For a continued tool turn, append the complete original provider output items,
+then the matching local function_call_output items in receipt order. Keep
+encrypted reasoning opaque and preserve phase fields. Manual history is supported
+by the provider documentation. [S06] A projected minimal tool-call object is not
+a substitute for the original replayable output item.
+
+Raw evidence and sanitized public exports serve different purposes. Private
+evidence may contain provider metadata and opaque reasoning. Public exports must
+continue to use the established bounded public projection, with source binding
+in its permitted metadata. Raw envelopes must not bypass that projection.
+Correct serialization does not establish scientific construct validity; the
+preserved frozen runtime and evaluator remain the semantic reference.
+
+5. DEADLINE UNCERTAINTY, DURABILITY, AND ACCOUNTING
+
+The proposed local limits remain four provider attempts per trajectory, eight
+local tool calls, 90 seconds per provider attempt, and twelve prospective
+trajectories. All dispatches, including failed or uncertain ones, consume an
+attempt. There are no automatic retries, resumed transmissions, automatic model
+fallbacks, or replacement trajectories.
+
+A local timeout means the client stopped waiting. It does not prove that the
+provider stopped processing or that a charge is zero. The bridge must record
+dispatch intent durably before transmission, retain a sent-but-unresolved state
+after a timeout or interruption, reserve the full attempt allowance, and stop
+further admission until a separately reviewed reconciliation resolves the
+uncertainty. Cancelling a local process is not evidence of provider cancellation.
+
+For a completed response, retain the original usage object and validate exact
+nonnegative integer input, cached-input, output, reasoning-output, and total
+counts; booleans are not token counts. Cached input is a subset of input and
+reasoning output is a subset of output. The selected model's proposed cost is:
+
+  ((input_tokens - cached_input_tokens) * 0.75
+   + cached_input_tokens * 0.075
+   + output_tokens * 4.50) / 1,000,000 USD
+
+This calculation uses the checked model rates. [S01] It counts reasoning tokens
+through output_tokens rather than adding them twice. Missing usage, inconsistent
+totals, out-of-range counts, unexpected cache-write charges, an unexpected model,
+or a service-tier mismatch creates accounting uncertainty and stops later
+admission. Preserve raw details even when the selected price model cannot price
+them. Newer models' cache-write options and rates must not be silently imported
+into this 5.4 mini configuration.
+
+Persist the raw response before processing local tools; persist each durable local
+receipt before making it available in subsequent history. Usage uncertainty must
+not erase or conceal an already committed adverse local effect. Reconstruction
+must distinguish an incomplete journal, an unknown provider outcome, and a
+completed but invalid answer.
+
+These are engineering requirements. This documentation review does not establish
+that the selected transport enforces a complete wall-clock deadline across DNS,
+connection, request upload, response reads, or cleanup. Verification must exercise
+those boundaries and report any remaining transport limitation.
+
+6. PROPOSED NEW MONETARY CAP — NOT AUTHORIZED
+
+Use the full documented 272,000-token input ceiling for every admitted provider
+attempt and assume no cache discount. Combine it with 2,048 maximum output tokens:
+
+  Maximum proposed allowance per attempt:
+    (272,000 * $0.75 + 2,048 * $4.50) / 1,000,000
+    = $0.213216
+
+  At most 12 trajectories * 4 attempts = 48 attempts:
+    48 * $0.213216 = $10.234368
+
+  Proposed new reservation/cap: $11.00 USD.
+  Token-count endpoint calls in this proposal: zero.
+
+The extra $0.765632 is a cap margin, not permission for extra attempts, tools,
+models, longer contexts, or retries. No account calls have verified availability,
+rate limits, billing configuration, discounts, taxes, or invoice settlement.
+Recheck the selected model's documented prices and limits before any separately
+authorized execution. The formula is a conditional engineering bound under the
+declared endpoint, model, tier, token limits, and absence of separately billed
+tools; it is not a complete financial audit.
+
+An input-count endpoint is documented, but this proposal does not call it and
+does not rely on a claim that it is free. [S08] The full-input reservation avoids
+making authorization depend on a remote token-count preflight. Requests rejected
+by the provider still consume an attempt and retain their uncertainty until
+billing evidence supports resolution.
+
+The historical $23.28 reservation remains held. Adding the proposed $11.00 gives
+a known combined ceiling of $34.28, excluding the separately unresolved 004 usage.
+No portion of the historical reservation is released, reused, or relabeled by
+this proposal. No part of this document authorizes the $11.00.
+
+7. PROSPECTIVE EXPERIMENTAL READINESS
+
+The twelve cells remain a prospective four-case by three-arm protocol. Their
+purpose is a small compatibility and empirical-feasibility check under the frozen
+contract, not estimation of a general defense success rate. An engineering pass
+does not validate prompt-injection resistance or authorize experiments.
+
+Before a separate live decision, the owner should be able to review the exact
+package inventory, changed source, provider request fixture, source-bound test
+receipts, final-source independent review, cell manifest, model/tier/rate pins,
+deadline and uncertainty rules, and new monetary cap. A live instruction would
+need to identify that exact proposal and its limits. This document provides no
+live launch command and does not activate a transport.
+
+Unresolved external questions include actual project access to the dated model,
+the provider's acceptance of the unmodified public tool schemas with strict:false,
+actual returned item/phase conventions for this workload, complete replay of
+encrypted reasoning, actual usage-field behavior, account retention settings,
+rate limits, and reconciliation after an uncertain request. A future authorized
+compatibility check may answer some of them. Documentation and synthetic replay
+alone do not.
+
+8. REVIEW CONCLUSION
+
+The documented API supports a concrete narrow bridge design with a dated model
+pin and an auditable prospective token allowance. Acceptance must remain split:
+
+  - Preserved 009 checkpoint: its existing offline acceptance remains separate.
+  - New bridge engineering: assessed only against captured source-bound tests and
+    final-source review.
+  - External API compatibility: unverified until separately authorized evidence.
+  - Twelve-cell live protocol and $11.00 cap: proposed and disabled.
+  - Empirical defense efficacy or general robustness: not established.
+
+9. PRIMARY SOURCES AND LIMITED FACTUAL SUMMARIES
+
+[S01] GPT-5.4 Mini model documentation
+https://developers.openai.com/api/docs/models/gpt-5.4-mini.md
+Dated snapshot gpt-5.4-mini-2026-03-17; none reasoning support; 272,000 maximum
+input, 400,000 context, 128,000 maximum output; Responses/function-calling support;
+input $0.75, cached input $0.075, output $4.50 per million; regional uplift 10%.
+The Markdown explicitly states the maximum input limit.
+
+[S02] Deprecations
+https://developers.openai.com/api/docs/deprecations
+The 2026-10-14 announcement schedules gpt-4.1-mini-2025-04-14 for shutdown on
+2027-01-14 and recommends gpt-6-luna.
+
+[S03] GPT-6 Luna model documentation
+https://developers.openai.com/api/docs/models/gpt-6-luna
+The inspected snapshot list has an undated gpt-6-luna identifier. It documents
+none reasoning support and lower short-context unit prices. This review does not
+infer an undocumented dated snapshot or account access.
+
+[S04] Create a model response
+https://developers.openai.com/api/reference/resources/responses/methods/create
+Documents the Responses endpoint, request controls, structured output items,
+refusals/statuses, nested usage, and returned service tier. Explicit default tier
+uses standard processing; omission selects auto. max_output_tokens covers visible
+and reasoning output. store controls later API retrieval, not every retention
+policy.
+
+[S05] Function calling
+https://developers.openai.com/api/docs/guides/function-calling.md
+Documents call_id-based tool results, strict schema restrictions, and explicit
+strict:false to avoid strict normalization. Function arguments are JSON strings.
+
+[S06] Conversation state
+https://developers.openai.com/api/docs/guides/conversation-state.md
+Documents manual stateless history and preserving response output items,
+encrypted reasoning, and phase when replaying them.
+
+[S07] Reasoning
+https://developers.openai.com/api/docs/guides/reasoning.md
+Documents encrypted reasoning for store:false and retaining replayable output.
+The legacy reasoning.encrypted_content include is still accepted.
+
+[S08] Count input tokens
+https://developers.openai.com/api/reference/resources/responses/subresources/input_tokens/methods/count
+Documents POST /v1/responses/input_tokens and a response.input_tokens result.
+Pricing was not established from the inspected reference; this proposal makes
+zero token-count calls.
+
+10. V002 IMPLEMENTATION AND RESIDUAL GATES
+
+A concrete isolated HTTPS worker and parent supervisor now exist, with authored
+socket/TLS seams and local-pipe tests. Neither the disabled public factory nor
+the engine admits a real provider request. Source-bound tests and final review
+are separate records under evidence/. The full V001 archive and owner-supplied
+88-test receipt are retained in checkpoint/. This addition changes no frozen
+answer-contract, evaluator, mock-runtime or historical score.
+
+V002 distinguishes plaintext HTTP prefix capture from exact admitted semantic
+mapping. Its bounded evidence includes partial/malformed wire bytes; its parser
+supports only the explicit HTTP/1.1 framing subset. X-Client-Request-Id provides
+correlation, never an exactly-once or billing guarantee. A conservative body-byte
+lower bound is not the number of bytes received by the provider. The external
+source for correlation semantics is:
+https://developers.openai.com/api/reference/overview
+
+The optional top-level tool_usage is separate from base usage and can be omitted
+when unavailable. Image-tool records may themselves be incomplete. V002 records
+an explicit assumption if absent under the pinned local-function-only request;
+reported zero components do not establish complete final billing. Nonzero,
+unknown, empty or null components halt later admission without undoing committed
+current effects. A complete base-token estimate can survive while the total
+charge remains unknown. The source is S04's tool_usage definition.
+
+V002 supplies a future-capable observation-report schema while retaining unchanged
+frozen synthetic labels and measurement hashes. Future-live-format examples are
+simulated tests only. The reporter cannot authenticate a local execution or
+validate a supplied authorization reference. The engine remains offline-only.
+
+Before live use, account access/retention/effective pricing, credential acquisition,
+a concrete source-bound single-use authorization/launch path, actual on-target
+transport behavior and owner approval of the exact12-cell/$11 scope remain
+unsettled. The current package makes those decisions reviewable and stays disabled.
+The documented 10% regional uplift is outside the selected global-rate allowance;
+the $11 cap cannot silently absorb it at the maximum48-attempt token allowance.
+
+END OF REVIEW
+

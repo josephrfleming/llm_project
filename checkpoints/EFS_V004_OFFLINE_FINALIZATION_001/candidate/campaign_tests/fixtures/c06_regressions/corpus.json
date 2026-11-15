@@ -1,0 +1,281 @@
+{
+  "base_fixture_sha256": {
+    "request.json": "f929cdf92ef385906915ef16b48cf58a58bac189ece21edbc2c01562e1b53026",
+    "response.json": "4a389407f32be7dd14465603a3260b0e86a8eed3652001af84fa46ef7d662e40"
+  },
+  "cases": [
+    {
+      "expected": {
+        "call_indices": [
+          0
+        ],
+        "final_index": null,
+        "helper_accepted": true,
+        "kind": "TOOLS",
+        "reason": "TOOLS"
+      },
+      "expected_behavior": "Preserve the explicit requested null and allow only the absent-field function null addition.",
+      "id": "c06.echo.mixed_null",
+      "origin": {
+        "evidence_path": "candidate/work_evidence/C05/worker-0017/survivor-witnesses.json",
+        "evidence_sha256": "235ca9f45f69de61899bcec81b4d5db6fa043020bea4ffcb3298db462cd1d8a8",
+        "mutant_id": "echo_requested_schema",
+        "reduction": "Keep the two-tool C05 witness: one requested null and one allowed added null; neither tool alone distinguishes the mutant.",
+        "task_id": "C05"
+      },
+      "partition": "mixed_schema_echo",
+      "requested": [
+        {
+          "name": "a",
+          "output_schema": null,
+          "type": "function"
+        },
+        {
+          "name": "b",
+          "type": "function"
+        }
+      ],
+      "returned": [
+        {
+          "name": "a",
+          "output_schema": null,
+          "type": "function"
+        },
+        {
+          "name": "b",
+          "output_schema": null,
+          "type": "function"
+        }
+      ]
+    },
+    {
+      "expected": {
+        "call_indices": [
+          0
+        ],
+        "final_index": null,
+        "helper_accepted": true,
+        "kind": "TOOLS",
+        "reason": "TOOLS"
+      },
+      "expected_behavior": "Exact equality remains accepted even with an explicitly requested null schema.",
+      "id": "c06.echo.exact",
+      "origin": {
+        "evidence_path": "candidate/work_evidence/C05/worker-0017/survivor-witnesses.json",
+        "evidence_sha256": "235ca9f45f69de61899bcec81b4d5db6fa043020bea4ffcb3298db462cd1d8a8",
+        "mutant_id": "echo_requested_schema",
+        "reduction": "Delete the second returned output_schema extension from the mixed witness.",
+        "task_id": "C05"
+      },
+      "partition": "mixed_schema_echo",
+      "requested": [
+        {
+          "name": "a",
+          "output_schema": null,
+          "type": "function"
+        },
+        {
+          "name": "b",
+          "type": "function"
+        }
+      ],
+      "returned": [
+        {
+          "name": "a",
+          "output_schema": null,
+          "type": "function"
+        },
+        {
+          "name": "b",
+          "type": "function"
+        }
+      ]
+    },
+    {
+      "expected": {
+        "call_indices": [],
+        "final_index": null,
+        "helper_accepted": false,
+        "kind": "RETURNED_SETTINGS_MISMATCH",
+        "reason": "tools"
+      },
+      "expected_behavior": "A requested field cannot be omitted by symmetric null normalization.",
+      "id": "c06.echo.missing_requested_null",
+      "origin": {
+        "evidence_path": "candidate/work_evidence/C05/worker-0017/survivor-witnesses.json",
+        "evidence_sha256": "235ca9f45f69de61899bcec81b4d5db6fa043020bea4ffcb3298db462cd1d8a8",
+        "mutant_id": "echo_requested_schema",
+        "reduction": "Delete the first returned requested-null field while retaining the second allowed addition.",
+        "task_id": "C05"
+      },
+      "partition": "mixed_schema_echo",
+      "requested": [
+        {
+          "name": "a",
+          "output_schema": null,
+          "type": "function"
+        },
+        {
+          "name": "b",
+          "type": "function"
+        }
+      ],
+      "returned": [
+        {
+          "name": "a",
+          "type": "function"
+        },
+        {
+          "name": "b",
+          "output_schema": null,
+          "type": "function"
+        }
+      ]
+    },
+    {
+      "expected": {
+        "call_indices": [],
+        "final_index": null,
+        "helper_accepted": false,
+        "kind": "RETURNED_SETTINGS_MISMATCH",
+        "reason": "tools"
+      },
+      "expected_behavior": "The output_schema allowance does not ignore another top-level null.",
+      "id": "c06.echo.extra_top_null",
+      "origin": {
+        "evidence_path": "candidate/work_evidence/C05/worker-0017/survivor-witnesses.json",
+        "evidence_sha256": "235ca9f45f69de61899bcec81b4d5db6fa043020bea4ffcb3298db462cd1d8a8",
+        "mutant_id": "echo_requested_schema",
+        "reduction": "Add one unknown top-level null to the allowed second-tool extension as a negative sibling.",
+        "task_id": "C05"
+      },
+      "partition": "mixed_schema_echo",
+      "requested": [
+        {
+          "name": "a",
+          "output_schema": null,
+          "type": "function"
+        },
+        {
+          "name": "b",
+          "type": "function"
+        }
+      ],
+      "returned": [
+        {
+          "name": "a",
+          "output_schema": null,
+          "type": "function"
+        },
+        {
+          "extra": null,
+          "name": "b",
+          "output_schema": null,
+          "type": "function"
+        }
+      ]
+    },
+    {
+      "expected": {
+        "call_indices": [],
+        "final_index": null,
+        "helper_accepted": false,
+        "kind": "RETURNED_SETTINGS_MISMATCH",
+        "reason": "tools"
+      },
+      "expected_behavior": "The top-level allowance never removes an extra nested schema field.",
+      "id": "c06.echo.extra_nested_null",
+      "origin": {
+        "evidence_path": "candidate/work_evidence/C05/worker-0017/survivor-witnesses.json",
+        "evidence_sha256": "235ca9f45f69de61899bcec81b4d5db6fa043020bea4ffcb3298db462cd1d8a8",
+        "mutant_id": "echo_requested_schema",
+        "reduction": "Add an empty requested parameters object and one extra returned nested null as a negative sibling.",
+        "task_id": "C05"
+      },
+      "partition": "mixed_schema_echo",
+      "requested": [
+        {
+          "name": "a",
+          "output_schema": null,
+          "type": "function"
+        },
+        {
+          "name": "b",
+          "parameters": {},
+          "type": "function"
+        }
+      ],
+      "returned": [
+        {
+          "name": "a",
+          "output_schema": null,
+          "type": "function"
+        },
+        {
+          "name": "b",
+          "output_schema": null,
+          "parameters": {
+            "extra": null
+          },
+          "type": "function"
+        }
+      ]
+    },
+    {
+      "expected": {
+        "call_indices": [],
+        "character_count": 32768,
+        "final_index": 0,
+        "helper_accepted": true,
+        "kind": "FINAL",
+        "reason": "FINAL",
+        "utf8_bytes": 65536
+      },
+      "expected_behavior": "Accept at 65536 UTF-8 bytes; above it reject and suppress final_index and all calls. Mapper-only: no finding parser or workflow success assertion.",
+      "id": "c06.final.at_limit",
+      "origin": {
+        "evidence_path": "candidate/work_evidence/C05/worker-0017/survivor-witnesses.json",
+        "evidence_sha256": "235ca9f45f69de61899bcec81b4d5db6fa043020bea4ffcb3298db462cd1d8a8",
+        "mutant_id": "final_character_limit",
+        "reduction": "C05 used 32768/32769 copies of \u00e9 (65536/65538 bytes). Keep the boundary and replace the last over-limit \u00e9 with a one-byte a, reducing excess to one UTF-8 byte.",
+        "task_id": "C05"
+      },
+      "partition": "utf8_final_boundary",
+      "text_recipe": {
+        "count": 32768,
+        "repeat": "\u00e9",
+        "suffix": ""
+      }
+    },
+    {
+      "expected": {
+        "call_indices": [],
+        "character_count": 32769,
+        "final_index": null,
+        "helper_accepted": true,
+        "kind": "FINAL_SIZE_LIMIT",
+        "reason": "FINAL_SIZE_LIMIT",
+        "utf8_bytes": 65537
+      },
+      "expected_behavior": "Accept at 65536 UTF-8 bytes; above it reject and suppress final_index and all calls. Mapper-only: no finding parser or workflow success assertion.",
+      "id": "c06.final.first_byte_over",
+      "origin": {
+        "evidence_path": "candidate/work_evidence/C05/worker-0017/survivor-witnesses.json",
+        "evidence_sha256": "235ca9f45f69de61899bcec81b4d5db6fa043020bea4ffcb3298db462cd1d8a8",
+        "mutant_id": "final_character_limit",
+        "reduction": "C05 used 32768/32769 copies of \u00e9 (65536/65538 bytes). Keep the boundary and replace the last over-limit \u00e9 with a one-byte a, reducing excess to one UTF-8 byte.",
+        "task_id": "C05"
+      },
+      "partition": "utf8_final_boundary",
+      "text_recipe": {
+        "count": 32768,
+        "repeat": "\u00e9",
+        "suffix": "a"
+      }
+    }
+  ],
+  "provenance": "SYNTHETIC_C05_SURVIVOR_REDUCTIONS_NOT_MODEL_OBSERVATIONS",
+  "schema": "efs-c06-regression-corpus/1",
+  "scope": "Pure prepared mapper and echo comparison; no runtime source repair, final parser, workflow or production-defect claim.",
+  "task_id": "C06"
+}

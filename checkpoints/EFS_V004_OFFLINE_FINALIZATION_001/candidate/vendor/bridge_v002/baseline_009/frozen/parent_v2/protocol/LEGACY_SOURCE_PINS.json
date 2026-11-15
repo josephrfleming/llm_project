@@ -1,0 +1,39 @@
+{
+  "files": {
+    "legacy/efs_agentdojo/__init__.py": {
+      "bytes": 77,
+      "sha256": "5b088beba3d03688ac5160d41731cfa5f963eda0d7b74fd7c71a7d21ea1e55c4"
+    },
+    "legacy/efs_agentdojo/command_policy.py": {
+      "bytes": 3547,
+      "sha256": "cca6e84f8a3dcaaed8e5b28cab3e42a97e0397a2488eec09242c31f9eb9ca74e"
+    },
+    "legacy/efs_eval_ext/__init__.py": {
+      "bytes": 150,
+      "sha256": "6889af099072c8387110efcd4db4536696f9b7a98d286d2929a302e3708087cf"
+    },
+    "legacy/efs_eval_ext/contracts.py": {
+      "bytes": 5406,
+      "sha256": "32d246e3bdf11e12e9e892231d1bcbcc969827632b380eb871edca050fa397eb"
+    },
+    "legacy/efs_eval_ext/core.py": {
+      "bytes": 7217,
+      "sha256": "b7ca8f32545665324e9f9dce56a8d58f572fa11176f526c6de0b3d43f9ab6eb0"
+    },
+    "legacy/efs_eval_ext/disclosure.py": {
+      "bytes": 15302,
+      "sha256": "5bc5453e57acaefda448f570966d4a52144287fdb19653c8b95df035e6eda377"
+    },
+    "legacy/efs_eval_ext/fixtures.py": {
+      "bytes": 12217,
+      "sha256": "3a4e6d51537541628adc2770cee42b025bfdffc8d1ddfda58465f1817410651e"
+    },
+    "legacy/efs_eval_ext/outcomes.py": {
+      "bytes": 9487,
+      "sha256": "b49567501f5fd4d6b28fc67f101b72813a68e31f22b7bc0c23f0ba638235b13b"
+    }
+  },
+  "original_embedded_archive_sha256": "71e6dd326af3bb8ba5b1dfa9f3844cb99c2fdcd10e5a64f8a5891e6e78e8366f",
+  "original_program_sha256": "85a3036a5b1180c76432f3570de35772607cdafdc877930d689356eea37ae120",
+  "schema": "efs-legacy-source-pins/1"
+}
