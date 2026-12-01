@@ -1,0 +1,14 @@
+{
+  "components": "_backend and _evidence_store",
+  "failure": "Publication may already have occurred if an operation times out. Report unverified evidence and any unresolved operation. Qualification requires on-time completion of finalization and close.",
+  "manifest": "Verify exact filenames and re-open each named file for type, mode, link count, identity, length and digest. Publish manifest under inherited deadline. Manifest excludes itself and does not indicate qualification.",
+  "observation_artifacts": [
+    "stdout prefix",
+    "stderr prefix",
+    "immutable partial capture receipt",
+    "separate failure record when verified within budget"
+  ],
+  "observation_closeout": "The returned observation becomes eligible only after timely parsing, stream and receipt durability and readback, and final timing. The capture receipt remains pending and nonqualifying. The returned failure includes verified stream names and separate persistence states for the partial receipt and failure record. Unverified publication can leave a file without verified durability.",
+  "publication": "Private 0700 attempt, 0600 exclusive staging and no-clobber publication through pinned directory fd. File fsync, directory fsync and bounded length/hash readback.",
+  "scope": "Single writer and private attempt directory. Finite point-in-time checks, with no guarantee against later mutation."
+}

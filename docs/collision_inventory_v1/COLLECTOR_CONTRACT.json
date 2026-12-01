@@ -1,0 +1,102 @@
+{
+  "environment": {
+    "LANG": "C",
+    "LC_ALL": "C"
+  },
+  "finalization_reserved_seconds": 4,
+  "fixture_persistence": "finite in-memory store with hash/length readback",
+  "future_observation_context": {
+    "ambient_proxy_or_connection_override": false,
+    "endpoint_nonactivation_admitted_now": false,
+    "namespace_entry": false,
+    "path_search": false,
+    "prospective_program_paths": [
+      "/usr/bin/virsh",
+      "/usr/bin/ip",
+      "/usr/bin/bridge"
+    ],
+    "readonly_connection_required": true,
+    "real_programs_may_be_executed_during_development": false,
+    "remote_uri": false,
+    "shell": false,
+    "unestablished_future_endpoint_admission": "REFUSE_BEFORE_CONNECTION",
+    "uri": "qemu:///system"
+  },
+  "identities": {
+    "attacker": {
+      "current_binding_required": true,
+      "historical_ipv4": "192.168.122.250",
+      "historical_mac": "52:54:00:8f:a7:b6",
+      "historical_uuid": "7a8ec7e4-bdae-44c8-8892-ef6ae76b8610",
+      "name": "evidence-soc-tracee-lab"
+    },
+    "fresh_target": {
+      "disk": null,
+      "mac": null,
+      "name_collision_check_required": true,
+      "provisional_name": "efs-live-target-002",
+      "seed": null,
+      "uuid": null
+    },
+    "preserved_old_target": {
+      "disk_seed_settings_must_remain_unchanged": true,
+      "mac": "52:54:00:ef:50:01",
+      "name": "efs-minimal-target-001",
+      "uuid": "8fd98c54-b40e-4d85-a925-68d875e60001"
+    }
+  },
+  "limits_per_pass": {
+    "address_rows_all_families": 512,
+    "all_domain_names": 64,
+    "all_domain_uuids": 64,
+    "bridge_ports": 256,
+    "detailed_selected_domains": 2,
+    "interfaces": 128,
+    "network_xml_views": 32,
+    "networks": 16,
+    "observation_program_invocations": 65,
+    "route_rows_all_families_tables": 2048,
+    "routing_rule_rows_all_families": 128,
+    "selected_domain_xml_views": 4
+  },
+  "limits_per_response": {
+    "other_combined_stdout_stderr_bytes": 524288,
+    "selected_sensor_configuration_bytes": 131072,
+    "xml_combined_stdout_stderr_bytes": 131072
+  },
+  "limits_whole_collection": {
+    "aggregate_raw_evidence_bytes_including_both_passes": 16777216,
+    "automatic_rollback": false,
+    "maximum_snapshot_age_seconds_for_later_selection": 300,
+    "monotonic_interval_seconds_including_finalization": 120,
+    "observation_program_invocations": 130,
+    "pagination": 0,
+    "retries": 0,
+    "successful_complete_passes": 2
+  },
+  "parser_policy": "PARSER_POLICY.json",
+  "per_observation_seconds": 4,
+  "preserved_result": "FRESH_DISPOSABLE_TARGET_FAST_PATH_REQUIRES_ONE_OR_MORE_EXACT_INPUTS",
+  "private_backend_contract": "BACKEND_CONTRACT.json",
+  "real_host_backend_enabled": false,
+  "schema": "efs-collision-fixture-collector/1",
+  "sensor": {
+    "actual_capture_interface": null,
+    "current_owner_sensor_path_allowlist": [],
+    "current_sensor_configuration": null,
+    "follow_symlinks": false,
+    "load_or_execute_configuration": false,
+    "maximum_owner_identified_regular_file_paths_in_later_reviewed_contract": 1,
+    "missing_current_sensor_configuration_blocks_collision_evidence": false,
+    "mode_for_this_task": "RETAINED_REFERENCE_ONLY",
+    "packet_visibility": "NOT_ESTABLISHED",
+    "prospective_capture_points": [
+      "selected_lab_bridge_planning_field_only",
+      "FUTURE_FRESH_TARGET_TAP_without_invented_name"
+    ],
+    "recursive_discovery": false,
+    "retained_binding": "inputs/SENSOR_HISTORY.json",
+    "selected_current_sensor_file_failure_if_later_in_scope": "REFUSE"
+  },
+  "termination_seconds": 1
+}

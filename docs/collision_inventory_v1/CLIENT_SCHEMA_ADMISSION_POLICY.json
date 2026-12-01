@@ -1,0 +1,20 @@
+{
+  "provenance": "Later reviewed production trust hook must authenticate identity, version, schema and no-descendants facts and bind the executable through launch. No current profile is issued and no binary is queried.",
+  "receiver": "_admission._receive",
+  "request": "Exact allowlist and fresh LANG=C and LC_ALL=C only. Dynamic UUIDs and applicable views require facts from the current pass. Closed inherited descriptors and bound working directory.",
+  "required": [
+    "all three profiles before first issuance",
+    "exact absolute program path",
+    "trusted executable identity and SHA-256",
+    "version and supported schema",
+    "same attempt, source, contract and working directory binding",
+    "unexpired monotonic expiry",
+    "NO_DESCENDANTS_BOUND_TO_EXACT_CLIENT"
+  ],
+  "schemas": {
+    "/usr/bin/bridge": "bridge-json-inventory-v1",
+    "/usr/bin/ip": "ip-json-inventory-v1",
+    "/usr/bin/virsh": "virsh-inventory-v1"
+  },
+  "status": "IMPLEMENTED_PRIVATE_RECEIVER_UNPROVISIONED_PRODUCTION_PROVENANCE"
+}

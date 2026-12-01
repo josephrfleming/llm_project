@@ -1,0 +1,102 @@
+{
+  "excluded_earlier_same_name_hashes": [
+    "6c1d24215ffb27be9164b781d34c1f598e97e8fe43c4af0de4b2c467bfc00e24",
+    "33dc784d751a91e014ba2513735dfdbb9ae87c12053586d429e1aa4bd280d5e5"
+  ],
+  "implementation_deviations": [
+    "Memory-only fixture transport and readback. Private backend integration is recorded below. No sensor file reader.",
+    "Admit a conservative subset of XML and routing schemas. Unsupported records stop selection.",
+    "Live/persistent view differences are retained as separate normalized and raw records."
+  ],
+  "maps": [
+    {
+      "current": "Keep two passes, existing snapshot/byte/deadline limits, all applicable network and selected-domain XML, complete raw evidence and refusal on incomplete/ambiguous/drifting facts. Clarify row limits per pass and aggregate raw ceiling across both passes.",
+      "id": "R01",
+      "prior": "I02-I07/I09 and finite limits",
+      "treatment": "REUSE_WITH_EXPLICIT_SCOPE"
+    },
+    {
+      "current": "Keep only two detailed domain-info/XML subjects. Add <=64 all-domain names and <=64 all-domain UUIDs per pass solely for provisional fresh-target name/UUID collisions; no unrelated-domain XML or guest query.",
+      "id": "R02",
+      "prior": "I07 only two selected domains",
+      "treatment": "NARROW_NEW_EXTENSION"
+    },
+    {
+      "current": "Record requested read-only local connection URI. Exact client/endpoint/nonactivation execution admission and setup feature compatibility remain later gates, not development-time host observations. No inherited claim that they are already established.",
+      "id": "R03",
+      "prior": "I01 feature/version support for no-forward setup",
+      "treatment": "NARROW_FOR_COLLISION_INVENTORY"
+    },
+    {
+      "current": "Use byte-bound retained project sensor reference; current host path allowlist stays empty. Current sensor state/actual tap/visibility remain unresolved without blocking independent collision evidence. A later reviewed one-file contract may add bounded reads; selected-file failures refuse.",
+      "id": "R04",
+      "prior": "I08 one current sensor path required, path=null",
+      "treatment": "EXPLICIT_CURRENT_OWNER_SCOPE_ADAPTATION"
+    },
+    {
+      "current": "No actual allocation; first qualifying same-index tuple only after complete fresh evidence. Default fallback route is not occupation of all RFC1918 space.",
+      "id": "R05",
+      "prior": "same-index sixteen-tuple pool and +1/+10/+20 offsets",
+      "treatment": "REUSE_UNCHANGED_AS_CANDIDATES"
+    },
+    {
+      "current": "Collector generates no UUID. Require one explicit recorded candidate per network/fresh-domain role; test absence against complete corresponding catalogue. Missing UUID input prevents final allocation; no redraw/retry.",
+      "id": "R06",
+      "prior": "later separate one-draw UUIDv4 network selection",
+      "treatment": "PRESERVE_AND_EXTEND_PURE_CHECK"
+    },
+    {
+      "current": "Old target remains an unchanged identity/XML observation subject. Provision a fresh target only in later tasks. No old guest readdressing, seed/disk edits or DHCP compatibility claim.",
+      "id": "R07",
+      "prior": "old target migration and DHCP-disabled seed",
+      "treatment": "PAUSED_HISTORY_NOT_A_DEPENDENCY"
+    },
+    {
+      "current": "Prospective bridge and fresh-target-tap planning descriptors only; no invented tap, configured-interface-to-visibility inference or bridge-mirroring assumption.",
+      "id": "R08",
+      "prior": "conditional target-tap sensor design",
+      "treatment": "REUSE_EVIDENCE_LIMIT"
+    },
+    {
+      "current": "Codex must implement parsers/controller/selection and exact bounded argv templates as source; real-host entry points remain disabled. No operational autoactivation guard is claimed to be inherited.",
+      "id": "R09",
+      "prior": "disabled inventory is not runnable collector/command list",
+      "treatment": "NEW_DEVELOPMENT_REQUIRED"
+    },
+    {
+      "current": "Do not repair/reseal/regrade old pair. This task does not depend on that span for command execution.",
+      "id": "R10",
+      "prior": "old review nonblocking N01 source-span precision finding",
+      "treatment": "PRESERVE_UNCHANGED"
+    },
+    {
+      "current": "A read-only inventory may record running or stopped guests. No VM stop/start, topology admission, source closure campaign, rollback or mutation is part of development or inventory.",
+      "id": "R11",
+      "prior": "stopped-domain, management, whole-network setup and rollback predicates",
+      "treatment": "LATER_STAGE_ONLY"
+    }
+  ],
+  "prior_candidate_sha256": "79cad9b53885832b27c78000028afeb6f13445b44a242a72bc79ec4da9a7b0f0",
+  "prior_review_scope": "Accurate unresolved disabled decision; not an executable collector or accepted live topology.",
+  "prior_review_sha256": "d85cfe5032e37782842e1ba4df4e70d3784d76e19d89dcd7507ad3cb042a711f",
+  "private_operational_backend": {
+    "_admission.py": "Fixed request and future provenance receivers",
+    "_backend.py": "Private two-pass adapter for controller._pass and controller._plan",
+    "_capture.py": "Separate bounded pipes and owned leader/group termination",
+    "_evidence_store.py": "Descriptor-relative durable artifacts and final revalidation",
+    "_supervision.py": "Immutable monotonic attempt deadline with bounded operation waits",
+    "selection.py": "Existing offline selector consumes compatible snapshots"
+  },
+  "residual_ob02": {
+    "OB02-T1": "_capture establishes the deadline and _supervision wakes its bounded wait. Both use the same cutoff.",
+    "OB02-T2": "_backend closes out observations using the existing parser and immutable store seams."
+  },
+  "schema": "efs-collision-task-source-reuse-map/1",
+  "production_integration": {
+    "_wrapper_contracts.py": "Unchanged request and record fields, historical pins and bounded decoding. Distinct protected authorization and detached record validation.",
+    "_single_use_wrapper.py": "Same wrapper owner, claim, evidence stores and finalization. Accurate transport and evidence domain.",
+    "_backend.py": "Pass the existing observation cutoff to _launch positionally.",
+    "_admission.py": "Unchanged canonical request and fixed process parameters. Run the finite continuity guard before protected issuance or fixed inert issuance.",
+    "_production_admission.py": "Unprovisioned source-bound production lane, exact detached fact comparisons and bounded caller-captured audit. Reuse the wrapper inert driver with bounded fixture rows in the nonproduction lane."
+  }
+}

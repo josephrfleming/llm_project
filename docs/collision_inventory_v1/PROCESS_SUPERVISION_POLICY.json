@@ -1,0 +1,13 @@
+{
+  "capture_cutoff": "min(observation start + 4, global deadline - 5)",
+  "cleanup_cutoff": "One cutoff established at first cleanup transition: min(actual cleanup start + 1, capture cutoff + 1, global deadline - 4). Published to wake the outer supervisor. Normal and exceptional signal, reap and pipe finalization work share this irrevocable bound.",
+  "containment": "Successful leader reap and EOF require the separately admitted no-descendants contract. Signaled, unverified or otherwise unresolved containment prevents qualification.",
+  "finalization_reserved_seconds": 4,
+  "global_seconds": 120,
+  "limitations": "A pending worker may continue. Kernel cancellation and hard scheduling guarantees are unavailable. Resources in unknown operations may require external resolution. No further observations are issued.",
+  "observation_success": "Launch, pipe setup, capture, parse and observation write/readback must complete before the capture cutoff.",
+  "owner": "_Deadline, constructed before attempt planning or initialization",
+  "supervisor": "Bounded result wait and join, including wakeup on early cleanup. Unknown completion records worker and available child ownership and stops issuance.",
+  "term_grace_seconds": 0.25,
+  "termination": "Owned session/group signals and unreaped leader tracking. Overflowed pipes are abandoned and may lack EOF."
+}

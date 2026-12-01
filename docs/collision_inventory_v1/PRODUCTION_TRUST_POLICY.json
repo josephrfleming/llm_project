@@ -1,0 +1,23 @@
+{
+  "schema": "efs-collision-production-trust/1",
+  "issuer_model": "Owner-pinned exact immutable root from a later source-bound protected caller under reviewed custody.",
+  "production_source_binding": null,
+  "request_env_config_fixture_nomination": false,
+  "exact_independent_pins": [
+    "root bytes",
+    "issuer identity and role",
+    "passive source review",
+    "new build",
+    "production policies",
+    "passive capability review",
+    "raw request",
+    "raw capabilities",
+    "raw detached evidence",
+    "execution authorization and canonical request core",
+    "same attempt, cwd, output custody and clock"
+  ],
+  "historical_lineage": "Historical accepted pins are compared separately from the new build and wrapper policies.",
+  "trust_harness": "Test pins are confined to bounded fixture rows and the source-owned fixed inert transport and yield synthetic evidence.",
+  "assumptions": "Protected source and process custody. Untrusted code in the trusted interpreter and privileged custody violations are outside this model.",
+  "active_authority": null
+}

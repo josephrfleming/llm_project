@@ -1,0 +1,22 @@
+{
+  "actual_selection": null,
+  "aggregate_bytes": 16777216,
+  "automatic_rollback": false,
+  "components": [
+    "_admission.py",
+    "_backend.py",
+    "_supervision.py",
+    "_capture.py",
+    "_evidence_store.py"
+  ],
+  "controller_integration": "Private two-pass caller reuses controller._plan and controller._pass. Public API and memory fixture path are independent.",
+  "observation_closeout": "The private adapter preserves child-capture facts separately and sets final observation eligibility only after timely closeout. Failed, late or unknown closeout stops issuance and leaves the campaign incomplete.",
+  "observations_max_per_pass": 65,
+  "observations_max_total": 130,
+  "pagination": 0,
+  "passes_required": 2,
+  "production_observation_issuance": false,
+  "production_provenance": "Unprovisioned. Fixed trust hook returns false.",
+  "qualification": "Verified inert results can qualify only within the private synthetic campaign.",
+  "retries": 0
+}

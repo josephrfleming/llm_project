@@ -1,0 +1,257 @@
+{
+  "environment": {
+    "LANG": "C",
+    "LC_ALL": "C"
+  },
+  "execution_enabled": false,
+  "invocations_total_maximum": 130,
+  "shell": false,
+  "static": [
+    {
+      "applicability": "every pass",
+      "argv": [
+        "/usr/bin/virsh",
+        "--readonly",
+        "--connect",
+        "qemu:///system",
+        "uri"
+      ],
+      "id": "uri",
+      "maximum_per_pass": 1,
+      "output": "exact qemu:///system line"
+    },
+    {
+      "applicability": "every pass",
+      "argv": [
+        "/usr/bin/virsh",
+        "--readonly",
+        "--connect",
+        "qemu:///system",
+        "net-list",
+        "--all",
+        "--uuid"
+      ],
+      "id": "networks",
+      "maximum_per_pass": 1,
+      "output": "unique UUID lines (16)"
+    },
+    {
+      "applicability": "every pass",
+      "argv": [
+        "/usr/bin/virsh",
+        "--readonly",
+        "--connect",
+        "qemu:///system",
+        "list",
+        "--all",
+        "--name"
+      ],
+      "id": "domain_names",
+      "maximum_per_pass": 1,
+      "output": "unique names (64)"
+    },
+    {
+      "applicability": "every pass",
+      "argv": [
+        "/usr/bin/virsh",
+        "--readonly",
+        "--connect",
+        "qemu:///system",
+        "list",
+        "--all",
+        "--uuid"
+      ],
+      "id": "domain_uuids",
+      "maximum_per_pass": 1,
+      "output": "unique UUID lines (64)"
+    },
+    {
+      "applicability": "every pass",
+      "argv": [
+        "/usr/bin/ip",
+        "-j",
+        "-d",
+        "link",
+        "show"
+      ],
+      "id": "links",
+      "maximum_per_pass": 1,
+      "output": "strict JSON row array links"
+    },
+    {
+      "applicability": "every pass",
+      "argv": [
+        "/usr/bin/ip",
+        "-j",
+        "address",
+        "show"
+      ],
+      "id": "addresses",
+      "maximum_per_pass": 1,
+      "output": "strict JSON row array addresses"
+    },
+    {
+      "applicability": "every pass",
+      "argv": [
+        "/usr/bin/ip",
+        "-j",
+        "-4",
+        "route",
+        "show",
+        "table",
+        "all"
+      ],
+      "id": "routes4",
+      "maximum_per_pass": 1,
+      "output": "strict JSON row array routes4"
+    },
+    {
+      "applicability": "every pass",
+      "argv": [
+        "/usr/bin/ip",
+        "-j",
+        "-6",
+        "route",
+        "show",
+        "table",
+        "all"
+      ],
+      "id": "routes6",
+      "maximum_per_pass": 1,
+      "output": "strict JSON row array routes6"
+    },
+    {
+      "applicability": "every pass",
+      "argv": [
+        "/usr/bin/ip",
+        "-j",
+        "-4",
+        "rule",
+        "show"
+      ],
+      "id": "rules4",
+      "maximum_per_pass": 1,
+      "output": "strict JSON row array rules4"
+    },
+    {
+      "applicability": "every pass",
+      "argv": [
+        "/usr/bin/ip",
+        "-j",
+        "-6",
+        "rule",
+        "show"
+      ],
+      "id": "rules6",
+      "maximum_per_pass": 1,
+      "output": "strict JSON row array rules6"
+    },
+    {
+      "applicability": "every pass",
+      "argv": [
+        "/usr/bin/bridge",
+        "-j",
+        "link",
+        "show"
+      ],
+      "id": "bridge",
+      "maximum_per_pass": 1,
+      "output": "strict JSON row array bridge"
+    }
+  ],
+  "templates": [
+    {
+      "applicability": "for every bound identity",
+      "argv": [
+        "/usr/bin/virsh",
+        "--readonly",
+        "--connect",
+        "qemu:///system",
+        "net-info",
+        "{uuid}"
+      ],
+      "binding": "canonical UUID from this pass network catalogue",
+      "id": "network/info",
+      "maximum_per_pass": 16,
+      "output": "C locale key/value network info records"
+    },
+    {
+      "applicability": "active",
+      "argv": [
+        "/usr/bin/virsh",
+        "--readonly",
+        "--connect",
+        "qemu:///system",
+        "net-dumpxml",
+        "{uuid}"
+      ],
+      "binding": "canonical UUID from this pass network catalogue",
+      "id": "network/live",
+      "maximum_per_pass": 16,
+      "output": "strict network XML document"
+    },
+    {
+      "applicability": "persistent",
+      "argv": [
+        "/usr/bin/virsh",
+        "--readonly",
+        "--connect",
+        "qemu:///system",
+        "net-dumpxml",
+        "{uuid}",
+        "--inactive"
+      ],
+      "binding": "canonical UUID from this pass network catalogue",
+      "id": "network/persistent",
+      "maximum_per_pass": 16,
+      "output": "strict network XML document"
+    },
+    {
+      "applicability": "for every bound identity",
+      "argv": [
+        "/usr/bin/virsh",
+        "--readonly",
+        "--connect",
+        "qemu:///system",
+        "dominfo",
+        "{uuid}"
+      ],
+      "binding": "only listed historical domain UUIDs, required in selected catalogue",
+      "id": "domain/info",
+      "maximum_per_pass": 2,
+      "output": "C locale key/value domain info records"
+    },
+    {
+      "applicability": "active",
+      "argv": [
+        "/usr/bin/virsh",
+        "--readonly",
+        "--connect",
+        "qemu:///system",
+        "dumpxml",
+        "{uuid}"
+      ],
+      "binding": "only listed historical domain UUIDs, required in selected catalogue",
+      "id": "domain/live",
+      "maximum_per_pass": 2,
+      "output": "strict domain XML document"
+    },
+    {
+      "applicability": "persistent",
+      "argv": [
+        "/usr/bin/virsh",
+        "--readonly",
+        "--connect",
+        "qemu:///system",
+        "dumpxml",
+        "{uuid}",
+        "--inactive"
+      ],
+      "binding": "only listed historical domain UUIDs, required in selected catalogue",
+      "id": "domain/persistent",
+      "maximum_per_pass": 2,
+      "output": "strict domain XML document"
+    }
+  ],
+  "uuid_grammar": "canonical lower-case 8-4-4-4-12 hexadecimal"
+}

@@ -1,0 +1,60 @@
+{
+  "encoding": "UTF-8 strict; reject replacement and NUL, including decoded JSON key and value escapes; reject decoded surrogates",
+  "json": {
+    "duplicate_keys": false,
+    "floats": false,
+    "integers": "signed 64-bit through unsigned 64-bit",
+    "max_depth": 16,
+    "max_nodes": 100000,
+    "max_string_chars": 4096
+  },
+  "normalization": [
+    "Sort catalogue values, host top-level row sets, address rows, NICs, flags and XML attributes.",
+    "Keep XML child order and meaningful text including tails; trim surrounding XML formatting whitespace.",
+    "Exclude documented CPU time, address lifetimes and link statistics/carrier counters.",
+    "Normalize default route prefix spelling, implicit unicast, implicit main, and built-in numeric table aliases.",
+    "Keep raw bytes including opaque non-NIC domain profiles in the fixture evidence store."
+  ],
+  "rows": {
+    "address_rows_all_families": 512,
+    "all_domain_names": 64,
+    "all_domain_uuids": 64,
+    "bridge_ports": 256,
+    "detailed_selected_domains": 2,
+    "interfaces": 128,
+    "network_xml_views": 32,
+    "networks": 16,
+    "observation_program_invocations": 65,
+    "route_rows_all_families_tables": 2048,
+    "routing_rule_rows_all_families": 128,
+    "selected_domain_xml_views": 4
+  },
+  "forwarding": {
+    "default_mode": "nat",
+    "supported_children_by_mode": {
+      "nat": ["interface", "nat"],
+      "route": ["interface"],
+      "open": [],
+      "bridge": ["interface"],
+      "private": ["interface", "pf"],
+      "vepa": ["interface", "pf"],
+      "passthrough": ["interface", "pf"],
+      "hostdev": ["pf", "driver"]
+    },
+    "interface_and_pf_may_coexist": false,
+    "nat_address": "Only network/forward/nat/address is supported. Require exactly start and end as a same-family ordered IP range. Include the range in occupied intervals.",
+    "direct_forward_address": "Refuse all direct forward/address elements, including PCI-style addresses."
+  },
+  "interface_index": "Link, address and bridge membership identities require genuine integers from 1 through 4294967295.",
+  "selected_domain_source_network": "Every type=network NIC in each applicable selected-domain view must name a network from the same pass catalogue. Refuse qualification with structured unresolved evidence and retained raw XML.",
+  "schema_source": "parsers.py exact field and element allowlists",
+  "unknown_routing": "Only known built-in routing tables and standard unqualified local/main/default policy rules admitted. VRF, nexthop objects, multipath and custom policy selectors refuse.",
+  "virsh_info_string_chars": 4096,
+  "xml": {
+    "max_attributes_per_element": 32,
+    "max_depth": 32,
+    "max_elements": 4096,
+    "max_string_chars": 4096,
+    "unsupported": "DTD, directives, external entities, unrecognized network allocation elements and NIC extensions"
+  }
+}

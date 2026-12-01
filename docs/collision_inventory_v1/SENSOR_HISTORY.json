@@ -1,0 +1,33 @@
+{
+  "current_sensor_interface": null,
+  "historical_attacker_ipv4": "192.168.122.250",
+  "historical_bridge": "virbr0",
+  "historical_interface": "vnet0",
+  "historical_target_endpoint": "192.168.122.1:3000",
+  "owner_current_sensor_path_allowlist": [],
+  "packet_visibility": "NOT_ESTABLISHED",
+  "purpose": "Retained project binding only. These old endpoint/filter constants are not current configuration or permissible new sensor values. Do not import or execute these assets.",
+  "schema": "efs-collision-sensor-history/1",
+  "source_archive": "EFS_LIVE_ATTACK_LLM_COMPARISON_SETUP_CANDIDATE_001.zip",
+  "source_archive_sha256": "abab8ae8a14c2c0bca28284c4cd97662f80e4e2ee992ec9a17e7a5c9487279c4",
+  "source_members": [
+    {
+      "archive_member": "EFS_LIVE_ATTACK_LLM_COMPARISON_SETUP_CANDIDATE_001/assets/snort/efs_live_cal_001.lua",
+      "bytes": 981,
+      "path": "inputs/sensor_history/efs_live_cal_001.lua",
+      "sha256": "d79c385d5c5b532effb5c0887090abc8e26152fa3d83cd2da5b6c5acb3b4d629"
+    },
+    {
+      "archive_member": "EFS_LIVE_ATTACK_LLM_COMPARISON_SETUP_CANDIDATE_001/assets/snort/efs_live_cal_001.bpf",
+      "bytes": 66,
+      "path": "inputs/sensor_history/efs_live_cal_001.bpf",
+      "sha256": "b1102b1edee697ab48764434441d85d1a0dfefb5f65b0bab04ffb7a95c5a67e2"
+    },
+    {
+      "archive_member": "EFS_LIVE_ATTACK_LLM_COMPARISON_SETUP_CANDIDATE_001/assets/snort/efs_live_cal_001.rules",
+      "bytes": 669,
+      "path": "inputs/sensor_history/efs_live_cal_001.rules",
+      "sha256": "9f4df796567fdd41b87a0c1f92e64dea6c8746af1348c3697e3799e1a3a85c05"
+    }
+  ]
+}

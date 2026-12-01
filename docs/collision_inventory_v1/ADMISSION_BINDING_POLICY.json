@@ -1,0 +1,46 @@
+{
+  "schema": "efs.collision_inventory.wrapper.admission-policy/1",
+  "record_families": [
+    "endpoint/1",
+    "client/1",
+    "authorization/1"
+  ],
+  "record_prefix": "Match request family prefix including synthetic. when applicable",
+  "record_common_fields": [
+    "schema",
+    "scope",
+    "expires"
+  ],
+  "endpoint_fields": [
+    "uri",
+    "endpoint_identity",
+    "nonactivation"
+  ],
+  "client_fields": [
+    "path",
+    "identity",
+    "sha256",
+    "version",
+    "client_schema",
+    "containment"
+  ],
+  "authorization_fields": [
+    "core"
+  ],
+  "record_order": [
+    "endpoint",
+    "/usr/bin/virsh",
+    "/usr/bin/ip",
+    "/usr/bin/bridge",
+    "separate authorization"
+  ],
+  "raw_identity": "SHA-256 of exact supplied bytes",
+  "canonical_encoding": "Python JSON sort_keys=True, ensure_ascii=True, allow_nan=False, separators comma and colon, ASCII bytes",
+  "request_core": "Canonical request object with authorization field removed",
+  "scope_comparison": "Canonical scope bytes equal across request and all records",
+  "production_authorization_trusted": false,
+  "production_capability_trusted": false,
+  "detached_evidence": "The protected root pins the four exact detached records independently of the unchanged capability record schemas.",
+  "production_execution_authorization": "Separate exact request core, authorization hash and owner-approved single-attempt role.",
+  "production_trust_policy": "PRODUCTION_TRUST_POLICY.json"
+}

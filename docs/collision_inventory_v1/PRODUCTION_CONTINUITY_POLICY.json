@@ -1,0 +1,29 @@
+{
+  "schema": "efs-collision-production-continuity/1",
+  "placement": "Existing supervised launch worker before process creation.",
+  "measurements": "A later reviewed source-bound adapter compares exact named objects under protected custody. It may only observe the named clock/custody, bound route/hop/listener, exact profile files and selected executable profile. Unknown or unsupported measurements refuse.",
+  "observer_contract": "Adapter consumes a role, object kind, identity and the original cutoff. Return canonical independently measured metadata bytes for that exact selector. No endpoint connection, process probe, discovery, activation or fallback. Any internal potentially blocking operation must honor the same cutoff before and after it.",
+  "cutoff": "Check the exact positional backend observation cutoff before and after each measurement and immediately before process creation. No reset or cleanup reserve for issuance.",
+  "audit": {
+    "max_entries": 130,
+    "max_entry_bytes": 2048,
+    "max_total_bytes": 524288,
+    "states": [
+      "COMPLETION_UNKNOWN",
+      "CONTINUITY_VERIFIED",
+      "REFUSED",
+      "LATE"
+    ],
+    "persistence": "UNSAVED_CALLER_CAPTURE_REQUIRED",
+    "overflow": "INCOMPLETE",
+    "scope": "Private metadata. No backend or wrapper evidence append."
+  },
+  "limits": {
+    "route_hops": 4,
+    "path_components": 32,
+    "shared_profile_paths": 16,
+    "profile_file_bytes": 1048576,
+    "complete_executable_bytes": 67108864
+  },
+  "custody": "Adjacent continuity measurements require independently protected path/content/runtime custody."
+}

@@ -1,0 +1,14 @@
+{
+  "failure": "Refuse before any observation issuance. No service probe or activation.",
+  "provenance": "Fixed production trust hook defaults to refusal. Later reviewed provisioning must authenticate current facts, bind the endpoint and nonactivation conditions through launch, and supply the exact attempt binding.",
+  "receiver": "_admission._receive",
+  "required": [
+    "exact attempt, working directory, source SHA-256 and contract SHA-256 binding",
+    "qemu:///system",
+    "trusted exact endpoint identity",
+    "BOUND_LOCAL_READONLY_NONACTIVATING",
+    "unexpired finite monotonic expiry"
+  ],
+  "status": "IMPLEMENTED_PRIVATE_RECEIVER_UNPROVISIONED_PRODUCTION_PROVENANCE",
+  "synthetic": "Private identity token selects only a caller-injected inert driver branch. It cannot reach the production Popen call."
+}

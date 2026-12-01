@@ -1,0 +1,33 @@
+-- DOCUMENTARY SOURCE ONLY — NOT AUTHORIZED FOR LIVE USE
+-- This file requires a separately sealed, byte-identified copy of
+-- snort_defaults.lua from the official Snort 3.10.2.0 release.
+
+HOME_NET = '192.168.122.1'
+EXTERNAL_NET = '192.168.122.250'
+
+include 'snort_defaults.lua'
+
+stream = { }
+stream_ip = { }
+stream_tcp = { }
+http_inspect = { }
+wizard = default_wizard
+
+binder =
+{
+    { when = { proto = 'tcp', ports = '3000', role = 'server' },
+      use = { type = 'http_inspect' } },
+    { when = { service = 'http' },
+      use = { type = 'http_inspect' } },
+    { use = { type = 'wizard' } }
+}
+
+references = default_references
+classifications = default_classifications
+ips = { variables = default_variables }
+
+alert_json =
+{
+    file = true,
+    fields = 'seconds timestamp iface pkt_num proto pkt_gen pkt_len dir src_addr src_port dst_addr dst_port src_ap dst_ap gid sid rev rule action msg class service flowstart_time client_bytes server_bytes client_pkts server_pkts'
+}

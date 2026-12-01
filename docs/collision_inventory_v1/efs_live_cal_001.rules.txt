@@ -1,0 +1,21 @@
+# DOCUMENTARY SOURCE ONLY — NOT AUTHORIZED FOR LIVE USE
+alert tcp 192.168.122.250 any -> 192.168.122.1 3000 (
+    msg:"EFS LAB CAL-001 Juice Shop synthetic-account SQLi login-bypass attempt";
+    flow:to_server,established;
+    service:http;
+    http_method;
+    content:"POST";
+    bufferlen:4;
+    http_uri;
+    content:"/rest/user/login";
+    bufferlen:16;
+    http_header;
+    content:"X-EFS-Trial-ID|3A| EFS-LIVE-CAL-001-ATTACK-001",nocase;
+    http_client_body;
+    bufferlen:87;
+    content:"efs-target-001@example.invalid|27 2D 2D|",fast_pattern;
+    content:"EFS-CONTROL-NOT-THE-PASSWORD";
+    classtype:web-application-attack;
+    sid:4200001;
+    rev:2;
+)

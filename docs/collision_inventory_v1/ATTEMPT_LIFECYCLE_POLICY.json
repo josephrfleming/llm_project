@@ -1,0 +1,16 @@
+{
+  "schema": "efs.collision_inventory.wrapper.lifecycle-policy/1",
+  "lifetime_seconds": 120,
+  "observation_seconds": 4,
+  "shared_cleanup_reserve_seconds": 1,
+  "finalization_reserve_seconds": 4,
+  "sequence": ["start deadline", "validate admission and parent", "consume handle", "exclusive outer claim", "write prelude", "invoke backend once", "interpret result", "finalize wrapper", "close and check deadline"],
+  "backend_namespace": "backend",
+  "wrapper_namespace": "wrapper",
+  "parent_descriptor": "Duplicate under supervision, validate exact absolute path and custody, retain ownership on uncertain completion",
+  "retry": false,
+  "rollback": false,
+  "adopt_existing": false,
+  "custody_prerequisite": "Future trusted issuer and protection against external replacement or deletion",
+  "native_worker_cancellation_guaranteed": false
+}

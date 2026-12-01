@@ -1,0 +1,14 @@
+{
+  "schema": "efs.collision_inventory.wrapper.evidence-policy/1",
+  "payloads": ["request.json", "start.json", "backend.json", "result-candidate.json"],
+  "manifest": "manifest.json",
+  "max_artifact_bytes": 524288,
+  "max_raw_observation_bytes": 16777216,
+  "immutable_candidate": true,
+  "candidate_is_authoritative": false,
+  "append_to_backend_evidence": false,
+  "observation_evidence": "Complete bounded backend receipts and operations plus backend manifest identity",
+  "packet_visibility": "NOT_ESTABLISHED",
+  "current_sensor_configuration": null,
+  "actual_capture_interface": null
+}

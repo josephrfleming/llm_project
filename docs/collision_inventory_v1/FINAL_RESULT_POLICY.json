@@ -1,0 +1,33 @@
+{
+  "schema": "efs.collision_inventory.wrapper.final-result-policy/1",
+  "result_schema": "efs.collision_inventory.wrapper.result/1",
+  "campaign": [
+    "REQUEST_REFUSED_BEFORE_ISSUANCE",
+    "ATTEMPT_CREATED_NO_OBSERVATION",
+    "PARTIAL_CAMPAIGN",
+    "TWO_COMPLETE_PASSES_NO_RELEVANT_DRIFT"
+  ],
+  "lifetime": [
+    "TIMELY",
+    "EXPIRED"
+  ],
+  "uncertainties": [
+    "COMPLETION_UNKNOWN",
+    "TERMINATION_OR_CONTAINMENT_UNCERTAIN",
+    "PERSISTENCE_OR_READBACK_UNCERTAIN"
+  ],
+  "selection_input_status": "PROSPECTIVE_SELECTION_INPUT_REQUIRED",
+  "qualification": "QUALIFIED_COLLISION_INVENTORY",
+  "qualifying_domain": [
+    "SYNTHETIC",
+    "PRODUCTION"
+  ],
+  "qualifies_after": "Backend stable and closed, selection prospective, wrapper manifest verified, wrapper descriptors closed, return timely, no uncertainties",
+  "candidate_finalization": "PENDING",
+  "terminal_storage": "CALLER_RECEIPT_REQUIRED",
+  "actual_selection": null,
+  "host_execution_authority": false,
+  "host_observation_authority": false,
+  "synthetic_harness_domain": "SYNTHETIC even when input uses the production request family.",
+  "continuity_audit_storage": "Separate private in-memory audit. Caller capture required."
+}

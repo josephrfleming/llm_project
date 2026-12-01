@@ -1,0 +1,25 @@
+{
+  "schema": "efs-collision-production-integration/1",
+  "entry": "Private single-use wrapper only. Default refusal before parent binding, claim or backend when protected admission is absent.",
+  "immutable_fields": "Existing request and record field sets and historical contract pins.",
+  "owner": "One existing deadline owner through wrapper and private backend.",
+  "transport": "Synthetic uses its inert driver. Production uses no inert driver. The nonproduction trust harness accepts bounded fixture rows and uses the source-owned fixed inert child. It records intended observation settings separately.",
+  "evidence": {
+    "namespaces": [
+      "backend",
+      "wrapper"
+    ],
+    "maximum_planned_launches": 130,
+    "passes": 2,
+    "retries": 0,
+    "terminal_authority": "Authoritative final return and separately captured continuity audit",
+    "pending_candidate": "Immutable pending candidate"
+  },
+  "timing_seconds": {
+    "global": 120,
+    "observation": 4,
+    "termination": 1,
+    "finalization": 4
+  },
+  "public_enabling_switch": false
+}

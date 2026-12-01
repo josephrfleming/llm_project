@@ -1,0 +1,118 @@
+{
+  "attacker_offset": 10,
+  "candidate_tuples": [
+    {
+      "bridge_name": "virbrefs01",
+      "index": 1,
+      "network_name": "efslab01",
+      "private_ipv4_subnet": "10.203.16.0/24"
+    },
+    {
+      "bridge_name": "virbrefs02",
+      "index": 2,
+      "network_name": "efslab02",
+      "private_ipv4_subnet": "10.203.17.0/24"
+    },
+    {
+      "bridge_name": "virbrefs03",
+      "index": 3,
+      "network_name": "efslab03",
+      "private_ipv4_subnet": "10.203.18.0/24"
+    },
+    {
+      "bridge_name": "virbrefs04",
+      "index": 4,
+      "network_name": "efslab04",
+      "private_ipv4_subnet": "10.203.19.0/24"
+    },
+    {
+      "bridge_name": "virbrefs05",
+      "index": 5,
+      "network_name": "efslab05",
+      "private_ipv4_subnet": "10.203.20.0/24"
+    },
+    {
+      "bridge_name": "virbrefs06",
+      "index": 6,
+      "network_name": "efslab06",
+      "private_ipv4_subnet": "10.203.21.0/24"
+    },
+    {
+      "bridge_name": "virbrefs07",
+      "index": 7,
+      "network_name": "efslab07",
+      "private_ipv4_subnet": "10.203.22.0/24"
+    },
+    {
+      "bridge_name": "virbrefs08",
+      "index": 8,
+      "network_name": "efslab08",
+      "private_ipv4_subnet": "10.203.23.0/24"
+    },
+    {
+      "bridge_name": "virbrefs09",
+      "index": 9,
+      "network_name": "efslab09",
+      "private_ipv4_subnet": "172.29.240.0/24"
+    },
+    {
+      "bridge_name": "virbrefs10",
+      "index": 10,
+      "network_name": "efslab10",
+      "private_ipv4_subnet": "172.29.241.0/24"
+    },
+    {
+      "bridge_name": "virbrefs11",
+      "index": 11,
+      "network_name": "efslab11",
+      "private_ipv4_subnet": "172.29.242.0/24"
+    },
+    {
+      "bridge_name": "virbrefs12",
+      "index": 12,
+      "network_name": "efslab12",
+      "private_ipv4_subnet": "172.29.243.0/24"
+    },
+    {
+      "bridge_name": "virbrefs13",
+      "index": 13,
+      "network_name": "efslab13",
+      "private_ipv4_subnet": "192.168.240.0/24"
+    },
+    {
+      "bridge_name": "virbrefs14",
+      "index": 14,
+      "network_name": "efslab14",
+      "private_ipv4_subnet": "192.168.241.0/24"
+    },
+    {
+      "bridge_name": "virbrefs15",
+      "index": 15,
+      "network_name": "efslab15",
+      "private_ipv4_subnet": "192.168.242.0/24"
+    },
+    {
+      "bridge_name": "virbrefs16",
+      "index": 16,
+      "network_name": "efslab16",
+      "private_ipv4_subnet": "192.168.243.0/24"
+    }
+  ],
+  "excluded_old_subnet": "192.168.122.0/24",
+  "fresh_target_offset": 20,
+  "fresh_target_uuid_generated_by_collector": false,
+  "host_offset": 1,
+  "method": "First collision-free same-index tuple after complete stable core evidence and both explicit UUID checks; no Cartesian recombination.",
+  "missing_uuid_input_status": "SELECTION_INPUT_REQUIRED",
+  "network_uuid_generated_by_collector": false,
+  "ordinary_default_route_exception": "Only normal unicast IPv4 0.0.0.0/0 alone is not an occupied RFC1918 allocation. Other covering prefixes and unsupported semantics remain relevant.",
+  "required_later_inputs": [
+    "proposed_network_uuid",
+    "proposed_fresh_target_uuid"
+  ],
+  "scope": "Complete declared local allocation domain and recorded interval only; no global private-address exclusivity claim.",
+  "selection_with_missing_or_uncertain_core_evidence": false,
+  "two_pass_claim": "NO_RELEVANT_DRIFT_OBSERVED_BETWEEN_TWO_COMPLETE_PASSES",
+  "unqualified_selected_fields": null,
+  "uuid_profile": "One explicit recorded valid UUIDv4 per role, distinct, absent from relevant complete catalogue; no default/no redraw/no retry."
+}

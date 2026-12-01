@@ -1,0 +1,41 @@
+{
+  "schema": "efs.collision_inventory.wrapper.request/1",
+  "synthetic_schema": "efs.collision_inventory.wrapper.synthetic.request/1",
+  "request_fields": [
+    "schema",
+    "domain",
+    "scope",
+    "endpoint",
+    "clients",
+    "authorization",
+    "network_uuid",
+    "fresh_uuid"
+  ],
+  "scope_fields": [
+    "attempt",
+    "source",
+    "accepted",
+    "build",
+    "policies",
+    "cwd",
+    "parent",
+    "device",
+    "inode",
+    "custody",
+    "clock",
+    "issued",
+    "not_before",
+    "expires"
+  ],
+  "request_max_bytes": 65536,
+  "record_max_bytes": 16384,
+  "max_json_depth": 8,
+  "max_string_codepoints": 1024,
+  "max_object_fields": 32,
+  "max_array_members": 16,
+  "uuid_inputs": "Canonical UUIDv4 or null",
+  "production_trust_provisioned": false,
+  "public_collection_enabled": false,
+  "production_context": "Private owner-pinned protected caller material required. Default refusal.",
+  "nonproduction_harness": "Production-shaped input can be exercised through a separate recording transport with synthetic evidence."
+}
