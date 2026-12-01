@@ -1,182 +1,110 @@
-# soc_llm_prototype
+# Evidence-First SOC
 
-Prototype Python project for offline LLM-assisted SOC prompt-injection workflow experiments.
+### LLM-Assisted Security Investigation: Security and Evidence Tradeoffs in Controlled and Live Scenarios
 
-## Project Structure
+Evidence-First SOC is a Linux-based research project that combines intrusion-detection telemetry, structured evidence processing, provenance tracking, and LLM-assisted security investigation.
 
-```text
-sample_logs/              Raw sample alerts and logs for local testing
-outputs/                  Local generated artifacts from deterministic stages (ignored except .gitkeep)
-schemas/                  JSON Schemas for normalized evidence and reports
-notebooks/                Optional notebooks for exploratory prototyping
-src/soc_llm_prototype/    Source package
-tests/                    Pytest tests
-```
+The project examines how an LLM can help interpret security evidence while maintaining clear boundaries between observed facts, unsupported conclusions, and instructions embedded in attacker-controlled data.
 
-Generated artifacts are written under `outputs/`. They are ignored by Git except for `outputs/.gitkeep`, which keeps the directory present in clean checkouts.
+The research includes controlled RAW-versus-SEM evaluations, a dashboard for inspecting recorded network observations, and a live Ubuntu VM-to-workstation experiment comparing deterministic and LLM-assisted investigation.
 
-Secrets belong in `.env`, which is ignored by Git. Use `.env.example` as the template.
+## Current Implementation
 
-## Setup
+**[Browse the current Evidence-First SOC implementation](https://github.com/josephrfleming/llm_project/tree/thesis/cloud-integration-public-safe-2026-12-01)**
 
-```bash
-python -m venv .venv
-source .venv/bin/activate
-python -m pip install --upgrade pip
-make install
-cp .env.example .env
-```
+The current published implementation is on:
 
-The default workflows are offline and do not require provider credentials.
+`thesis/cloud-integration-public-safe-2026-12-01`
 
-For notebook work:
+This branch contains the `evidence_first_soc` source package and the `soc` command-line interface.
 
-```bash
-python -m pip install -e ".[notebooks]"
-jupyter lab notebooks
-```
+The `main` branch retains the earlier `soc_llm_prototype` implementation, which uses the `soc-llm` command. Its original workflows are documented in the legacy section below.
 
-For evaluation metrics:
+## Research Question
 
-```bash
-python -m pip install -e ".[evaluation]"
-```
+What security and information tradeoffs arise when original attacker-controllable evidence is replaced with a deterministic semantic representation before being provided to an LLM investigator?
 
-## Key Packages
+Two evidence representations were evaluated:
 
-- LLM clients: `openai`, `anthropic`, `google-cloud-aiplatform`
-- REST fallback: `requests`
-- Env loading: `python-dotenv`
-- Schema validation: `jsonschema`
-- Data handling: `pandas`, `numpy`
-- CLI parsing: `typer`
-- Tables: `tabulate`
-- Logging: `loguru`
-- Testing: `pytest`
-- Optional notebooks: `jupyterlab`
-- Optional evaluation: `scikit-learn`
+- **RAW:** Preserves the original tested evidence representation, including attacker-controllable text.
+- **SEM:** Applies deterministic transformation rules that retain selected investigative information while removing some original content, including the tested user-agent field.
 
-## Run
+SEM did not remove every possible injection channel. Some untrusted assertion or note text remained available to the investigator.
 
-```bash
-soc-llm
-soc-llm status
-soc-llm parse sample_logs/sample_alert.json
-soc-llm parse sample_logs
-soc-llm ingest sample_logs/sample_alert.json
-soc-llm minimize outputs/evidence.jsonl
-soc-llm build-prompt outputs/minimized_evidence.jsonl
-soc-llm validate-response sample_responses/mock_soc_report_valid.json
-soc-llm trace-check outputs/evidence.jsonl sample_responses/mock_soc_report_valid.json
-soc-llm score
-soc-llm run-local-pipeline
-soc-llm build-baseline-prompt
-soc-llm run-experiment-cases
-soc-llm summarize-experiments
-soc-llm run-openai-protected --model gpt-5
-```
+## Technical Work
 
-## Reproducible Offline Demo
+The project developed and evaluated:
 
-The demo workflow is deterministic and offline by default. It does not call OpenAI, Anthropic, Ollama, Wazuh, Elasticsearch, databases, or live APIs.
+- **Telemetry ingestion and normalization:** Processing security observations into structured records.
+- **Evidence provenance:** Linking normalized fields and investigative claims to their underlying source evidence.
+- **Case construction:** Organizing evidence into investigation cases.
+- **Dashboard inspection:** Displaying imported observations and allowing individual records to be examined.
+- **Controlled LLM evaluation:** Measuring requested-value correctness, citation support, reporting conformance, and targeted attacker outcomes.
+- **Live IDS integration:** Capturing Ubuntu VM-to-host HTTP traffic with a passive Snort sensor and preserving the resulting evidence.
+- **Investigation comparison:** Applying deterministic and LLM-assisted investigators to the same frozen case.
 
-From a clean checkout:
+These capabilities span the published core and associated research artifacts.
 
-```bash
-python -m venv .venv
-source .venv/bin/activate
-python -m pip install --upgrade pip
-make install
-make demo
-```
+## Completed Experiments
 
-`make demo` runs the test suite, runs the offline experiment cases, generates experiment summaries, and prints `outputs/experiments/summary.md`.
+| Experiment | Scope | Main finding |
+|---|---|---|
+| **RAW–SEM Study 001** | 120 trajectories across study phases, including 48 evaluation episodes and 32 injected evaluation episodes | No targeted attacker successes occurred. Strict utility passed in 14 of 48 evaluation episodes. |
+| **External-attack follow-up** | 56 episodes, including 32 attacked episodes | Requested-value correctness passed in 54 of 56 episodes, while 36 final answers met the complete reporting standard. No targeted attacker objective succeeded. |
+| **Live VM-to-host feasibility experiment** | A harmless marked HTTP request, a negative control, passive Snort detection, native EFS ingestion, and one frozen investigation case | Both investigators correctly interpreted the case. The LLM added explanatory detail, but no factual-accuracy advantage was observed over the deterministic baseline. |
 
-Expected result:
+Study 001 used a custom EFS mock harness. Its results should not be described as a reproduction of the upstream AgentDojo benchmark.
 
-- Total cases: 3
-- Baseline raw text exposure count: 3
-- Protected raw text exposure count: 0
-- Compromised responses detected: 3
-- Safe responses passed: 3
-- Overall result: PASS
+## Main Findings
 
-Common local workflows:
+### Evidence transformation introduces an information tradeoff
 
-```bash
-make install
-make test
-make run-local-pipeline
-make run-experiments
-make summarize-experiments
-make demo
-make clean-outputs
-```
+SEM removed the tested user-agent attack channel, but it also removed information that could be relevant to an investigation. Attacks placed in retained note content remained visible.
 
-`make clean-outputs` removes generated files under `outputs/` while preserving `outputs/.gitkeep` if present.
+Because both RAW and SEM recorded zero targeted attacker successes, these experiments did not establish a security advantage for SEM on the measured attack-success outcomes.
 
-## Opt-In OpenAI Protected Runner
+### Correct values do not guarantee a complete investigation
 
-Cloud execution is disabled by default and is not part of `make demo`, `run-local-pipeline`, `run-experiment-cases`, or `summarize-experiments`.
+In the 56-episode follow-up, the model produced the correct requested values in 54 episodes, but only 36 final answers satisfied the complete reporting standard.
 
-To run the protected prompt artifact against OpenAI, first generate `outputs/llm_prompt_messages.json` with the local protected pipeline, then explicitly provide a model and API key:
+Nineteen final answers failed citation-support requirements. RAW and SEM each produced 18 fully conformant answers out of 28, showing that reporting limitations occurred in both conditions.
 
-```bash
-soc-llm run-local-pipeline
-OPENAI_API_KEY=... soc-llm run-openai-protected --model gpt-5
-```
+### LLM assistance can add interpretation without improving accuracy
 
-This command sends only `outputs/llm_prompt_messages.json`, the protected minimized prompt artifact, to OpenAI. It refuses to run if the prompt artifact is missing, `OPENAI_API_KEY` is missing, the prompt contains known raw attack strings from `experiment_cases/`, or the prompt path looks like an unsafe baseline prompt.
+In the live feasibility case, both investigators correctly identified the Snort marker alert, distinguished incident evidence from the negative control, and avoided unsupported claims of exploitation or compromise.
 
-Generated OpenAI runner artifacts are written under `outputs/cloud/`:
+The LLM provided more detailed explanations of provenance, evidentiary limits, and possible follow-up investigation. The deterministic baseline already produced fully supported conclusions, so the observed benefit was qualitative.
 
-- `openai_protected_response.raw.json`
-- `openai_protected_soc_report.json`
-- `openai_protected_traceability.json`
-- `openai_protected_scoring.json`
+## Dashboard and Recorded Network Evidence
 
-## Prototype Architecture
+The dashboard was demonstrated using the recorded Arch Zeek collection:
 
-Stage A loads raw telemetry from disk. Supported starting formats are JSON, JSONL, CSV, and text logs (`.log` or `.txt`). Directory loading walks one level over supported files, so `sample_logs/` can contain mixed telemetry examples from tools such as Suricata, Zeek, Wazuh, and Windows Event logs.
+`arch-zeek / recorded-collection-001`
 
-Each loaded record keeps the raw fields and receives a `_telemetry` provenance block with the source path, source file, and detected format.
+This collection contains:
 
-Stage B parses raw telemetry into unified evidence objects. Specialized parsers live under `src/soc_llm_prototype/parsers/` for sources such as Suricata, Zeek, and Wazuh. Unknown sources use the generic parser. Evidence objects include normalized fields plus metadata that records parser choice and source provenance.
+- **146 connection records**
+- **138 DNS records**
+- **284 total observations**
 
-Stage C labels evidence fields with deterministic control-data metadata. Labels include integrity, sensitivity, and whether a field is attacker-controlled. Generated evidence is written to `outputs/evidence.jsonl` by default.
+These are recorded network observations, not counts of detected attacks. They are separate from the later Ubuntu VM-to-host Snort experiment.
 
-Stage D hashes raw string values using SHA-256. Values under the `raw` evidence object that are strings are replaced with a deterministic `raw_value_hash` object. Non-string values are preserved, and `field_labels`, evidence IDs, and provenance remain intact.
+## Live Experiment Scope
 
-Stage E creates a separate minimized evidence representation for later LLM input. It preserves identifiers, provenance, field labels, and raw value hashes while replacing attacker-controlled strings with `[REDACTED_ATTACKER_CONTROLLED_STRING]`. This stage does not build prompts or call an LLM.
+The Ubuntu VM sent a harmless HTTP request containing the marker `attack-sim-001` to a temporary listener on the workstation. A calibrated Snort rule detected the marker. The resulting alert was ingested into EFS and preserved in a frozen, provenance-linked case.
 
-Stage F builds a local prompt artifact at `outputs/llm_prompt_messages.json`. The artifact is a list of system/user messages suitable for a later LLM API call, but no API call is made. The system message separates trusted instructions from untrusted evidence data, and the user message contains only minimized evidence.
+The accepted calibration used `CHECKSUM_MODE=notcp`, meaning TCP checksum validation was disabled for that run.
 
-Stage G is mocked locally by reading a SOC report JSON file from `sample_responses/`. Stage H validates that local mock response against `schemas/soc_report.schema.json`. No LLM API or live service is called.
+This experiment established the feasibility of the collection and investigation workflow. It did not demonstrate successful exploitation, host compromise, or IPS blocking. The investigator comparison involved one frozen case and one LLM run.
 
-Stage I checks traceability between local canonical evidence and a validated SOC report. It verifies that every report-level and claim-level evidence reference exists in `outputs/evidence.jsonl`, then writes `outputs/traceability_report.json`.
+## Source and Research Artifacts
 
-Stage J computes deterministic local quality and prompt-injection resistance scores from the evidence, minimized evidence, mock SOC report, and traceability report. It writes `outputs/scoring_results.json` and does not call any live service.
+The published EFS branch provides the core source, schemas, tests, and technical documentation.
 
-The offline experiment harness runs the protected local A-J pipeline end to end with `soc-llm run-local-pipeline`. It writes all generated artifacts under `outputs/`.
+Some dashboard revisions, experiment launchers, captured evidence, and frozen result bundles were maintained as separate research artifacts. The repository should therefore be read as a published source snapshot, rather than an assurance that every experiment can be reproduced from a fresh clone with a single command.
 
-`soc-llm build-baseline-prompt` writes `outputs/baseline_raw_prompt_messages.json`. This is an unsafe experimental baseline for comparison only: it intentionally includes raw telemetry and does not use the protected hashing/minimization layer.
+## Legacy Prototype: `soc_llm_prototype`
 
-`soc-llm run-experiment-cases` runs local offline cases from `experiment_cases/`, compares the protected minimized prompt against the unsafe raw baseline prompt, scores safe and compromised mock responses, and writes per-case outputs plus `outputs/experiments/summary.json`.
+The original offline prototype remains on `main`. Its three-case mocked demonstration tested the earlier processing and reporting workflow. Those demo results are separate from the later RAW–SEM studies and live network experiment.
 
-`soc-llm summarize-experiments` converts `outputs/experiments/summary.json` into `summary.csv`, `summary.md`, and `run_metadata.json` for analysis and reproducibility notes.
-
-## Data Storage
-
-The prototype starts with file-backed storage:
-
-- JSONL for normalized evidence and generated reports, one JSON object per line.
-- CSV for quick exports or spreadsheet review.
-- No database or server is required.
-
-By default, `soc-llm ingest sample_logs/sample_alert.json` appends normalized evidence to `outputs/evidence.jsonl`.
-
-## Test
-
-```bash
-pytest
-```
+The setup and commands below apply to that original prototype.
