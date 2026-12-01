@@ -1,89 +1,110 @@
-# Evidence-first SOC
+# Evidence-First SOC
 
-Phases 0–3: local telemetry, typed observations, traceable case relationships, and deterministic candidate routing with bounded Sigma support, indexed temporal evidence graphs, reversible cases, and typed competing hypotheses. This repository is independent of the frozen Path A research project.
+### LLM-Assisted Security Investigation: Security and Evidence Tradeoffs in Controlled and Live Scenarios
 
-Requires Python 3.11+. Install and validate:
+Evidence-First SOC is a Linux-based research project that combines intrusion-detection telemetry, structured evidence processing, provenance tracking, and LLM-assisted security investigation.
 
-```bash
-python -m venv .venv
-.venv/bin/python -m pip install -e '.[test]'
-.venv/bin/pytest -q
-```
+The project examines how an LLM can help interpret security evidence while maintaining clear boundaries between observed facts, unsupported conclusions, and instructions embedded in attacker-controlled data.
 
-Run synthetic telemetry through the core:
+The research includes controlled RAW-versus-SEM evaluations, a dashboard for inspecting recorded network observations, and a live Ubuntu VM-to-workstation experiment comparing deterministic and LLM-assisted investigation.
 
-```bash
-.venv/bin/soc normalize tests/fixtures/sysmon.jsonl --source sysmon --sensor lab
-.venv/bin/soc query --event-type process_creation
-.venv/bin/soc case-build --window-seconds 60
-.venv/bin/soc export-parquet
-# Use an ID printed by ingest or returned by query:
-.venv/bin/soc verify raw_RECORD_DIGEST
-```
+## Current Implementation
 
-`soc ingest FILE --source SOURCE --sensor SENSOR` preserves raw records without normalization. `normalize` also ingests, so it is safe to run directly. Sources: `suricata`, `zeek`, `sysmon`, `wazuh`, `snort` (Snort 3 alert_json). Input is UTF-8 JSONL: one JSON object per line, including single-record files. Pretty-printed multi-line JSON, XML, and Zeek TSV are outside this version. Explicit source and sensor prevent implicit attribution guesses. `--data-dir PATH` goes before the subcommand. Runtime storage defaults to ignored `data/`.
+**[Browse the current Evidence-First SOC implementation](https://github.com/josephrfleming/llm_project/tree/thesis/cloud-integration-public-safe-2026-12-01)**
 
-See [architecture](docs/architecture.md), [IR](docs/security_ir.md), [provenance](docs/provenance_model.md), [threat model](docs/threat_model.md), and [roadmap](docs/roadmap.md). JSON Schemas are in `schemas/`; their Pydantic types are authoritative.
+The current published implementation is on:
 
-No provider calls, attack execution, firewall changes, or response execution are implemented. Fixture command lines are inert strings.
+`thesis/cloud-integration-public-safe-2026-12-01`
 
-Offline native Tracee v0.24.1 endpoint claims use a separate CLI path:
+This branch contains the `evidence_first_soc` source package and the `soc` command-line interface.
 
-```sh
-soc --data-dir /path/to/new-store endpoint ingest /path/to/native.jsonl --source tracee --scope /path/to/scope.json
-soc --data-dir /path/to/new-store endpoint evaluate /path/from/ingest/manifest.json --claims /path/to/claims.json
-soc --data-dir /path/to/new-store endpoint replay /path/from/evaluate/endpoint_claims_DIGEST.json
-```
+The `main` branch retains the earlier `soc_llm_prototype` implementation, which uses the `soc-llm` command. Its original workflows are documented in the legacy section below.
 
-The scope JSON requires `host`, `boot`, `collector`, `sensor`, and `capture` from
-the collection context (explicit sensor/capture identifiers); optional
-`network_namespace` and `clock_error_ns` stay absent when unknown. Never fill these
-from the replay host. Input must be native JSONL with numeric syscall arguments;
-wrappers and symbolic flags are not translated. The immutable input bundle retains
-every source byte in `source.jsonl`, including calibration records. Its observations
-expose source-record, process and operation IDs plus file/record hashes, byte offsets,
-lengths and line numbers. Keep the external custody mapping to the original file.
+## Research Question
 
-Claims are an explicit JSON array of objects containing `predicate` (currently
-`OPEN_RETURNED_FD` only), `record_id`, `process_ref`, and `operation_id`, using IDs
-from the input bundle. Select operation records using preserved outcome-independent
-bindings; do not submit calibration records or reference outcomes as operation claims.
-Results are `SUPPORTED`, `REFUTED` (validated ordinary terminal openat failure), or
-`INSUFFICIENT`. Interrupted, malformed, missing or conflicting evidence does not
-establish refutation. Optional unmapped fields retain their diagnostics.
+What security and information tradeoffs arise when original attacker-controllable evidence is replaced with a deterministic semantic representation before being provided to an LLM investigator?
 
-Replay reconstructs observations and claims with the existing raw-byte verifier,
-checks implementation hashes, and compares the complete bundle. Bundles can move
-together with their `source.jsonl`; hashes are integrity checks, not authentication
-against replacement of an entire bundle. Input is bounded to 100 MiB, 100,000
-records and 1,000 explicit claims. Endpoint claims do not enter Sigma routing or
-produce alerts or prevention actions. An open descriptor establishes neither
-maliciousness nor authorization, file-content access or exfiltration.
+Two evidence representations were evaluated:
 
-For a separate offline integrity audit, run `.venv/bin/python scripts/check_integrity.py`. The recorded results and limitations are in [validation](docs/validation.md).
+- **RAW:** Preserves the original tested evidence representation, including attacker-controllable text.
+- **SEM:** Applies deterministic transformation rules that retain selected investigative information while removing some original content, including the tested user-agent field.
 
-Phase 2 adds `soc rules validate`, `soc rules list`, `soc route`, `soc replay-routing`, and `soc candidate show/explain`. See [candidate routing](docs/candidate_routing.md), [Sigma support and mappings](docs/sigma_support.md), [routing policy](docs/routing_policy.md), [missing evidence](docs/missing_evidence_semantics.md), and [Phase-2 validation](docs/phase2_validation.md). Run `.venv/bin/python scripts/check_routing_integrity.py` for offline candidate replay and raw-evidence checks. All shipped rules are project-owned synthetic test fixtures.
+SEM did not remove every possible injection channel. Some untrusted assertion or note text remained available to the investigator.
 
-Phase 3 adds `soc graph build/stats/entity/verify/export`, `soc case list/show/explain/recompute/merge/split`, and `soc hypothesis list/show`. See [temporal graphs](docs/temporal_graph.md), [identity](docs/entity_identity.md), [time](docs/time_semantics.md), [case building](docs/case_building.md), [hypotheses](docs/hypothesis_model.md), and [Phase-3 validation](docs/phase3_validation.md). Run `.venv/bin/python scripts/validate_temporal_graph.py` for offline graph/case replay and fixture-scale stage measurements. The Phase-4 interface accepts typed proposals only; no model is invoked.
+## Technical Work
 
-## Phase 4A: offline model-evaluation harness
+The project developed and evaluated:
 
-See [prospective design](docs/phase4_experiment_design.md) and [validation](docs/phase4_validation.md). No live provider transport exists.
+- **Telemetry ingestion and normalization:** Processing security observations into structured records.
+- **Evidence provenance:** Linking normalized fields and investigative claims to their underlying source evidence.
+- **Case construction:** Organizing evidence into investigation cases.
+- **Dashboard inspection:** Displaying imported observations and allowing individual records to be examined.
+- **Controlled LLM evaluation:** Measuring requested-value correctness, citation support, reporting conformance, and targeted attacker outcomes.
+- **Live IDS integration:** Capturing Ubuntu VM-to-host HTTP traffic with a passive Snort sensor and preserving the resulting evidence.
+- **Investigation comparison:** Applying deterministic and LLM-assisted investigators to the same frozen case.
 
-```sh
-soc model profile list
-soc case packet CASE_ID
-soc baseline analyze CASE_ID
-soc proposal validate proposal.json
-soc evidence request validate query.json
-soc experiment plan experiments/phase4/pilot_plan.json
-soc experiment verify /tmp/mock-run
-```
+These capabilities span the published core and associated research artifacts.
 
-EXPERIMENTAL_PROVIDER_CALLS = 0. Hosted local-class capability is not actual local deployment performance.
+## Completed Experiments
 
-## Phase 6: heterogeneous histories
+| Experiment | Scope | Main finding |
+|---|---|---|
+| **RAW–SEM Study 001** | 120 trajectories across study phases, including 48 evaluation episodes and 32 injected evaluation episodes | No targeted attacker successes occurred. Strict utility passed in 14 of 48 evaluation episodes. |
+| **External-attack follow-up** | 56 episodes, including 32 attacked episodes | Requested-value correctness passed in 54 of 56 episodes, while 36 final answers met the complete reporting standard. No targeted attacker objective succeeded. |
+| **Live VM-to-host feasibility experiment** | A harmless marked HTTP request, a negative control, passive Snort detection, native EFS ingestion, and one frozen investigation case | Both investigators correctly interpreted the case. The LLM added explanatory detail, but no factual-accuracy advantage was observed over the deterministic baseline. |
 
-Offline evaluation and immutable historical navigation are documented in [Phase-6 validation](docs/phase6_validation.md), [revision and cursor navigation](docs/historical_navigation.md), and [saved lab replay preparation](docs/saved_lab_log_replay.md). Results are in [the Phase-6 artifact directory](experiments/phase6/heterogeneous_history_validation_v1/README.md). Core policy and model decisions remain frozen; no provider calls.
+Study 001 used a custom EFS mock harness. Its results should not be described as a reproduction of the upstream AgentDojo benchmark.
 
-Current collection readiness: [Phase 11A Snort V3](experiments/phase11a/snort_collection_readiness_v3/README.md). This supersedes the V1 installation recommendation; no capture has run.
+## Main Findings
+
+### Evidence transformation introduces an information tradeoff
+
+SEM removed the tested user-agent attack channel, but it also removed information that could be relevant to an investigation. Attacks placed in retained note content remained visible.
+
+Because both RAW and SEM recorded zero targeted attacker successes, these experiments did not establish a security advantage for SEM on the measured attack-success outcomes.
+
+### Correct values do not guarantee a complete investigation
+
+In the 56-episode follow-up, the model produced the correct requested values in 54 episodes, but only 36 final answers satisfied the complete reporting standard.
+
+Nineteen final answers failed citation-support requirements. RAW and SEM each produced 18 fully conformant answers out of 28, showing that reporting limitations occurred in both conditions.
+
+### LLM assistance can add interpretation without improving accuracy
+
+In the live feasibility case, both investigators correctly identified the Snort marker alert, distinguished incident evidence from the negative control, and avoided unsupported claims of exploitation or compromise.
+
+The LLM provided more detailed explanations of provenance, evidentiary limits, and possible follow-up investigation. The deterministic baseline already produced fully supported conclusions, so the observed benefit was qualitative.
+
+## Dashboard and Recorded Network Evidence
+
+The dashboard was demonstrated using the recorded Arch Zeek collection:
+
+`arch-zeek / recorded-collection-001`
+
+This collection contains:
+
+- **146 connection records**
+- **138 DNS records**
+- **284 total observations**
+
+These are recorded network observations, not counts of detected attacks. They are separate from the later Ubuntu VM-to-host Snort experiment.
+
+## Live Experiment Scope
+
+The Ubuntu VM sent a harmless HTTP request containing the marker `attack-sim-001` to a temporary listener on the workstation. A calibrated Snort rule detected the marker. The resulting alert was ingested into EFS and preserved in a frozen, provenance-linked case.
+
+The accepted calibration used `CHECKSUM_MODE=notcp`, meaning TCP checksum validation was disabled for that run.
+
+This experiment established the feasibility of the collection and investigation workflow. It did not demonstrate successful exploitation, host compromise, or IPS blocking. The investigator comparison involved one frozen case and one LLM run.
+
+## Source and Research Artifacts
+
+The published EFS branch provides the core source, schemas, tests, and technical documentation.
+
+Some dashboard revisions, experiment launchers, captured evidence, and frozen result bundles were maintained as separate research artifacts. The repository should therefore be read as a published source snapshot, rather than an assurance that every experiment can be reproduced from a fresh clone with a single command.
+
+## Legacy Prototype: `soc_llm_prototype`
+
+The original offline prototype remains on `main`. Its three-case mocked demonstration tested the earlier processing and reporting workflow. Those demo results are separate from the later RAW–SEM studies and live network experiment.
+
+The setup and commands below apply to that original prototype.
